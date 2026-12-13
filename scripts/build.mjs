@@ -1,9 +1,8 @@
-import {readFile,writeFile} from 'node:fs/promises';
-const read=name=>readFile(new URL('../'+name,import.meta.url),'utf8');
-const shell=await read('src/shell.html');
-const css=await read('src/game.css');
-const order=['content','art','chapter','atlas','systems','assessment','storage','engine','game'];
-const chapter=JSON.stringify(JSON.parse(await read('src/chapter-one.json')));
+import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const source=name=>new URL('src/'+name,root);
+const output=name=>new URL('public/'+name,root);
+
 let config=null;
 if(process.argv[2]){
   config=JSON.parse(await readFile(process.argv[2],'utf8'));
@@ -12,12 +11,12 @@ if(process.argv[2]){
   }
   config=Object.fromEntries(['apiKey','authDomain','projectId','appId','messagingSenderId','storageBucket','measurementId'].filter(k=>typeof config[k]==='string').map(k=>[k,config[k]]));
 }
-const inlineJSON=value=>JSON.stringify(value).replaceAll('<','\\u003c');
-const parts=await Promise.all(order.map(async name=>{
-  const code=await read('src/'+name+'.js');
-  if(name==='chapter')return 'const chapterOne = '+chapter.replaceAll('<','\\u003c')+';\n'+code;
-  if(name==='storage')return code.replace('/* FIREBASE_CONFIG */null',inlineJSON(config));
-  return code;
-}));
-const html=shell.replace('</style>',css+'\n</style>').replace('<script>','<script>\n'+parts.join('\n')+'\n</script>\n</body>\n</html>\n');
-await writeFile(new URL('../index.html',import.meta.url),html);
+const chapter=JSON.parse(await readFile(source('chapter-one.json'),'utf8'));
+await mkdir(output('assets/'),{recursive:true});
+const assets=['base.css','game.css','content.js','art.js','chapter.js','atlas.js','systems.js','assessment.js','storage.js','engine.js','game.js'];
+await Promise.all([
+  copyFile(new URL('index.html',root),output('index.html')),
+  ...assets.map(name=>copyFile(source(name),output('assets/'+name))),
+  writeFile(output('assets/chapter-one.js'),'const chapterOne = '+JSON.stringify(chapter)+';\n'),
+  writeFile(output('assets/firebase-config.js'),'const firebaseConfig = '+JSON.stringify(config)+';\n')
+]);

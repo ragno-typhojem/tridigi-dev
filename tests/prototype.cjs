@@ -1,11 +1,14 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
-const html=fs.readFileSync('index.html','utf8');
-const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const html=fs.readFileSync('public/index.html','utf8');
+assert.doesNotMatch(html,/<style\b|<script>/);
+const scripts=[...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(match=>match[1]);
+assert.equal(scripts.length,11);
 const storage=new Map(), nodes=new Map(), handlers={}, radios={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',focus(){},showModal(){}});return nodes.get(id);};
 const document={getElementById:node,addEventListener:(k,f)=>handlers[k]=f,querySelector:s=>{const key=s.match(/name="([^"]+)"/)?.[1];return key in radios?{value:radios[key]}:null;}};
 const context={document,window:{scrollTo(){}},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},confirm:()=>true,console,assert,radios};
-vm.createContext(context);vm.runInContext(js,context);
+vm.createContext(context);
+for(const script of scripts)vm.runInContext(fs.readFileSync('public/'+script,'utf8'),context,{filename:script});
 context.click=(action,value='')=>handlers.click({target:{closest:()=>({dataset:{action,value}})}});
 context.change=(name,value)=>handlers.change({target:{name,value:String(value)}});
 context.slide=(key,value)=>handlers.input({target:{dataset:{lever:key,unit:'%'},value:String(value)}});

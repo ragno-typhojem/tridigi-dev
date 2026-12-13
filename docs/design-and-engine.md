@@ -20,4 +20,4 @@ Assumptions that need team validation:
 - The engine uses the v0.2 chapter instrument unlocks. OMO and reserve requirements belong to future chapters. No interactive learner account, educator dashboard, or analytics is included.
 - Credibility, approval, and early-term thresholds are separate from quiz performance. This version follows the v0.2 boundary of 25 for the two indices and 150% of GDP for debt.
 
-Source layout: `game.js` handles navigation and views, `atlas.js` handles the journey and ledger, `systems.js` handles forecasts and debriefs, and `assessment.js` contains the review pool. Chapter I source JSON lives in `src/chapter-one.json`. `scripts/build.mjs` inlines the CSS, content and JavaScript into the standalone file.
+Source layout: `game.js` handles navigation and views, `atlas.js` handles the journey and ledger, `systems.js` handles forecasts and debriefs, and `assessment.js` contains the review pool. Chapter I source JSON lives in `src/chapter-one.json`. `scripts/build.mjs` copies the HTML and separate CSS and JavaScript assets into the public directory.

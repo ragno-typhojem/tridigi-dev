@@ -1,5 +1,4 @@
-// Leave null for offline builds. The build script can inject a Firebase Web App config.
-const firebaseConfig=/* FIREBASE_CONFIG */null;
+// firebaseConfig is supplied by the separate, generated firebase-config.js file.
 let cloudClient;
 
 function validProfile(value){

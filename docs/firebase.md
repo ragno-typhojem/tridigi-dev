@@ -13,7 +13,7 @@ The default export uses localStorage and makes no Firebase requests. A configure
    node scripts/build.mjs firebase-config.local.json
    ```
 
-5. Serve the generated HTML over HTTPS or localhost. Open Cloud saves, sign in, and choose Upload local save or Restore cloud save. Before submission, test a restore in a second browser and confirm a second account cannot read the first account's path. Rebuild the offline edition with `npm run build`.
+5. Serve the generated `public/` directory over HTTPS or localhost. Open Cloud saves, sign in, and choose Upload local save or Restore cloud save. Before submission, test a restore in a second browser and confirm a second account cannot read the first account's path. Rebuild the offline edition with `npm run build`.
 
 Firestore path: `players/{uid}/saves/main`. Rules allow only the authenticated owner to get or write the named document. The document holds the schema version, JSON payload and server timestamp. Upload and restore require explicit confirmation and replace the respective snapshot. There is no automatic merge. A live Firebase project was not attached to this deliverable.
 

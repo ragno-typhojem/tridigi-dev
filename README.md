@@ -10,13 +10,9 @@ An introductory macroeconomics strategy game set in the Republic of Metunia. Thi
 
 ## Play and develop
 
-Open `index.html` in a modern browser. Everything needed for offline play is inside the file. For a predictable local save origin, serve the directory with `python3 -m http.server 8000` and open http://localhost:8000.
+Run `npm run check` with Node.js 20 or newer. It builds the site into `public/` and tests all twelve quarters against the generated browser scripts. Serve it locally with `python3 -m http.server 8000 --directory public` and open http://localhost:8000.
 
-```sh
-npm run check
-```
-
-Node.js 20+ is enough. There are no npm dependencies. Edit the files in `src/`, rebuild, and commit the generated `index.html` alongside the source. `tests/prototype.cjs` drives all twelve quarters and checks that the economic engine enforces rate, desk and FX limits.
+Edit the root `index.html` for markup and `src/` for CSS, data and game scripts. The build copies separate assets into `public/assets/`. The Vercel configuration runs the same build and publishes only `public/`.
 
 - [Design decisions and engine](docs/design-and-engine.md)
 - [Optional Firebase setup](docs/firebase.md)
