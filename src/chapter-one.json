@@ -1,0 +1,733 @@
+{
+    "chapter": 1,
+    "id": "the_fever",
+    "title": "The Fever",
+    "mandate": {
+        "letter": "Governor, bring annual inflation from 12% to below 7% by the end of the year. Unemployment must not rise above 8% at any point.",
+        "targets": {
+            "inflation_below": 7,
+            "inflation_deadline": "end_of_year",
+            "unemployment_max": 8
+        }
+    },
+    "opening_cards": [
+        "The old Governor resigns. Inflation is 12% after a credit boom and an election-year spending spree.",
+        "You are sworn in as Governor of the Central Bank of Metunia.",
+        "The Economic Development Council hands you the mandate letter."
+    ],
+    "starting_state": {
+        "inflation": 12,
+        "unemployment": 4.5,
+        "growth": 4,
+        "fiscal": {
+            "spending_bn": 30,
+            "tax_rate": 24,
+            "deficit_pct_gdp": 3,
+            "debt_pct_gdp": 55
+        }
+    },
+    "quarters": [
+        {
+            "id": "Q1",
+            "title": "First Meeting",
+            "tutorial": true,
+            "situation": "Inflation 12%, unemployment 4.5%, growth 4%, loans growing fast.",
+            "minister": {
+                "name": "Jean",
+                "role": "Finance Minister",
+                "line": "Please don't choke the recovery. My budget is already tight."
+            },
+            "advisors": {
+                "david": "Raise by 4 points now. Credibility is built on day one.",
+                "lauren": "1 point is enough. Let's see how the economy reacts.",
+                "dr_smith": "I would aim for 12.5% to 13.5%."
+            },
+            "fiscal_panel": {
+                "view_only": true,
+                "values": {
+                    "spending_bn": 30,
+                    "tax_rate": 24,
+                    "deficit_pct_gdp": 3,
+                    "debt_pct_gdp": 55
+                },
+                "minister_move": "Keeps last year's spending plan."
+            },
+            "talk_to_minister": {
+                "prompt": "Governor, I hope you won't make my job harder.",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "We share the same goal: stable prices help your budget too.",
+                        "effects": {
+                            "minister_relationship": 1
+                        },
+                        "effect_text": "Minister one step closer"
+                    },
+                    {
+                        "id": "B",
+                        "text": "The bank decides rates on its own.",
+                        "effects": {
+                            "minister_relationship": 0,
+                            "credibility": "small_gain"
+                        },
+                        "effect_text": "No change, small Credibility gain"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Your spending caused this inflation.",
+                        "effects": {
+                            "minister_relationship": -1
+                        },
+                        "effect_text": "Minister one step away"
+                    }
+                ]
+            },
+            "question": {
+                "prompt": "What is driving inflation this quarter?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Too much demand: the credit boom and last year's spending"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Rising energy and import costs"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Wages tied to past inflation"
+                    }
+                ],
+                "correct": "A",
+                "why": "Growth is strong and demand is above what the economy can produce."
+            },
+            "decision": {
+                "description": "Rate change (0 to +5 points); optionally advise the Minister to cut spending.",
+                "rate_change": {
+                    "min": 0,
+                    "max": 5
+                },
+                "optional_advice": [
+                    "spending_cut"
+                ]
+            },
+            "outcomes": [
+                {
+                    "choice": "big_hike",
+                    "condition": "+3 or more",
+                    "headline": "New Governor hits the brakes hard",
+                    "street_voice": {
+                        "speaker": "Bakery owner",
+                        "quote": "My oven loan just got more expensive."
+                    }
+                },
+                {
+                    "choice": "small_hike",
+                    "condition": "+1 to +2",
+                    "headline": "Cautious first step from the central bank",
+                    "street_voice": {
+                        "speaker": "Retired teacher",
+                        "quote": "Prices are still climbing."
+                    }
+                },
+                {
+                    "choice": "no_change",
+                    "condition": "0",
+                    "headline": "Governor waits as prices soar",
+                    "street_voice": {
+                        "speaker": "Kestrel blue collared worker",
+                        "quote": "My pay buys less every month."
+                    }
+                },
+                {
+                    "choice": "advised_spending_cut",
+                    "condition": "Spending-cut advice given",
+                    "headline": "Governor tells Minister to tighten the belt",
+                    "street_voice": {
+                        "speaker": "Jean",
+                        "quote": "The bank should mind its own business."
+                    }
+                }
+            ],
+            "press_conference": [
+                {
+                    "id": "A",
+                    "text": "We will do what it takes. No rate cuts this year.",
+                    "headline": "Governor vows: no cuts until prices fall",
+                    "promise_remembered": true
+                },
+                {
+                    "id": "B",
+                    "text": "Our next steps will depend on the data.",
+                    "headline": "Governor keeps options open"
+                },
+                {
+                    "id": "C",
+                    "text": "We expect to ease once the economy settles.",
+                    "headline": "Governor hints at cuts already",
+                    "effects": {
+                        "expectations": "rise"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "Q2",
+            "title": "The Bite",
+            "situation": "Loan rates are up. Investment is slowing. Inflation has eased only a little.",
+            "minister": {
+                "name": "Jean",
+                "role": "Finance Minister",
+                "line": "Business is complaining. Could the bank pause?"
+            },
+            "advisors": {
+                "david": "Keep the pressure on. Pausing now wastes the work.",
+                "lauren": "Investment is already falling. Let the delay play out.",
+                "dr_smith": "Most of your Q1 move hasn't arrived yet. Check the pipeline."
+            },
+            "fiscal_panel": {
+                "view_only": true,
+                "minister_move": "Adds 1 bn in support for small businesses.",
+                "variants": [
+                    {
+                        "condition": "default",
+                        "deficit_pct_gdp": {
+                            "from": 3,
+                            "to": 3.2
+                        }
+                    },
+                    {
+                        "condition": "spending_cut_advice_adopted",
+                        "spending_bn": {
+                            "from": 30,
+                            "to": 28
+                        },
+                        "deficit_pct_gdp": {
+                            "from": 3,
+                            "to": 2.5
+                        }
+                    }
+                ]
+            },
+            "talk_to_minister": {
+                "prompt": "Business owners are calling me every day. Can you pause?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "I'll pause if the data allows it.",
+                        "effects": {
+                            "minister_relationship": 1
+                        },
+                        "effect_text": "Minister one step closer"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Your small-business support is fine, but it adds to demand.",
+                        "effects": {
+                            "minister_relationship": 0
+                        },
+                        "effect_text": "No change"
+                    },
+                    {
+                        "id": "C",
+                        "text": "No pause. Inflation comes first.",
+                        "effects": {
+                            "minister_relationship": -1,
+                            "credibility": "up_if_hold_firm"
+                        },
+                        "effect_text": "Minister one step away, Credibility up if you then hold firm"
+                    }
+                ]
+            },
+            "question": {
+                "prompt": "Put the steps in order.",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Rate \u2192 loan rates \u2192 spending and investment \u2192 demand \u2192 inflation"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Rate \u2192 inflation \u2192 demand \u2192 loan rates \u2192 investment"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Rate \u2192 demand \u2192 loan rates \u2192 inflation \u2192 investment"
+                    }
+                ],
+                "correct": "A",
+                "why": "The rate changes loan costs first; inflation moves last."
+            },
+            "decision": {
+                "description": "Hike again, hold, or cut.",
+                "options": [
+                    "hike",
+                    "hold",
+                    "cut"
+                ]
+            },
+            "outcomes": [
+                {
+                    "choice": "hike",
+                    "headline": "Bank tightens further as prices stay high",
+                    "street_voice": {
+                        "speaker": "Business owner",
+                        "quote": "We are cancelling our new branch."
+                    }
+                },
+                {
+                    "choice": "hold",
+                    "headline": "Bank holds steady, waits for effects",
+                    "street_voice": {
+                        "speaker": "Aylin",
+                        "quote": "At least my loan didn't go up again."
+                    }
+                },
+                {
+                    "choice": "cut",
+                    "headline": "U-turn: bank cuts after one hike",
+                    "street_voice": {
+                        "speaker": "Market wire",
+                        "quote": "Bond yields jump on doubts about the bank."
+                    }
+                }
+            ],
+            "press_conference": [
+                {
+                    "id": "A",
+                    "text": "We are staying the course.",
+                    "headline": "Bank holds its nerve"
+                },
+                {
+                    "id": "B",
+                    "text": "Most of our earlier move has not arrived yet. Patience.",
+                    "headline": "Governor explains the waiting game",
+                    "effects": {
+                        "credibility": "small_gain"
+                    }
+                },
+                {
+                    "id": "C",
+                    "text": "We hear business concerns and may pause.",
+                    "headline": "Bank softens tone",
+                    "breaks_promise": "Q1"
+                }
+            ]
+        },
+        {
+            "id": "Q3",
+            "title": "The Shock",
+            "situation": "World energy prices jump 40%. Inflation rises again.",
+            "event": {
+                "type": "energy_shock",
+                "energy_price_change_pct": 40
+            },
+            "minister": {
+                "name": "Jean",
+                "role": "Finance Minister",
+                "line": "People can't pay their heating bills. What support would you back?"
+            },
+            "advisors": {
+                "david": "If wages catch this, we lose a year. Raise again.",
+                "lauren": "This is an energy shock. Raising rates will only deepen the slowdown.",
+                "dr_smith": "Hold the rate and back targeted support for low-income homes."
+            },
+            "fiscal_panel": {
+                "view_only": true,
+                "minister_move": "Shows the energy support the Minister chooses.",
+                "variants": [
+                    {
+                        "condition": "none",
+                        "deficit_pct_gdp": 3.2
+                    },
+                    {
+                        "condition": "targeted",
+                        "deficit_pct_gdp": 3.6
+                    },
+                    {
+                        "condition": "universal_price_cap",
+                        "deficit_pct_gdp": 4.7
+                    }
+                ]
+            },
+            "talk_to_minister": {
+                "prompt": "Tell me honestly: what support would you back?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Targeted help for low-income homes. It's cheaper and doesn't fuel demand.",
+                        "effects": {
+                            "minister_relationship": 0
+                        },
+                        "effect_text": "No change"
+                    },
+                    {
+                        "id": "B",
+                        "text": "A price cap. People need relief now.",
+                        "effects": {
+                            "minister_relationship": 1
+                        },
+                        "effect_text": "Minister one step closer"
+                    },
+                    {
+                        "id": "C",
+                        "text": "No support. We can't afford it.",
+                        "effects": {
+                            "minister_relationship": -1
+                        },
+                        "effect_text": "Minister one step away"
+                    }
+                ]
+            },
+            "question": {
+                "prompt": "Is this the same kind of inflation as Q1?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Yes, too much demand again"
+                    },
+                    {
+                        "id": "B",
+                        "text": "No, it comes from rising costs (an energy shock)"
+                    },
+                    {
+                        "id": "C",
+                        "text": "No, it was caused by your rate hike"
+                    }
+                ],
+                "correct": "B",
+                "why": "Energy prices rose outside Metunia. A rate hike cannot lower them."
+            },
+            "decision": {
+                "description": "Rate change; advice on energy support: none, targeted support, or a universal price cap.",
+                "rate_change": true,
+                "energy_support_advice": [
+                    "none",
+                    "targeted",
+                    "universal_price_cap"
+                ],
+                "minister_follow_rule": "The Minister follows your advice if your relationship is Neutral or better; otherwise he picks the price cap."
+            },
+            "outcomes": [
+                {
+                    "choice": "no_support",
+                    "headline": "No help with bills, says Governor",
+                    "street_voice": {
+                        "speaker": "Ali (pensioner)",
+                        "quote": "I'm choosing between heat and food."
+                    }
+                },
+                {
+                    "choice": "targeted_support",
+                    "headline": "Help aimed at poorest households",
+                    "street_voice": {
+                        "speaker": "Mother of three",
+                        "quote": "The voucher covers half our gas bill."
+                    }
+                },
+                {
+                    "choice": "universal_price_cap",
+                    "headline": "Price cap shields everyone from the shock",
+                    "street_voice": {
+                        "speaker": "Economist op-ed",
+                        "quote": "Who pays for the cap later?"
+                    }
+                },
+                {
+                    "choice": "hike_into_shock",
+                    "headline": "Bank raises rates despite energy shock",
+                    "street_voice": {
+                        "speaker": "Kestrel worker",
+                        "quote": "They're cutting a shift at the plant."
+                    }
+                }
+            ],
+            "press_conference": [
+                {
+                    "id": "A",
+                    "text": "This is an energy shock. We will not let it spread into wages.",
+                    "headline": "Governor draws a line on wages"
+                },
+                {
+                    "id": "B",
+                    "text": "Rates cannot lower energy prices; we will look through it.",
+                    "headline": "Bank won't chase oil prices",
+                    "risk": "risky_if_low_credibility"
+                },
+                {
+                    "id": "C",
+                    "text": "We will act forcefully against all inflation.",
+                    "headline": "Governor promises to fight every price rise",
+                    "promise_remembered": true
+                }
+            ]
+        },
+        {
+            "id": "Q4",
+            "title": "The Bill",
+            "situation": "Inflation is falling. Unemployment is rising. Approval is down. This rate is where Chapter 2 starts.",
+            "carries_rate_to_next_chapter": true,
+            "minister": {
+                "name": "Jean",
+                "role": "Finance Minister",
+                "line": "An election is coming. Rates need to come down."
+            },
+            "advisors": {
+                "david": "Hold. A cut now tells everyone we were never serious.",
+                "lauren": "Unemployment is rising. Start cutting.",
+                "dr_smith": "Hold this quarter. Cut once inflation is clearly below 7%."
+            },
+            "fiscal_panel": {
+                "view_only": true,
+                "minister_move": "Cuts income tax 24% \u2192 23% before next year's vote.",
+                "values": {
+                    "tax_rate": {
+                        "from": 24,
+                        "to": 23
+                    },
+                    "deficit_change_pct_gdp": 0.5,
+                    "debt_comparison": "Debt for the year is shown against last year's 55%."
+                }
+            },
+            "talk_to_minister": {
+                "prompt": "I've cut taxes a little. Will you cut rates to match?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Only when inflation is clearly below 7%.",
+                        "effects": {
+                            "minister_relationship": 0,
+                            "credibility": "up"
+                        },
+                        "effect_text": "No change, Credibility up"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Yes, let's support people together.",
+                        "effects": {
+                            "minister_relationship": 1,
+                            "credibility": "down_if_inflation_high"
+                        },
+                        "effect_text": "Minister one step closer, Credibility down if inflation is still high"
+                    },
+                    {
+                        "id": "C",
+                        "text": "A tax cut now works against my rate policy.",
+                        "effects": {
+                            "minister_relationship": -1
+                        },
+                        "effect_text": "Minister one step away"
+                    }
+                ]
+            },
+            "question": {
+                "prompt": "Why did unemployment rise now after a decision you made in Q1?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Rate changes reach jobs a few quarters later"
+                    },
+                    {
+                        "id": "B",
+                        "text": "The energy shock caused all of it"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Unemployment always rises in Q4"
+                    }
+                ],
+                "correct": "A"
+            },
+            "decision": {
+                "description": "Hold, cut, or hike once more.",
+                "options": [
+                    "hold",
+                    "cut",
+                    "hike"
+                ]
+            },
+            "outcomes": [
+                {
+                    "choice": "hold",
+                    "headline": "Is the cure worse than the disease?",
+                    "street_voice": {
+                        "speaker": "Kestrel worker",
+                        "quote": "Half my team is on short hours."
+                    }
+                },
+                {
+                    "choice": "cut",
+                    "headline": "Bank starts cutting as jobs suffer",
+                    "street_voice": {
+                        "speaker": "Aylin",
+                        "quote": "Maybe I can buy that oven after all."
+                    }
+                },
+                {
+                    "choice": "hike",
+                    "headline": "Bank keeps squeezing despite job losses",
+                    "street_voice": {
+                        "speaker": "Union leader",
+                        "quote": "We will not pay for this crisis."
+                    }
+                },
+                {
+                    "choice": "target_met",
+                    "condition": "Any choice, inflation below 7%",
+                    "headline": "Inflation back under 7%",
+                    "street_voice": {
+                        "speaker": "Retired teacher",
+                        "quote": "The market feels calmer."
+                    }
+                }
+            ],
+            "press_conference": [
+                {
+                    "id": "A",
+                    "text": "The worst is behind us. We stay careful.",
+                    "headline": "Cautious optimism at the central bank"
+                },
+                {
+                    "id": "B",
+                    "text": "We know jobs are suffering; support is coming next year.",
+                    "headline": "Governor promises relief",
+                    "promise_remembered": true
+                },
+                {
+                    "id": "C",
+                    "text": "Inflation is beaten.",
+                    "headline": "Governor declares victory",
+                    "effects": {
+                        "credibility": "falls_if_inflation_above_7"
+                    }
+                }
+            ]
+        }
+    ],
+    "council_hearing": {
+        "chair": "Varga",
+        "questions": [
+            {
+                "id": 1,
+                "prompt": "Unemployment rose by Q4. Which decision caused most of it?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "The rate hike in Q1: rate changes reach jobs a few quarters later"
+                    },
+                    {
+                        "id": "B",
+                        "text": "The rate decision in Q4: jobs react in the same quarter"
+                    },
+                    {
+                        "id": "C",
+                        "text": "The Minister's tax cut in Q4"
+                    },
+                    {
+                        "id": "D",
+                        "text": "None: the energy shock caused all of it"
+                    }
+                ],
+                "correct": "A",
+                "why": "A rate change takes a few quarters to reach hiring, so the jobs lost by Q4 mostly trace back to the Q1 decision."
+            },
+            {
+                "id": 2,
+                "prompt": "Inflation jumped in Q3. Would a bigger hike in Q3 have stopped it?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Yes: a bigger hike lowers energy prices right away"
+                    },
+                    {
+                        "id": "B",
+                        "text": "No: the jump came from energy costs abroad, and a hike takes quarters to work"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Yes: Q3 inflation came from too much demand"
+                    }
+                ],
+                "correct": "B",
+                "why": "The Q3 jump was a cost shock from outside Metunia. A hike cannot lower world energy prices, and its effect on demand arrives too late to stop the jump."
+            },
+            {
+                "id": 3,
+                "prompt": "The policy rate was 10% and expected inflation 10%. What was the real rate?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "20%"
+                    },
+                    {
+                        "id": "B",
+                        "text": "10%"
+                    },
+                    {
+                        "id": "C",
+                        "text": "0%"
+                    },
+                    {
+                        "id": "D",
+                        "text": "-10%"
+                    }
+                ],
+                "correct": "C",
+                "why": "Real rate = policy rate \u2212 expected inflation = 10% \u2212 10% = 0%."
+            },
+            {
+                "id": 4,
+                "prompt": "If the price cap stays and then ends next year, what happens?",
+                "options": [
+                    {
+                        "id": "A",
+                        "text": "Inflation jumps when the cap ends, and the budget carries the cost while it lasts"
+                    },
+                    {
+                        "id": "B",
+                        "text": "Inflation stays low after the cap ends, and the budget improves"
+                    },
+                    {
+                        "id": "C",
+                        "text": "Nothing changes: the cap has no effect on inflation or the budget"
+                    }
+                ],
+                "correct": "A",
+                "why": "The cap hides energy costs instead of removing them: the deficit and debt grow while it runs, and prices catch up when it ends."
+            }
+        ]
+    },
+    "flags": [
+        {
+            "id": "tight_start",
+            "label": "Tight start"
+        },
+        {
+            "id": "soft_on_prices",
+            "label": "Soft on prices"
+        },
+        {
+            "id": "subsidy_dependence",
+            "label": "Subsidy dependence",
+            "trigger": "price cap"
+        },
+        {
+            "id": "targeted_design",
+            "label": "Targeted design",
+            "trigger": "targeted support"
+        },
+        {
+            "id": "word_is_bond",
+            "label": "Word is bond"
+        },
+        {
+            "id": "broken_guidance",
+            "label": "Broken guidance"
+        },
+        {
+            "id": "fiscal_hawk",
+            "label": "Fiscal hawk",
+            "trigger": "spending cut adopted"
+        }
+    ]
+}

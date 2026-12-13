@@ -1,10 +1,17 @@
 rules_version = '2';
 service cloud.firestore {
- match /databases/{database}/documents {
-  match /users/{uid}/runs/{runId} {
-   allow read: if request.auth != null && request.auth.uid == uid;
-   allow write: if false; // Only trusted Cloud Functions write game results
+  match /databases/{database}/documents {
+    match /players/{uid}/saves/main {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get: if isOwner();
+      allow create, update: if isOwner()
+        && request.resource.data.keys().hasOnly(['schema', 'payload', 'updatedAt'])
+        && request.resource.data.schema == 2
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() < 900000
+        && request.resource.data.updatedAt == request.time;
+    }
   }
-  match /{document=**} { allow read, write: if false; }
- }
 }
