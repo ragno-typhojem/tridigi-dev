@@ -1,4 +1,4 @@
-# Macrodemy
+# Macrodemy from tridigi
 
 An introductory macroeconomics strategy game set in the Republic of Metunia. This CEIT 435 build contains three independent scenarios out of the six-chapter campaign.
 
