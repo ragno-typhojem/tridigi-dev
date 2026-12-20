@@ -1,0 +1,702 @@
+[
+  {
+    "id": 1,
+    "chapter": 1,
+    "title": "Inflation and the inflation target",
+    "definition": "Inflation is the yearly rise in the general price level. Metunia's target is 3%. The target, and the bank's promise to reach it, is the nominal anchor that holds prices in the long run.",
+    "why_it_matters": "Inflation is 12%. Your mandate is to put it on a path below 7%.",
+    "linked_indicators": [
+      "expected inflation",
+      "policy rate",
+      "real interest rate",
+      "Public Approval"
+    ],
+    "example": "If inflation falls from 12% to 9%, prices still rise, only more slowly. That is disinflation. Deflation means prices actually fall."
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "title": "Policy rate",
+    "definition": "The interest rate the central bank sets. Banks pass it on to loan and deposit rates.",
+    "why_it_matters": "It is your main tool. It starts at 10% and moves in 0.25-point steps, at most 2 points a quarter.",
+    "linked_indicators": [
+      "real interest rate",
+      "loan rates",
+      "investment",
+      "consumption",
+      "the government's interest bill",
+      "the exchange rate from Ch4"
+    ],
+    "example": "A move of 1 point or more, or a change of direction, shows a risk warning. You can still go ahead."
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "title": "Real interest rate",
+    "definition": "The policy rate minus expected inflation. It is the true cost of borrowing. The neutral real rate is 3%: above it policy is tight, below it policy is loose.",
+    "why_it_matters": "The rate is 10% and expected inflation is 10%, so the real rate is 0%. Policy is still loose while inflation is 12%.",
+    "linked_indicators": [
+      "policy rate",
+      "expected inflation",
+      "output gap"
+    ],
+    "example": "Raise the rate to 12% while expected inflation stays at 10%: the real rate becomes 2%."
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "title": "GDP and GDP growth",
+    "definition": "Real GDP is the value of all final goods and services, with price changes removed. Nominal GDP includes them. Growth is the change in real GDP.",
+    "why_it_matters": "Growth is 4%, the same as potential growth, but the economy is already above potential.",
+    "linked_indicators": [
+      "output gap",
+      "unemployment",
+      "tax revenue"
+    ],
+    "example": "The GDP index goes from 100.0 to 101.0: growth is 1% for the quarter, about 4% at a yearly rate."
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "title": "Output gap and potential output",
+    "definition": "Potential output is what the economy can produce without pushing prices up. The output gap shows how far actual GDP is above (+) or below (−) it, in %.",
+    "why_it_matters": "The gap is +3.5. Demand is running ahead of what Metunia can produce, so prices rise.",
+    "linked_indicators": [
+      "inflation",
+      "unemployment",
+      "policy rate"
+    ],
+    "example": "On the dashboard, GDP sits above the shaded potential band. A positive gap pushes inflation up after one or two quarters."
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "title": "Unemployment and the natural rate",
+    "definition": "Unemployment is the share of the labour force without a job. The natural rate (NAIRU) is the level where inflation neither speeds up nor slows down. In Metunia it is 6%.",
+    "why_it_matters": "Unemployment is 4.6%, below 6%. Workers are scarce, so wages and prices rise. Your mandate also caps unemployment at 7%.",
+    "linked_indicators": [
+      "output gap",
+      "inflation",
+      "Public Approval",
+      "social transfers"
+    ],
+    "example": "Below 6% means inflation pressure. Above 6% means prices cool."
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "title": "Aggregate demand and aggregate supply (AD–AS)",
+    "definition": "Aggregate demand is total spending: C + I + G + NX. Aggregate supply is what firms are able and willing to produce. Where they meet sets output and the price level.",
+    "why_it_matters": "A credit boom and election-year spending pushed demand up. Output and prices both rose.",
+    "linked_indicators": [
+      "output gap",
+      "inflation",
+      "policy rate",
+      "spending and taxes"
+    ],
+    "example": "A credit boom or a tax cut shifts demand. An energy price jump shifts supply. Each briefing, ask: is this a demand story or a supply story?"
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "title": "Demand-pull and cost-push inflation",
+    "definition": "Demand-pull inflation comes from too much spending. Cost-push inflation comes from higher costs, such as energy or import prices, after a supply shock.",
+    "why_it_matters": "In Q1 inflation is demand-pull. In Q3 world energy prices jump 40%, and a cost-push shock lands on top.",
+    "linked_indicators": [
+      "output gap",
+      "growth",
+      "unemployment",
+      "headline and core inflation from Ch3"
+    ],
+    "example": "Demand-pull: growth strong, gap positive. Cost-push: prices up while output falls. A rate rise cools demand, but it cannot make energy cheaper."
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "title": "Monetary transmission",
+    "definition": "The chain from the rate to prices: policy rate → loan rates → spending and investment → demand → inflation.",
+    "why_it_matters": "After your Q1 decision, loan rates are up and investment is slowing. Inflation has eased only a little.",
+    "linked_indicators": [
+      "policy rate",
+      "real interest rate",
+      "output gap",
+      "inflation"
+    ],
+    "example": "This quarter's question asks you to put the steps in order. Inflation always moves last."
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "title": "Policy lags and the pipeline",
+    "definition": "Policy works with a delay. Loan rates move in the same quarter. Output and jobs react over the next quarters, peaking 3 to 5 quarters later. Core inflation moves last.",
+    "why_it_matters": "Most of your Q1 move has not arrived yet. The Council judges the projection for the end of next year, not this quarter.",
+    "linked_indicators": [
+      "pipeline tracker",
+      "projection",
+      "all indicators"
+    ],
+    "example": "The pipeline tracker lists effects on the way, for example 'Q3: investment down because of your Q1 rate rise'. Reversing a move cancels what is still pending and costs Credibility."
+  },
+  {
+    "id": 11,
+    "chapter": 1,
+    "title": "Inflation expectations",
+    "definition": "The inflation people expect over the next 12 months. Firms set prices and workers ask for pay with this number in mind.",
+    "why_it_matters": "Expected inflation is 10%. Until it falls, inflation stays sticky.",
+    "linked_indicators": [
+      "Credibility",
+      "press statement",
+      "real interest rate",
+      "Phillips curve"
+    ],
+    "example": "Expectations move toward a mix of the 3% target and recent inflation. The more people believe you, the more weight the target gets. A dovish statement such as 'We expect to ease' pushes expectations up."
+  },
+  {
+    "id": 12,
+    "chapter": 1,
+    "title": "Credibility and forward guidance",
+    "definition": "Credibility (0–100) is whether the public and markets believe the Governor. Forward guidance is what you say about future rates, such as 'No rate cuts this year'.",
+    "why_it_matters": "Credibility starts at 50. Your first press conference can build it or spend it.",
+    "linked_indicators": [
+      "inflation expectations",
+      "risk premium (CDS)",
+      "the job cost of lowering inflation"
+    ],
+    "example": "High Credibility brings expectations down faster, so inflation falls with fewer lost jobs. Broken promises, U-turns and easing under pressure lower it. At 25 or below, a confidence vote removes you."
+  },
+  {
+    "id": 13,
+    "chapter": 1,
+    "title": "Phillips curve",
+    "definition": "In the short run, lower unemployment comes with higher inflation. When expected inflation rises, the whole curve shifts up. In the long run there is no lasting trade-off.",
+    "why_it_matters": "Your rate rises move the economy along the curve: inflation falls and unemployment rises.",
+    "linked_indicators": [
+      "unemployment",
+      "natural rate",
+      "inflation",
+      "expected inflation"
+    ],
+    "example": "A move along the curve comes from demand. A shift of the curve comes from expectations or a supply shock, as in Q3."
+  },
+  {
+    "id": 14,
+    "chapter": 1,
+    "title": "Okun's law",
+    "definition": "When growth falls below potential, unemployment rises, usually about a quarter later.",
+    "why_it_matters": "Your earlier rate rises are slowing growth. Unemployment is moving toward the 7% limit.",
+    "linked_indicators": [
+      "GDP growth",
+      "output gap",
+      "unemployment",
+      "Public Approval"
+    ],
+    "example": "Q4 asks why unemployment rises now, after rate rises made earlier in the year. Growth slowed first, and jobs followed."
+  },
+  {
+    "id": 15,
+    "chapter": 1,
+    "title": "Public Approval",
+    "definition": "Approval (0–100) shows whether people like what the Council does. It is a game index, not an official statistic.",
+    "why_it_matters": "It starts at 55. Higher rates and lost jobs push it down. Falling prices push it up.",
+    "linked_indicators": [
+      "inflation",
+      "unemployment",
+      "taxes",
+      "spending",
+      "Credibility"
+    ],
+    "example": "Below 40, pressure to cut rates grows and Jean stops following your advice. Very low Approval also lowers demand a little the next quarter."
+  },
+  {
+    "id": 16,
+    "chapter": 1,
+    "title": "Disinflation and deflation",
+    "definition": "Disinflation means inflation falls but stays above zero: prices still rise, only more slowly. Deflation means inflation is below zero: prices actually fall.",
+    "why_it_matters": "Your task is disinflation: bringing inflation down from 12% toward the 3% target, not making prices fall.",
+    "linked_indicators": [
+      "headline inflation",
+      "expected inflation",
+      "inflation target"
+    ],
+    "example": "Inflation was 12% last quarter and 11% this quarter: that is disinflation. A move from 1% to −1% would be deflation."
+  },
+  {
+    "id": 17,
+    "chapter": 1,
+    "title": "Purchasing power",
+    "definition": "How many goods and services a fixed amount of money can buy. When prices rise faster than pay or pensions, purchasing power falls.",
+    "why_it_matters": "At 12% inflation, wages and pensions that rise more slowly buy less every month.",
+    "linked_indicators": [
+      "headline inflation",
+      "wages",
+      "Public Approval"
+    ],
+    "example": "A Kestrel worker says: \"My pay buys less every month.\" If pay rises 5% while prices rise 12%, real pay falls by about 7%."
+  },
+  {
+    "id": 18,
+    "chapter": 1,
+    "title": "Credit and loan rates",
+    "definition": "Credit is money that banks lend to households and firms. Loan rates are what borrowers pay. They follow the policy rate, plus the bank's own funding cost and risk.",
+    "why_it_matters": "A credit boom helped push inflation to 12%. Loans are still growing fast.",
+    "linked_indicators": [
+      "policy rate",
+      "investment",
+      "consumption",
+      "aggregate demand"
+    ],
+    "example": "After your Q1 rate rise, loan rates go up first. A bakery owner says: \"My oven loan just got more expensive.\" Then credit growth slows."
+  },
+  {
+    "id": 19,
+    "chapter": 1,
+    "title": "Supply shock",
+    "definition": "A sudden change in production costs or capacity, such as an energy price jump. A negative supply shock raises prices and lowers output at the same time.",
+    "why_it_matters": "In Q3 world energy prices jump 40%. Prices rise because of costs from outside Metunia.",
+    "linked_indicators": [
+      "headline inflation",
+      "output gap",
+      "unemployment",
+      "expected inflation"
+    ],
+    "example": "Aggregate supply shifts left. A rate rise cannot lower energy prices. It can only stop the shock spreading into wages and expectations."
+  },
+  {
+    "id": 20,
+    "chapter": 1,
+    "title": "Temporary and persistent shocks",
+    "definition": "A temporary shock fades by itself, like a one-off price jump. A persistent shock keeps prices rising, for example when it spreads into wages and expectations. These knock-on effects are called second-round effects.",
+    "why_it_matters": "The energy shock can stay a one-off jump, or it can turn into a wage–price spiral if wages chase it.",
+    "linked_indicators": [
+      "expected inflation",
+      "core inflation",
+      "wages",
+      "Credibility"
+    ],
+    "example": "In the press conference you can say \"we will look through it\". That works only if people believe you. If you say nothing about wages, unions demand matching pay rises next quarter."
+  },
+  {
+    "id": 21,
+    "chapter": 1,
+    "title": "Inflation projection",
+    "definition": "The bank's forecast of where inflation is heading if today's policy stays the same. Policy works with a delay, so the bank aims at this path, not at this quarter's number.",
+    "why_it_matters": "Your mandate is judged on the projection. It must show inflation under 7% by the end of next year.",
+    "linked_indicators": [
+      "policy rate",
+      "pipeline tracker",
+      "expected inflation"
+    ],
+    "example": "The projection runs the economy 4 more quarters with your last decision held. A rate rise in Q4 can still bend the path down before the Council checks it."
+  },
+  {
+    "id": 22,
+    "chapter": 1,
+    "title": "Press statement stance",
+    "definition": "The tone of the Governor's statement. Hawkish means tight policy to fight inflation. Dovish means rate cuts may come. Neutral means the next steps depend on the data.",
+    "why_it_matters": "Every quarter's press conference sets a stance and guidance. Words move expectations before rates do.",
+    "linked_indicators": [
+      "inflation expectations",
+      "Credibility",
+      "forward guidance"
+    ],
+    "example": "\"No rate cuts this year\" is hawkish, and the game remembers the promise. \"We expect to ease once the economy settles\" is dovish and raises expected inflation."
+  },
+  {
+    "id": 23,
+    "chapter": 1,
+    "title": "Energy support: targeted help or a price cap",
+    "definition": "Targeted support helps only the households that need it most. A price cap holds the price down for everyone. Both lower measured inflation while they last, but the cap costs more.",
+    "why_it_matters": "People can't pay their heating bills. Jean asks which support you would back.",
+    "linked_indicators": [
+      "headline inflation",
+      "budget deficit",
+      "Public Approval"
+    ],
+    "example": "Targeted support costs 1 bn and raises the deficit to 4.55% of GDP. A price cap costs 3 bn and raises it to 5.55%. When a cap ends, measured prices jump."
+  },
+  {
+    "id": 24,
+    "chapter": 3,
+    "title": "Headline and core inflation",
+    "definition": "Headline inflation covers all prices. Core inflation leaves out energy and exchange-rate effects, so it shows demand, wages and expectations.",
+    "why_it_matters": "Headline is 8% and core is 6.5%. The gap points to energy costs, not only demand.",
+    "linked_indicators": [
+      "energy shock",
+      "subsidies",
+      "expected inflation",
+      "the exchange rate from Ch4"
+    ],
+    "example": "A cost shock raises headline at once and core a quarter later. The gap is a clue, not a rule."
+  },
+  {
+    "id": 25,
+    "chapter": 3,
+    "title": "Stagflation",
+    "definition": "High inflation and high unemployment at the same time, usually after a supply shock.",
+    "why_it_matters": "Inflation is 8% and unemployment is 7%. Energy costs are rising and demand is weak.",
+    "linked_indicators": [
+      "headline and core inflation",
+      "unemployment",
+      "output gap (−2.5)"
+    ],
+    "example": "Stimulus helps jobs but can push prices up. Tightening helps prices but costs jobs. No option is free."
+  },
+  {
+    "id": 26,
+    "chapter": 3,
+    "title": "Government spending",
+    "definition": "What the state buys: wages, services and projects. It adds to demand directly.",
+    "why_it_matters": "You now control it: up to 5 points of GDP either way, at most 2 points a quarter.",
+    "linked_indicators": [
+      "demand",
+      "unemployment",
+      "budget balance",
+      "public debt",
+      "Public Approval"
+    ],
+    "example": "Half of a spending change reaches demand in the same quarter. Cuts lower Approval."
+  },
+  {
+    "id": 27,
+    "chapter": 3,
+    "title": "Income tax and disposable income",
+    "definition": "Disposable income is what households keep after taxes and transfers. A tax cut raises it. People spend part of it and save the rest.",
+    "why_it_matters": "The tax rate is your second lever, up to 5 points of GDP either way.",
+    "linked_indicators": [
+      "consumption",
+      "tax revenue",
+      "budget balance",
+      "Public Approval"
+    ],
+    "example": "A tax rise lowers Approval at once. A tax cut works more weakly than the same amount of spending."
+  },
+  {
+    "id": 28,
+    "chapter": 3,
+    "title": "Fiscal multiplier and the MPC",
+    "definition": "The multiplier is how much demand changes for each mark of new spending or tax cuts. The marginal propensity to consume (MPC) is the share of extra income people spend.",
+    "why_it_matters": "For next year's budget you choose between 10 bn of new spending and a 10 bn tax cut.",
+    "linked_indicators": [
+      "spending",
+      "taxes",
+      "demand",
+      "imports"
+    ],
+    "example": "With an MPC of 0.75 the multiplier is 1 ÷ (1 − 0.75) = 4. 10 bn of spending adds about 40 bn to demand. A 10 bn tax cut adds about 30 bn, because a quarter of it is saved first. Multipliers shrink when imports leak or the bank raises rates."
+  },
+  {
+    "id": 29,
+    "chapter": 3,
+    "title": "Targeted subsidy",
+    "definition": "Public money that pays part of a cost, such as energy, so measured prices are lower.",
+    "why_it_matters": "It is the fiscal tool aimed at cost-push inflation. Range: 0 to 3 points of GDP.",
+    "linked_indicators": [
+      "headline inflation",
+      "budget balance",
+      "Public Approval"
+    ],
+    "example": "It lowers prices in the same quarter at full budget cost. When it ends, prices jump back at once."
+  },
+  {
+    "id": 30,
+    "chapter": 3,
+    "title": "Budget balance: primary and overall",
+    "definition": "The overall balance is revenue minus all spending. The primary balance leaves out interest on the debt. A minus sign means a deficit.",
+    "why_it_matters": "The deficit is about 4.5% of GDP. Your guardrail is 6% in every quarter.",
+    "linked_indicators": [
+      "spending",
+      "taxes",
+      "interest bill",
+      "public debt"
+    ],
+    "example": "In Ch1 the overall deficit was 3.55% of GDP: a primary deficit of 0.55 plus interest of 3.0."
+  },
+  {
+    "id": 31,
+    "chapter": 3,
+    "title": "Public debt ratio",
+    "definition": "Public debt as a share of GDP. Deficits add to debt. Growth makes the same debt smaller compared with the economy.",
+    "why_it_matters": "Debt is 60% of GDP. Every deficit this year adds to it.",
+    "linked_indicators": [
+      "budget balance",
+      "interest bill",
+      "growth",
+      "risk premium from Ch4"
+    ],
+    "example": "Higher rates raise the interest bill slowly, as old debt is refinanced. Tightening both desks can even raise the ratio, because growth falls."
+  },
+  {
+    "id": 32,
+    "chapter": 3,
+    "title": "Automatic stabilisers",
+    "definition": "Parts of the budget that move with the economy on their own. In a slump, tax revenue falls and unemployment transfers rise.",
+    "why_it_matters": "Part of any change in the deficit this year is automatic, not your decision.",
+    "linked_indicators": [
+      "unemployment",
+      "tax revenue",
+      "social transfers",
+      "budget balance"
+    ],
+    "example": "The debrief splits each budget change into the automatic part and your own discretionary part."
+  },
+  {
+    "id": 33,
+    "chapter": 3,
+    "title": "Wage–price spiral",
+    "definition": "Workers ask for pay rises to match inflation. Firms raise prices to cover the wages. Inflation rises again.",
+    "why_it_matters": "Kestrel Motors workers strike for pay rises that match inflation.",
+    "linked_indicators": [
+      "expected inflation",
+      "core inflation",
+      "unemployment"
+    ],
+    "example": "If expected inflation climbs, the Phillips curve shifts up and the spiral gets harder to stop."
+  },
+  {
+    "id": 34,
+    "chapter": 3,
+    "title": "One target, one instrument",
+    "definition": "To hit two separate targets reliably, you need at least two tools.",
+    "why_it_matters": "You want lower unemployment and steady inflation. The central bank sets the rate by its own rule this year, so you have only fiscal tools.",
+    "linked_indicators": [
+      "unemployment",
+      "inflation",
+      "budget deficit"
+    ],
+    "example": "Spending lowers unemployment but can raise prices. The subsidy lowers prices but costs budget. Use each tool for the target it suits best."
+  },
+  {
+    "id": 35,
+    "chapter": 3,
+    "title": "Central bank policy rule",
+    "definition": "A formula the central bank uses to set the rate. Metunia's rule: rate = 3 + expected inflation + 0.5 × (inflation − 3) + 0.5 × output gap. The rate moves at most 1 point a quarter.",
+    "why_it_matters": "This year you are the Minister. The bank follows its rule, so your budget changes the rate it sets.",
+    "linked_indicators": [
+      "policy rate",
+      "expected inflation",
+      "inflation",
+      "output gap"
+    ],
+    "example": "If your budget pushes inflation and expectations up, the rule raises the rate. Part of your stimulus is then offset by higher borrowing costs."
+  },
+  {
+    "id": 36,
+    "chapter": 3,
+    "title": "Central bank independence",
+    "definition": "The central bank sets interest rates on its own, without orders from the government. This makes its promises on inflation easier to believe.",
+    "why_it_matters": "You cannot lower rates to create jobs. This year only the budget is in your hands.",
+    "linked_indicators": [
+      "policy rate",
+      "Credibility",
+      "expected inflation",
+      "budget"
+    ],
+    "example": "The Council asks why you couldn't cut rates. The answer: the bank sets the rate independently, and the Minister controls only the budget."
+  },
+  {
+    "id": 37,
+    "chapter": 4,
+    "title": "Exchange rate: appreciation and depreciation",
+    "definition": "The price of one Valdoran unit in marks. A higher number means a weaker mark (depreciation). A lower number means a stronger mark (appreciation).",
+    "why_it_matters": "The rate went from 20 to 23 marks. The mark fell 15%.",
+    "linked_indicators": [
+      "import prices",
+      "inflation",
+      "net exports",
+      "FX reserves"
+    ],
+    "example": "20 → 23 is a depreciation. 23 → 21 is an appreciation."
+  },
+  {
+    "id": 38,
+    "chapter": 4,
+    "title": "Exchange-rate pass-through",
+    "definition": "How much of a change in the exchange rate reaches shop prices.",
+    "why_it_matters": "Import prices are rising and working through to shop prices.",
+    "linked_indicators": [
+      "exchange rate",
+      "headline inflation (fast)",
+      "core inflation (later)"
+    ],
+    "example": "Import prices rise 10%. Imports are 30% of spending, and half of the rise reaches shops: 10 × 0.3 × 0.5 = 1.5 points more inflation."
+  },
+  {
+    "id": 39,
+    "chapter": 4,
+    "title": "Net exports and the J-curve",
+    "definition": "Net exports are exports minus imports. A weaker mark makes Metunian goods cheaper abroad and imports dearer at home.",
+    "why_it_matters": "The mark is weaker, so Kestrel Motors can sell more cars abroad.",
+    "linked_indicators": [
+      "exchange rate",
+      "output gap",
+      "current account"
+    ],
+    "example": "The trade balance first gets worse, then better after about two quarters. That is the J-curve. Q4 asks why a weaker mark helps Kestrel Motors but hurts pensioners."
+  },
+  {
+    "id": 40,
+    "chapter": 4,
+    "title": "Interest differential and capital flows",
+    "definition": "Investors compare Metunia's real return with Valdora's, plus a premium for risk. If Metunia pays less, money flows out.",
+    "why_it_matters": "Valdora raised its rate to 5%. Money is leaving Metunia.",
+    "linked_indicators": [
+      "policy rate",
+      "Valdoran rate",
+      "risk premium (CDS)",
+      "exchange rate",
+      "FX reserves"
+    ],
+    "example": "Outflows mean more marks for sale, so the mark falls. A higher real rate at home can slow the outflow."
+  },
+  {
+    "id": 41,
+    "chapter": 4,
+    "title": "Country risk premium (CDS spread)",
+    "definition": "The extra return investors want for holding Metunia's debt, in basis points (100 bp = 1 point).",
+    "why_it_matters": "It is 320 bp. Above 500 bp a warning appears.",
+    "linked_indicators": [
+      "capital flows",
+      "exchange rate",
+      "investment",
+      "interest bill"
+    ],
+    "example": "Low Credibility, large deficits and falling reserves raise it. A higher spread cuts investment even if the policy rate does not change."
+  },
+  {
+    "id": 42,
+    "chapter": 4,
+    "title": "FX reserves and import cover",
+    "definition": "FX reserves are the foreign currency the central bank holds. Import cover is how many months of imports they could pay for.",
+    "why_it_matters": "Reserves are 35 bn gross and 29 bn net. Your guardrail is 3 months of imports, about 16.4 bn.",
+    "linked_indicators": [
+      "FX intervention",
+      "exchange rate",
+      "risk premium (CDS)"
+    ],
+    "example": "Below 3 months of imports, a crisis begins. The dashboard shows both months and bn."
+  },
+  {
+    "id": 43,
+    "chapter": 4,
+    "title": "FX intervention",
+    "definition": "The central bank sells foreign currency to slow a fall in the mark, or buys it to slow a rise.",
+    "why_it_matters": "It is this chapter's new lever: up to 4 bn a quarter, in 0.5 bn steps.",
+    "linked_indicators": [
+      "FX reserves",
+      "import cover",
+      "exchange rate"
+    ],
+    "example": "It acts at once but uses up reserves, and it works less well as cover falls. A rate rise defends the mark without using reserves, but it costs growth."
+  },
+  {
+    "id": 44,
+    "chapter": 4,
+    "title": "Policy trilemma",
+    "definition": "A country can have only two of three: a fixed exchange rate, free capital flows and its own interest-rate policy.",
+    "why_it_matters": "Metunia keeps free capital flows and its own rate, so the mark must be allowed to move.",
+    "linked_indicators": [
+      "exchange rate",
+      "policy rate",
+      "capital flows"
+    ],
+    "example": "The hearing asks which part of the trilemma Metunia gave up: a fixed exchange rate."
+  },
+  {
+    "id": 45,
+    "chapter": 4,
+    "title": "Policy mix",
+    "definition": "The combination of monetary and fiscal decisions. Complementary means both push demand the same way. Conflicting means one pushes and the other pulls.",
+    "why_it_matters": "From now on you decide as Governor, then as Minister, every quarter.",
+    "linked_indicators": [
+      "policy rate",
+      "spending",
+      "taxes",
+      "inflation",
+      "budget deficit"
+    ],
+    "example": "Rate up and spending up: the rate rise offsets part of the stimulus. Both tight: inflation falls fastest, but growth and Approval suffer."
+  },
+  {
+    "id": 46,
+    "chapter": 4,
+    "title": "Swap line",
+    "definition": "An agreement between two central banks to lend each other their currencies for a short time.",
+    "why_it_matters": "If you coordinate with Valdora at the regional summit, you can ask for one during the panic.",
+    "linked_indicators": [
+      "FX reserves",
+      "import cover",
+      "exchange rate"
+    ],
+    "example": "A swap line gives temporary access to foreign currency without selling your own reserves. Without it, Metunia faces the panic alone."
+  },
+  {
+    "id": 47,
+    "chapter": 4,
+    "title": "Capital flight",
+    "definition": "A sudden rush of investors selling a country's assets and currency, usually out of fear.",
+    "why_it_matters": "In Q3 the markets panic. Investors sell marks and reserves fall fast.",
+    "linked_indicators": [
+      "exchange rate",
+      "FX reserves",
+      "risk premium (CDS)",
+      "Credibility"
+    ],
+    "example": "If you do nothing, the mark keeps falling next quarter, and then a full currency crisis follows. A rate rise, reserve sales or a swap line can slow it."
+  },
+  {
+    "id": 48,
+    "chapter": 4,
+    "title": "Current account",
+    "definition": "A country's balance with the rest of the world: exports minus imports, plus income from abroad. A deficit means the country spends more abroad than it earns, so it needs money from abroad.",
+    "why_it_matters": "Metunia runs a current account deficit of about 2.5% of GDP. That makes it depend on foreign money that is now leaving.",
+    "linked_indicators": [
+      "net exports",
+      "exchange rate",
+      "capital flows",
+      "risk premium (CDS)"
+    ],
+    "example": "A weaker mark shrinks the deficit slowly as exports grow (the J-curve). A large deficit raises the risk premium."
+  },
+  {
+    "id": 49,
+    "chapter": 4,
+    "title": "Floating and managed exchange rates",
+    "definition": "Under a float, the market sets the exchange rate. Under a managed float, the market mostly sets it, but the central bank buys or sells currency to smooth big moves.",
+    "why_it_matters": "Metunia has a managed float. You can intervene, up to 4 bn a quarter, but you cannot fix the rate.",
+    "linked_indicators": [
+      "exchange rate",
+      "FX intervention",
+      "FX reserves",
+      "policy trilemma"
+    ],
+    "example": "The press line \"The mark will find its own level\" lets the mark float, and imported inflation rises."
+  },
+  {
+    "id": 50,
+    "chapter": 2,
+    "title": "Open market operations",
+    "definition": "The central bank buys or sells securities to add money to banks (inject) or take it out (withdraw). This moves banks' funding cost a little around the policy rate.",
+    "why_it_matters": "As Governor you now have this lever beside the rate: withdraw, neutral or inject.",
+    "linked_indicators": [
+      "funding cost",
+      "loan rates",
+      "credit",
+      "money supply"
+    ],
+    "example": "Withdraw money and banks' funding cost rises, so loan rates and credit follow. The funding cost stays within 1 point of the policy rate."
+  },
+  {
+    "id": 51,
+    "chapter": 2,
+    "title": "Reserve requirement",
+    "definition": "The share of deposits that banks must keep at the central bank and cannot lend. In the game it can be set from 0% to 20%.",
+    "why_it_matters": "It is your second liquidity lever this chapter, next to open market operations.",
+    "linked_indicators": [
+      "bank lending",
+      "credit",
+      "funding cost",
+      "money supply"
+    ],
+    "example": "A higher requirement leaves banks less to lend. Credit slows and the funding cost rises. It moves 1 point at a time, at most 2 points a quarter."
+  }
+]

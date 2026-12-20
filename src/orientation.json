@@ -1,0 +1,155 @@
+{
+  "orientation": {
+    "source": "Figma file dH3Nx6FTb0Fdegqg1XqUtB, page 01 Core Screens, frames 02–05 (Orientation 1–4 of 4)",
+    "labels": {
+      "counter": "ORIENTATION · {n} OF 4",
+      "topBarCounter": "Orientation · {n} of 4",
+      "menu": "≡ MENU",
+      "skip": "Skip orientation",
+      "back": "‹ Back"
+    },
+    "screens": [
+      {
+        "id": "welcome",
+        "step": 1,
+        "figmaFrame": "02 · Orientation 1 · Welcome to Macrodemy",
+        "topBarTitle": "ORIENTATION · WELCOME",
+        "title": "Welcome to Macrodemy",
+        "lead": "A game where you run a country's economy — and learn why every number moves.",
+        "advisor": {
+          "label": "DR. SMITH · YOUR ADVISOR",
+          "quote": "“Welcome, newcomer. Metunia needs steady hands. I'll be at your side — at least in the beginning.”"
+        },
+        "pillars": [
+          { "title": "You make the calls", "text": "Set interest rates, budgets and statements — like a real Governor or Finance Minister." },
+          { "title": "The economy answers", "text": "Prices, jobs and growth react — often a few quarters later. Nothing is instant." },
+          { "title": "You learn why", "text": "After every quarter, the “Why?” card and concept cards explain what happened." }
+        ],
+        "tagline": "1 chapter = 1 year = 4 quarters",
+        "career": {
+          "label": "YOUR CAREER · 4 CHAPTERS",
+          "chapters": [
+            { "number": "I", "title": "The Fever", "role": "Governor" },
+            { "number": "II", "title": "Chapter II", "role": "Governor" },
+            { "number": "III", "title": "Stagflation", "role": "Finance Minister" },
+            { "number": "IV", "title": "Currency Run", "role": "Both desks" }
+          ]
+        },
+        "buttons": { "secondary": "Skip orientation", "primary": "MEET METUNIA ›" }
+      },
+      {
+        "id": "meet-metunia",
+        "step": 2,
+        "figmaFrame": "03 · Orientation 2 · Meet Metunia",
+        "topBarTitle": "ORIENTATION · THE COUNTRY",
+        "title": "Meet the Republic of Metunia",
+        "map": {
+          "label": "REPUBLIC OF METUNIA",
+          "facts": ["Population 18 million", "Currency: the mark (ℳ)"],
+          "places": [
+            { "name": "PORT AUREL", "caption": "capital · Central Bank" },
+            { "name": "Iron hills", "caption": "mines" },
+            { "name": "Grain plains", "caption": "farms" },
+            { "name": "Kestrel Motors", "caption": "factory" },
+            { "name": "WESTERN SEA" },
+            { "name": "VALDORA" }
+          ]
+        },
+        "whoRunsWhat": {
+          "label": "WHO RUNS WHAT",
+          "items": [
+            { "title": "Central Bank", "text": "Sets the interest rate — your first job" },
+            { "title": "Ministry of Finance", "text": "Spending, taxes and the budget" },
+            { "title": "Economic Development Council", "text": "Chair Varga judges your year at the hearing" }
+          ]
+        },
+        "rightNow": {
+          "label": "RIGHT NOW",
+          "text": "After a boom fuelled by cheap credit, prices are rising 12% a year. The Governor has resigned."
+        },
+        "note": "Metunia sits between the Western Sea and its larger neighbour, Valdora — its biggest trading partner.",
+        "people": {
+          "label": "YOU'LL MEET",
+          "items": [
+            { "name": "Dr. Smith", "role": "Advisor", "portrait": "portrait-dr-smith.svg" },
+            { "name": "David", "role": "Hawk · committee", "portrait": "portrait-monetary-advisor.svg" },
+            { "name": "Lauren", "role": "Dove · committee", "portrait": "portrait-treasury-advisor.svg" },
+            { "name": "Jean", "role": "Finance Minister", "portrait": "portrait-jean.svg" },
+            { "name": "Elena Varga", "role": "Council Chair", "portrait": "portrait-chair-varga.svg" }
+          ]
+        },
+        "buttons": { "secondary": "‹ Back", "primary": "HOW A QUARTER WORKS ›" }
+      },
+      {
+        "id": "how-a-quarter-works",
+        "step": 3,
+        "figmaFrame": "04 · Orientation 3 · How a quarter works",
+        "topBarTitle": "ORIENTATION · HOW TO PLAY",
+        "title": "How a quarter works",
+        "callouts": [
+          { "number": 1, "title": "The road", "text": "Your seven steps this quarter. Gold = done, glowing = you are here." },
+          { "number": 2, "title": "The desk", "text": "Where you read, forecast and decide." },
+          { "number": 3, "title": "The lever", "text": "Pull it to commit. You can't take a decision back." },
+          { "number": 4, "title": "The Ledger", "text": "The live economy: inflation dial, key indicators, the latest headline." },
+          { "number": 5, "title": "The shield & the crowd", "text": "Shield = Credibility (do markets trust you?). Crowd = Approval (does the public support you?). If either drops to 25, the Council calls a vote." }
+        ],
+        "steps": [
+          { "number": 1, "title": "Opening", "text": "News arrives" },
+          { "number": 2, "title": "Briefing", "text": "Read the board" },
+          { "number": 3, "title": "Forecast", "text": "Predict" },
+          { "number": 4, "title": "Committee", "text": "Hear advice" },
+          { "number": 5, "title": "Decision", "text": "Pull the lever" },
+          { "number": 6, "title": "Press", "text": "Explain it" },
+          { "number": 7, "title": "Debrief", "text": "See why" }
+        ],
+        "tips": [
+          { "title": "✦ Effects take time", "text": "A rate change reaches prices 2–4 quarters later." },
+          { "title": "✦ Promises are remembered", "text": "What you say at the press conference is on the record." },
+          { "title": "✦ Every quarter teaches", "text": "Predict, decide, then read the “Why?” card." }
+        ],
+        "buttons": { "secondary": "‹ Back", "primary": "HOW HELP WORKS ›" }
+      },
+      {
+        "id": "how-help-works",
+        "step": 4,
+        "figmaFrame": "05 · Orientation 4 · How guidance works",
+        "topBarTitle": "ORIENTATION · HOW HELP WORKS",
+        "title": "Three levels of help",
+        "notice": "Chapter I always starts in Guided mode — no choice needed. As you master the basics, Dr. Smith steps back in later chapters.",
+        "levels": [
+          {
+            "id": "guided",
+            "label": "GUIDED",
+            "tag": "CHAPTER I · YOU START HERE",
+            "title": "Guided",
+            "subtitle": "For first-time economists",
+            "features": ["Dr. Smith suggests a range every quarter", "Concept cards open automatically", "Tooltips on every indicator", "Highlighted recommended options"],
+            "status": "✓ Active in Chapter I",
+            "current": true
+          },
+          {
+            "id": "standard",
+            "label": "STANDARD",
+            "tag": "LATER CHAPTERS",
+            "title": "Standard",
+            "subtitle": "For players who know the basics",
+            "features": ["Advisor speaks only when asked", "One hint on the quarter question", "Concept cards open from an icon", "Score counts in full"],
+            "status": "Help steps back as you learn",
+            "current": false
+          },
+          {
+            "id": "expert",
+            "label": "EXPERT",
+            "tag": "OPTIONAL CHALLENGE",
+            "title": "Expert",
+            "subtitle": "For confident policy makers",
+            "features": ["No hints, no highlights", "Advice available — but costs points", "Concept cards from the icon", "Highest score multiplier"],
+            "status": "Unlocks after Chapter I",
+            "current": false
+          }
+        ],
+        "buttons": { "secondary": "‹ BACK", "primary": "TAKE THE DIAGNOSTIC ›" }
+      }
+    ]
+  }
+}

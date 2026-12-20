@@ -8,8 +8,8 @@ function validProfile(value){
  const r=value.run;
  return r&&[1,3,4].includes(r.chapter)&&[0,1,2,3].includes(r.q)
    &&[-2,-1,0,1,2,3,4,5,6,8,9,10,11].includes(r.step)
-   &&Array.isArray(r.history)&&Array.isArray(r.assessment)&&r.itemIds?.length===5
-   &&r.itemIds.every(id=>Object.hasOwn(assessmentBank,id)&&assessmentBlueprint[r.chapter].includes(id))
+   &&Array.isArray(r.history)&&Array.isArray(r.assessment)&&r.version===ENGINE_VERSION&&r.itemIds?.length===assessmentBlueprint[r.chapter].length
+   &&new Set(r.itemIds).size===r.itemIds.length&&r.itemIds.every(id=>assessmentBlueprint[r.chapter].includes(id))
    &&Number.isFinite(r.e?.inf)&&Array.isArray(r.e.pipeline)&&r.e.lags
    &&r.draft&&[r.draft.rate,r.draft.spend,r.draft.tax,r.draft.sub,r.draft.fx].every(Number.isFinite)
    &&r.history.every(h=>h?.e&&Array.isArray(h.causes)&&Number.isFinite(h.before?.inf))

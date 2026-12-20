@@ -1,733 +1,1882 @@
 {
-    "chapter": 1,
-    "id": "the_fever",
-    "title": "The Fever",
-    "mandate": {
-        "letter": "Governor, bring annual inflation from 12% to below 7% by the end of the year. Unemployment must not rise above 8% at any point.",
-        "targets": {
-            "inflation_below": 7,
-            "inflation_deadline": "end_of_year",
-            "unemployment_max": 8
-        }
-    },
-    "opening_cards": [
-        "The old Governor resigns. Inflation is 12% after a credit boom and an election-year spending spree.",
-        "You are sworn in as Governor of the Central Bank of Metunia.",
-        "The Economic Development Council hands you the mandate letter."
-    ],
-    "starting_state": {
-        "inflation": 12,
-        "unemployment": 4.5,
-        "growth": 4,
-        "fiscal": {
-            "spending_bn": 30,
-            "tax_rate": 24,
-            "deficit_pct_gdp": 3,
-            "debt_pct_gdp": 55
-        }
-    },
-    "quarters": [
-        {
-            "id": "Q1",
-            "title": "First Meeting",
-            "tutorial": true,
-            "situation": "Inflation 12%, unemployment 4.5%, growth 4%, loans growing fast.",
-            "minister": {
-                "name": "Jean",
-                "role": "Finance Minister",
-                "line": "Please don't choke the recovery. My budget is already tight."
-            },
-            "advisors": {
-                "david": "Raise by 4 points now. Credibility is built on day one.",
-                "lauren": "1 point is enough. Let's see how the economy reacts.",
-                "dr_smith": "I would aim for 12.5% to 13.5%."
-            },
-            "fiscal_panel": {
-                "view_only": true,
-                "values": {
-                    "spending_bn": 30,
-                    "tax_rate": 24,
-                    "deficit_pct_gdp": 3,
-                    "debt_pct_gdp": 55
-                },
-                "minister_move": "Keeps last year's spending plan."
-            },
-            "talk_to_minister": {
-                "prompt": "Governor, I hope you won't make my job harder.",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "We share the same goal: stable prices help your budget too.",
-                        "effects": {
-                            "minister_relationship": 1
-                        },
-                        "effect_text": "Minister one step closer"
-                    },
-                    {
-                        "id": "B",
-                        "text": "The bank decides rates on its own.",
-                        "effects": {
-                            "minister_relationship": 0,
-                            "credibility": "small_gain"
-                        },
-                        "effect_text": "No change, small Credibility gain"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Your spending caused this inflation.",
-                        "effects": {
-                            "minister_relationship": -1
-                        },
-                        "effect_text": "Minister one step away"
-                    }
-                ]
-            },
-            "question": {
-                "prompt": "What is driving inflation this quarter?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Too much demand: the credit boom and last year's spending"
-                    },
-                    {
-                        "id": "B",
-                        "text": "Rising energy and import costs"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Wages tied to past inflation"
-                    }
-                ],
-                "correct": "A",
-                "why": "Growth is strong and demand is above what the economy can produce."
-            },
-            "decision": {
-                "description": "Rate change (0 to +5 points); optionally advise the Minister to cut spending.",
-                "rate_change": {
-                    "min": 0,
-                    "max": 5
-                },
-                "optional_advice": [
-                    "spending_cut"
-                ]
-            },
-            "outcomes": [
-                {
-                    "choice": "big_hike",
-                    "condition": "+3 or more",
-                    "headline": "New Governor hits the brakes hard",
-                    "street_voice": {
-                        "speaker": "Bakery owner",
-                        "quote": "My oven loan just got more expensive."
-                    }
-                },
-                {
-                    "choice": "small_hike",
-                    "condition": "+1 to +2",
-                    "headline": "Cautious first step from the central bank",
-                    "street_voice": {
-                        "speaker": "Retired teacher",
-                        "quote": "Prices are still climbing."
-                    }
-                },
-                {
-                    "choice": "no_change",
-                    "condition": "0",
-                    "headline": "Governor waits as prices soar",
-                    "street_voice": {
-                        "speaker": "Kestrel blue collared worker",
-                        "quote": "My pay buys less every month."
-                    }
-                },
-                {
-                    "choice": "advised_spending_cut",
-                    "condition": "Spending-cut advice given",
-                    "headline": "Governor tells Minister to tighten the belt",
-                    "street_voice": {
-                        "speaker": "Jean",
-                        "quote": "The bank should mind its own business."
-                    }
-                }
-            ],
-            "press_conference": [
-                {
-                    "id": "A",
-                    "text": "We will do what it takes. No rate cuts this year.",
-                    "headline": "Governor vows: no cuts until prices fall",
-                    "promise_remembered": true
-                },
-                {
-                    "id": "B",
-                    "text": "Our next steps will depend on the data.",
-                    "headline": "Governor keeps options open"
-                },
-                {
-                    "id": "C",
-                    "text": "We expect to ease once the economy settles.",
-                    "headline": "Governor hints at cuts already",
-                    "effects": {
-                        "expectations": "rise"
-                    }
-                }
-            ]
-        },
-        {
-            "id": "Q2",
-            "title": "The Bite",
-            "situation": "Loan rates are up. Investment is slowing. Inflation has eased only a little.",
-            "minister": {
-                "name": "Jean",
-                "role": "Finance Minister",
-                "line": "Business is complaining. Could the bank pause?"
-            },
-            "advisors": {
-                "david": "Keep the pressure on. Pausing now wastes the work.",
-                "lauren": "Investment is already falling. Let the delay play out.",
-                "dr_smith": "Most of your Q1 move hasn't arrived yet. Check the pipeline."
-            },
-            "fiscal_panel": {
-                "view_only": true,
-                "minister_move": "Adds 1 bn in support for small businesses.",
-                "variants": [
-                    {
-                        "condition": "default",
-                        "deficit_pct_gdp": {
-                            "from": 3,
-                            "to": 3.2
-                        }
-                    },
-                    {
-                        "condition": "spending_cut_advice_adopted",
-                        "spending_bn": {
-                            "from": 30,
-                            "to": 28
-                        },
-                        "deficit_pct_gdp": {
-                            "from": 3,
-                            "to": 2.5
-                        }
-                    }
-                ]
-            },
-            "talk_to_minister": {
-                "prompt": "Business owners are calling me every day. Can you pause?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "I'll pause if the data allows it.",
-                        "effects": {
-                            "minister_relationship": 1
-                        },
-                        "effect_text": "Minister one step closer"
-                    },
-                    {
-                        "id": "B",
-                        "text": "Your small-business support is fine, but it adds to demand.",
-                        "effects": {
-                            "minister_relationship": 0
-                        },
-                        "effect_text": "No change"
-                    },
-                    {
-                        "id": "C",
-                        "text": "No pause. Inflation comes first.",
-                        "effects": {
-                            "minister_relationship": -1,
-                            "credibility": "up_if_hold_firm"
-                        },
-                        "effect_text": "Minister one step away, Credibility up if you then hold firm"
-                    }
-                ]
-            },
-            "question": {
-                "prompt": "Put the steps in order.",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Rate \u2192 loan rates \u2192 spending and investment \u2192 demand \u2192 inflation"
-                    },
-                    {
-                        "id": "B",
-                        "text": "Rate \u2192 inflation \u2192 demand \u2192 loan rates \u2192 investment"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Rate \u2192 demand \u2192 loan rates \u2192 inflation \u2192 investment"
-                    }
-                ],
-                "correct": "A",
-                "why": "The rate changes loan costs first; inflation moves last."
-            },
-            "decision": {
-                "description": "Hike again, hold, or cut.",
-                "options": [
-                    "hike",
-                    "hold",
-                    "cut"
-                ]
-            },
-            "outcomes": [
-                {
-                    "choice": "hike",
-                    "headline": "Bank tightens further as prices stay high",
-                    "street_voice": {
-                        "speaker": "Business owner",
-                        "quote": "We are cancelling our new branch."
-                    }
-                },
-                {
-                    "choice": "hold",
-                    "headline": "Bank holds steady, waits for effects",
-                    "street_voice": {
-                        "speaker": "Aylin",
-                        "quote": "At least my loan didn't go up again."
-                    }
-                },
-                {
-                    "choice": "cut",
-                    "headline": "U-turn: bank cuts after one hike",
-                    "street_voice": {
-                        "speaker": "Market wire",
-                        "quote": "Bond yields jump on doubts about the bank."
-                    }
-                }
-            ],
-            "press_conference": [
-                {
-                    "id": "A",
-                    "text": "We are staying the course.",
-                    "headline": "Bank holds its nerve"
-                },
-                {
-                    "id": "B",
-                    "text": "Most of our earlier move has not arrived yet. Patience.",
-                    "headline": "Governor explains the waiting game",
-                    "effects": {
-                        "credibility": "small_gain"
-                    }
-                },
-                {
-                    "id": "C",
-                    "text": "We hear business concerns and may pause.",
-                    "headline": "Bank softens tone",
-                    "breaks_promise": "Q1"
-                }
-            ]
-        },
-        {
-            "id": "Q3",
-            "title": "The Shock",
-            "situation": "World energy prices jump 40%. Inflation rises again.",
-            "event": {
-                "type": "energy_shock",
-                "energy_price_change_pct": 40
-            },
-            "minister": {
-                "name": "Jean",
-                "role": "Finance Minister",
-                "line": "People can't pay their heating bills. What support would you back?"
-            },
-            "advisors": {
-                "david": "If wages catch this, we lose a year. Raise again.",
-                "lauren": "This is an energy shock. Raising rates will only deepen the slowdown.",
-                "dr_smith": "Hold the rate and back targeted support for low-income homes."
-            },
-            "fiscal_panel": {
-                "view_only": true,
-                "minister_move": "Shows the energy support the Minister chooses.",
-                "variants": [
-                    {
-                        "condition": "none",
-                        "deficit_pct_gdp": 3.2
-                    },
-                    {
-                        "condition": "targeted",
-                        "deficit_pct_gdp": 3.6
-                    },
-                    {
-                        "condition": "universal_price_cap",
-                        "deficit_pct_gdp": 4.7
-                    }
-                ]
-            },
-            "talk_to_minister": {
-                "prompt": "Tell me honestly: what support would you back?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Targeted help for low-income homes. It's cheaper and doesn't fuel demand.",
-                        "effects": {
-                            "minister_relationship": 0
-                        },
-                        "effect_text": "No change"
-                    },
-                    {
-                        "id": "B",
-                        "text": "A price cap. People need relief now.",
-                        "effects": {
-                            "minister_relationship": 1
-                        },
-                        "effect_text": "Minister one step closer"
-                    },
-                    {
-                        "id": "C",
-                        "text": "No support. We can't afford it.",
-                        "effects": {
-                            "minister_relationship": -1
-                        },
-                        "effect_text": "Minister one step away"
-                    }
-                ]
-            },
-            "question": {
-                "prompt": "Is this the same kind of inflation as Q1?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Yes, too much demand again"
-                    },
-                    {
-                        "id": "B",
-                        "text": "No, it comes from rising costs (an energy shock)"
-                    },
-                    {
-                        "id": "C",
-                        "text": "No, it was caused by your rate hike"
-                    }
-                ],
-                "correct": "B",
-                "why": "Energy prices rose outside Metunia. A rate hike cannot lower them."
-            },
-            "decision": {
-                "description": "Rate change; advice on energy support: none, targeted support, or a universal price cap.",
-                "rate_change": true,
-                "energy_support_advice": [
-                    "none",
-                    "targeted",
-                    "universal_price_cap"
-                ],
-                "minister_follow_rule": "The Minister follows your advice if your relationship is Neutral or better; otherwise he picks the price cap."
-            },
-            "outcomes": [
-                {
-                    "choice": "no_support",
-                    "headline": "No help with bills, says Governor",
-                    "street_voice": {
-                        "speaker": "Ali (pensioner)",
-                        "quote": "I'm choosing between heat and food."
-                    }
-                },
-                {
-                    "choice": "targeted_support",
-                    "headline": "Help aimed at poorest households",
-                    "street_voice": {
-                        "speaker": "Mother of three",
-                        "quote": "The voucher covers half our gas bill."
-                    }
-                },
-                {
-                    "choice": "universal_price_cap",
-                    "headline": "Price cap shields everyone from the shock",
-                    "street_voice": {
-                        "speaker": "Economist op-ed",
-                        "quote": "Who pays for the cap later?"
-                    }
-                },
-                {
-                    "choice": "hike_into_shock",
-                    "headline": "Bank raises rates despite energy shock",
-                    "street_voice": {
-                        "speaker": "Kestrel worker",
-                        "quote": "They're cutting a shift at the plant."
-                    }
-                }
-            ],
-            "press_conference": [
-                {
-                    "id": "A",
-                    "text": "This is an energy shock. We will not let it spread into wages.",
-                    "headline": "Governor draws a line on wages"
-                },
-                {
-                    "id": "B",
-                    "text": "Rates cannot lower energy prices; we will look through it.",
-                    "headline": "Bank won't chase oil prices",
-                    "risk": "risky_if_low_credibility"
-                },
-                {
-                    "id": "C",
-                    "text": "We will act forcefully against all inflation.",
-                    "headline": "Governor promises to fight every price rise",
-                    "promise_remembered": true
-                }
-            ]
-        },
-        {
-            "id": "Q4",
-            "title": "The Bill",
-            "situation": "Inflation is falling. Unemployment is rising. Approval is down. This rate is where Chapter 2 starts.",
-            "carries_rate_to_next_chapter": true,
-            "minister": {
-                "name": "Jean",
-                "role": "Finance Minister",
-                "line": "An election is coming. Rates need to come down."
-            },
-            "advisors": {
-                "david": "Hold. A cut now tells everyone we were never serious.",
-                "lauren": "Unemployment is rising. Start cutting.",
-                "dr_smith": "Hold this quarter. Cut once inflation is clearly below 7%."
-            },
-            "fiscal_panel": {
-                "view_only": true,
-                "minister_move": "Cuts income tax 24% \u2192 23% before next year's vote.",
-                "values": {
-                    "tax_rate": {
-                        "from": 24,
-                        "to": 23
-                    },
-                    "deficit_change_pct_gdp": 0.5,
-                    "debt_comparison": "Debt for the year is shown against last year's 55%."
-                }
-            },
-            "talk_to_minister": {
-                "prompt": "I've cut taxes a little. Will you cut rates to match?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Only when inflation is clearly below 7%.",
-                        "effects": {
-                            "minister_relationship": 0,
-                            "credibility": "up"
-                        },
-                        "effect_text": "No change, Credibility up"
-                    },
-                    {
-                        "id": "B",
-                        "text": "Yes, let's support people together.",
-                        "effects": {
-                            "minister_relationship": 1,
-                            "credibility": "down_if_inflation_high"
-                        },
-                        "effect_text": "Minister one step closer, Credibility down if inflation is still high"
-                    },
-                    {
-                        "id": "C",
-                        "text": "A tax cut now works against my rate policy.",
-                        "effects": {
-                            "minister_relationship": -1
-                        },
-                        "effect_text": "Minister one step away"
-                    }
-                ]
-            },
-            "question": {
-                "prompt": "Why did unemployment rise now after a decision you made in Q1?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Rate changes reach jobs a few quarters later"
-                    },
-                    {
-                        "id": "B",
-                        "text": "The energy shock caused all of it"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Unemployment always rises in Q4"
-                    }
-                ],
-                "correct": "A"
-            },
-            "decision": {
-                "description": "Hold, cut, or hike once more.",
-                "options": [
-                    "hold",
-                    "cut",
-                    "hike"
-                ]
-            },
-            "outcomes": [
-                {
-                    "choice": "hold",
-                    "headline": "Is the cure worse than the disease?",
-                    "street_voice": {
-                        "speaker": "Kestrel worker",
-                        "quote": "Half my team is on short hours."
-                    }
-                },
-                {
-                    "choice": "cut",
-                    "headline": "Bank starts cutting as jobs suffer",
-                    "street_voice": {
-                        "speaker": "Aylin",
-                        "quote": "Maybe I can buy that oven after all."
-                    }
-                },
-                {
-                    "choice": "hike",
-                    "headline": "Bank keeps squeezing despite job losses",
-                    "street_voice": {
-                        "speaker": "Union leader",
-                        "quote": "We will not pay for this crisis."
-                    }
-                },
-                {
-                    "choice": "target_met",
-                    "condition": "Any choice, inflation below 7%",
-                    "headline": "Inflation back under 7%",
-                    "street_voice": {
-                        "speaker": "Retired teacher",
-                        "quote": "The market feels calmer."
-                    }
-                }
-            ],
-            "press_conference": [
-                {
-                    "id": "A",
-                    "text": "The worst is behind us. We stay careful.",
-                    "headline": "Cautious optimism at the central bank"
-                },
-                {
-                    "id": "B",
-                    "text": "We know jobs are suffering; support is coming next year.",
-                    "headline": "Governor promises relief",
-                    "promise_remembered": true
-                },
-                {
-                    "id": "C",
-                    "text": "Inflation is beaten.",
-                    "headline": "Governor declares victory",
-                    "effects": {
-                        "credibility": "falls_if_inflation_above_7"
-                    }
-                }
-            ]
-        }
-    ],
-    "council_hearing": {
-        "chair": "Varga",
-        "questions": [
-            {
-                "id": 1,
-                "prompt": "Unemployment rose by Q4. Which decision caused most of it?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "The rate hike in Q1: rate changes reach jobs a few quarters later"
-                    },
-                    {
-                        "id": "B",
-                        "text": "The rate decision in Q4: jobs react in the same quarter"
-                    },
-                    {
-                        "id": "C",
-                        "text": "The Minister's tax cut in Q4"
-                    },
-                    {
-                        "id": "D",
-                        "text": "None: the energy shock caused all of it"
-                    }
-                ],
-                "correct": "A",
-                "why": "A rate change takes a few quarters to reach hiring, so the jobs lost by Q4 mostly trace back to the Q1 decision."
-            },
-            {
-                "id": 2,
-                "prompt": "Inflation jumped in Q3. Would a bigger hike in Q3 have stopped it?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Yes: a bigger hike lowers energy prices right away"
-                    },
-                    {
-                        "id": "B",
-                        "text": "No: the jump came from energy costs abroad, and a hike takes quarters to work"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Yes: Q3 inflation came from too much demand"
-                    }
-                ],
-                "correct": "B",
-                "why": "The Q3 jump was a cost shock from outside Metunia. A hike cannot lower world energy prices, and its effect on demand arrives too late to stop the jump."
-            },
-            {
-                "id": 3,
-                "prompt": "The policy rate was 10% and expected inflation 10%. What was the real rate?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "20%"
-                    },
-                    {
-                        "id": "B",
-                        "text": "10%"
-                    },
-                    {
-                        "id": "C",
-                        "text": "0%"
-                    },
-                    {
-                        "id": "D",
-                        "text": "-10%"
-                    }
-                ],
-                "correct": "C",
-                "why": "Real rate = policy rate \u2212 expected inflation = 10% \u2212 10% = 0%."
-            },
-            {
-                "id": 4,
-                "prompt": "If the price cap stays and then ends next year, what happens?",
-                "options": [
-                    {
-                        "id": "A",
-                        "text": "Inflation jumps when the cap ends, and the budget carries the cost while it lasts"
-                    },
-                    {
-                        "id": "B",
-                        "text": "Inflation stays low after the cap ends, and the budget improves"
-                    },
-                    {
-                        "id": "C",
-                        "text": "Nothing changes: the cap has no effect on inflation or the budget"
-                    }
-                ],
-                "correct": "A",
-                "why": "The cap hides energy costs instead of removing them: the deficit and debt grow while it runs, and prices catch up when it ends."
-            }
-        ]
-    },
-    "flags": [
-        {
-            "id": "tight_start",
-            "label": "Tight start"
-        },
-        {
-            "id": "soft_on_prices",
-            "label": "Soft on prices"
-        },
-        {
-            "id": "subsidy_dependence",
-            "label": "Subsidy dependence",
-            "trigger": "price cap"
-        },
-        {
-            "id": "targeted_design",
-            "label": "Targeted design",
-            "trigger": "targeted support"
-        },
-        {
-            "id": "word_is_bond",
-            "label": "Word is bond"
-        },
-        {
-            "id": "broken_guidance",
-            "label": "Broken guidance"
-        },
-        {
-            "id": "fiscal_hawk",
-            "label": "Fiscal hawk",
-            "trigger": "spending cut adopted"
-        }
+  "chapter": 1,
+  "id": "the_fever",
+  "title": "The Fever",
+  "notes": [
+    "All numbers are placeholders until the engine is tuned.",
+    "News is written for the main choices; the game picks the outcome row that matches what the player did.",
+    "Gameplay values are placeholders until the engine is tuned; condition_code fields are suggested engine variable names.",
+    "CEIT 435 prototype chapter: it starts from a fixed state with no carry-over, so flags are recorded but not read."
+  ],
+  "role": {
+    "player": "governor",
+    "desk": "monetary",
+    "minister": "computer_controlled",
+    "fiscal_panel": "view_only",
+    "player_can_advise_minister": true
+  },
+  "role_text": "Governor of the Central Bank (Monetary Desk). Jean is computer-controlled; the fiscal panel is view-only and the player can advise him. Help level: Guided; Q1 is the tutorial.",
+  "help_level": {
+    "level": 1,
+    "dr_smith_recommend": "shown_every_quarter",
+    "hints_per_question": 2,
+    "highlighted_options": true,
+    "concept_cards": "open_automatically",
+    "name": "guided",
+    "always_free": [
+      "dr_smith explain lines",
+      "concept cards",
+      "Why? card",
+      "hawk and dove",
+      "risk warnings"
     ]
+  },
+  "tutorial_quarter": "Q1",
+  "mandate": {
+    "from": "Economic Development Council, Chair Varga",
+    "letter": "Governor, put inflation on a path back below 7%: at the end of the year the bank's projection must show inflation under 7% by the end of next year. Unemployment must not rise above 7% at any point. The Council's projection leaves out temporary price measures such as a price cap.",
+    "targets": {
+      "projected_inflation_below": 7,
+      "projection_horizon": "end_of_next_year",
+      "checked_at": "end_of_year",
+      "unemployment_max": 7,
+      "unemployment_check": "every_quarter",
+      "projection_excludes_temporary_price_measures": true
+    }
+  },
+  "opening_cards": [
+    "The old Governor resigns. Inflation is 12% after a credit boom and an election-year spending spree.",
+    "You are sworn in as Governor of the Central Bank of Metunia.",
+    "The Economic Development Council hands you the mandate letter."
+  ],
+  "minister_rule": {
+    "talk_frequency": "once_per_quarter",
+    "follows_governor_advice": true,
+    "exception": {
+      "condition": "approval_below",
+      "value": 40,
+      "then": "picks_politically_easiest_option"
+    },
+    "text": "from Q2, once a quarter in the Decision step, Jean says something and the player picks a reply. Jean follows the Governor's advice unless Public Approval is below 40; then he picks the politically easiest option.",
+    "from_quarter": "Q2",
+    "step": "decision",
+    "speaks_in_committee": false
+  },
+  "levers": {
+    "policy_rate": {
+      "start": 10,
+      "step": 0.25,
+      "max_change_per_quarter": 2,
+      "risk_warning": {
+        "move_at_least": 1,
+        "direction_change": true
+      }
+    },
+    "press_statement": true,
+    "advice_to_minister": {
+      "from_quarter": "Q2",
+      "options": [
+        "spending_cut",
+        "energy_support"
+      ]
+    },
+    "text": "starts at 10%; moves in 0.25-point steps, at most 2 points per quarter. A move of 1 point or more, or a change of direction, shows a risk warning."
+  },
+  "lever_intro_screen": "tutorial_in_Q1",
+  "starting_state": {
+    "inflation": 12,
+    "unemployment": 4.6,
+    "growth": 4,
+    "policy_rate": 10,
+    "fiscal": {
+      "spending_bn": 34,
+      "spending_pct_gdp": 17,
+      "revenue_pct_gdp": 28,
+      "deficit_pct_gdp": 3.55,
+      "debt_pct_gdp": 55,
+      "gdp_bn": 200,
+      "placeholder": true,
+      "note": "Restated from the engine baseline (IDD Issue 24); to be revised from an engine run."
+    }
+  },
+  "dismissal": {
+    "governor": {
+      "credibility_at_or_below": 25,
+      "then": "confidence_vote_lost_governor_dismissed_chapter_restarts"
+    }
+  },
+  "engine_note": "the projection run sets the subsidy to 0 (Sub = 0), because the price cap ends as planned in Chapter 3. Without this, holding the rate at 10% with the cap passes (projected inflation 5.8); the same policy without the cap gives 8.7, and targeted support alone 7.7. Rerun the Chapter 1 tests after the change.",
+  "pre_chapter_diagnostic": [
+    {
+      "id": "Ch1-P1-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "P1",
+      "objective_text": "Prerequisite (ECON 102): distinguish nominal from real values; real growth is about nominal growth minus inflation.",
+      "bloom": "Understand",
+      "tier": "Prerequisite",
+      "item_type": "MCQ (single)",
+      "stem": "Nominal GDP rose by 8% this year and the price level rose by 5%. By about how much did real GDP grow?",
+      "options": [
+        "A) About 3%",
+        "B) About 8%",
+        "C) About 13%",
+        "D) About 5%",
+        "I'm not sure"
+      ],
+      "correct": "A",
+      "scoring": "Not counted toward the chapter pass. 1 pt (0/1). 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "B: treats nominal growth as real growth. C: adds price growth instead of subtracting it. D: confuses inflation with real growth.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Real growth is roughly nominal growth minus inflation: 8% - 5% = about 3%. This nominal/real distinction is needed for A2 and A3.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Easy",
+      "notes": "Prerequisite (ECON 102). If missed: pin the 'Nominal vs real' concept card in Chapter 1."
+    },
+    {
+      "id": "Ch1-P2-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "P2",
+      "objective_text": "Prerequisite (ECON 101): predict how a supply or demand shift changes equilibrium price and quantity in one market.",
+      "bloom": "Understand",
+      "tier": "Prerequisite",
+      "item_type": "MCQ (single)",
+      "stem": "In the market for steel, the cost of the energy used to make steel rises sharply. What happens to the equilibrium price and quantity of steel?",
+      "options": [
+        "A) Price rises, quantity falls",
+        "B) Price rises, quantity rises",
+        "C) Price falls, quantity falls",
+        "D) Price falls, quantity rises",
+        "I'm not sure"
+      ],
+      "correct": "A",
+      "scoring": "Not counted toward the chapter pass. 1 pt (0/1). 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "B: treats a cost rise as a demand increase. C: thinks firms lower prices when their costs rise. D: direction error on both.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Higher input costs shift supply left: price up, quantity down. The same logic, for the whole economy, is the AS shift in A5.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Easy",
+      "notes": "Prerequisite (ECON 101). If missed: pin the 'Supply and demand' concept card before the AD-AS card."
+    },
+    {
+      "id": "Ch1-A1-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "A1",
+      "objective_text": "Given inflation rates for two consecutive quarters, learners will classify the change as rising inflation, disinflation or deflation, correctly in at least 4 of 5 items.",
+      "bloom": "Understand",
+      "tier": "Core",
+      "item_type": "Classification (5 parts)",
+      "stem": "Classify each change in annual inflation (previous quarter -> this quarter) as Rising inflation, Disinflation or Deflation.\n(a) 3.0% -> 5.5%\n(b) 10.0% -> 7.0%\n(c) 0.8% -> -0.5%\n(d) 4.0% -> 1.0%\n(e) -2.0% -> -0.5%",
+      "options": [
+        "Rising inflation",
+        "Disinflation",
+        "Deflation",
+        "I'm not sure"
+      ],
+      "correct": "(a) Rising inflation (b) Disinflation (c) Deflation (d) Disinflation (e) Deflation",
+      "scoring": "Not counted toward the chapter pass. 5 parts, 0.2 pt each; mastery flag if >= 4/5 (same rule as the summative item). 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "Same misconception targets as Ch1-A1-S: (d) 'low inflation = deflation', (e) 'the rate went up, so inflation is rising'.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Below 0% = deflation; otherwise higher = rising inflation, lower = disinflation.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Medium",
+      "notes": "Pre/post pair: Ch1-A1-S."
+    },
+    {
+      "id": "Ch1-A3-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "A3",
+      "objective_text": "Given the policy rate and 12-month inflation expectations, learners will calculate the ex-ante real interest rate to within ±0.5 percentage points in at least 4 of 5 items.",
+      "bloom": "Apply",
+      "tier": "Core",
+      "item_type": "Numeric entry (5 instances, item model)",
+      "stem": "Calculate the ex-ante real interest rate (%) for each case.\n(a) Policy rate 9%, expected inflation 6%, current inflation 8%\n(b) Policy rate 5%, expected inflation 7%, current inflation 4%\n(c) Policy rate 7%, expected inflation 4.5%, current inflation 2%\n(d) Policy rate 11%, expected inflation 8.5%, current inflation 10%\n(e) Policy rate 3%, expected inflation 3%, current inflation 5%",
+      "options": [],
+      "correct": "(a) 3.0 (b) -2.0 (c) 2.5 (d) 2.5 (e) 0.0",
+      "scoring": "Not counted toward the chapter pass. 5 parts, 0.2 pt each; mastery flag if >= 4/5 (same rule as the summative item); each within +/-0.5 pp. 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "Current inflation is a lure; answers using it ((a) 1, (b) 1, (c) 5, (d) 1, (e) -2) are logged as 'ex-post vs ex-ante' confusion. Every lure value lies outside the +/-0.5 tolerance, so a lure answer is never scored correct.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Real rate = policy rate - EXPECTED inflation.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Medium",
+      "notes": "Pre/post pair: Ch1-A3-S. Generated from the same item model."
+    },
+    {
+      "id": "Ch1-A5-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "A5",
+      "objective_text": "Given a news event (e.g., an energy price jump, a credit boom, a tax cut), learners will differentiate whether it shifts aggregate demand or aggregate supply on an AD-AS diagram, correctly for at least 4 of 5 events.",
+      "bloom": "Analyze",
+      "tier": "Core",
+      "item_type": "Classification (5 parts)",
+      "stem": "Each news report contains one event that shifts a curve and some extra detail. State which curve shifts FIRST (AD or AS) and in which direction.\n(a) A drought destroys half the harvest; supermarkets report long queues\n(b) Households become optimistic and spend more; firms say their order books are full\n(c) The government cuts its spending; ministries say they will save on office costs\n(d) World oil prices fall sharply; airlines advertise cheaper tickets\n(e) The central bank cuts the policy rate; firms say their interest bill is smaller",
+      "options": [
+        "AD right",
+        "AD left",
+        "AS right",
+        "AS left",
+        "I'm not sure"
+      ],
+      "correct": "(a) AS left (b) AD right (c) AD left (d) AS right (e) AD right",
+      "scoring": "Not counted toward the chapter pass. 5 parts, 0.2 pt each; mastery flag if >= 4/5 (same rule as the summative item); the curve must be correct, the direction is logged. 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "(e) checks whether a rate change is seen as a cost shock ('interest bill'); (d) checks that supply shocks can be positive; (a) and (b) add details that point to the other curve (queues, full order books).",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Spending decisions shift AD; production costs and capacity shift AS.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Medium",
+      "notes": "Pre/post pair: Ch1-A5-S."
+    },
+    {
+      "id": "Ch1-B1-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "B1",
+      "objective_text": "Given a change in the policy rate, learners will predict the direction of change in market interest rates, investment, aggregate demand and inflation, correctly for at least 3 of the 4 variables.",
+      "bloom": "Understand",
+      "tier": "Core",
+      "item_type": "Prediction grid (4 variables)",
+      "stem": "A central bank RAISES its policy rate by 2 points. Predict the direction of change (Up / Down) in: (a) market interest rates (b) investment (c) aggregate demand (d) inflation (over the next year).",
+      "options": [
+        "Up",
+        "Down",
+        "I'm not sure"
+      ],
+      "correct": "(a) Up (b) Down (c) Down (d) Down",
+      "scoring": "Not counted toward the chapter pass. 4 parts, 0.25 pt each; mastery flag if >= 3/4. 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "'Inflation Up' signals the cost-channel misconception; 'market rates Down' signals that policy and market rates are not linked.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Higher policy rate -> higher loan rates -> less investment -> lower demand -> lower inflation.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Easy",
+      "notes": "Pre/post pair: Ch1-B1-S (direction reversed: the summative uses a cut, so a memorised phrase does not carry over)."
+    },
+    {
+      "id": "Ch1-B2-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "B2",
+      "objective_text": "Given a rate decision and the following four quarters of indicators, learners will differentiate immediate effects from lagged effects, correctly sorting at least 4 of 5 listed effects.",
+      "bloom": "Analyze",
+      "tier": "Core",
+      "item_type": "Sorting (5 effects, from a 5-quarter indicator table)",
+      "stem": "A central bank CUT its policy rate from 8% to 6% in Q1. Use the table to sort each effect into Immediate (in Q1, the quarter of the decision) or Lagged (Q2-Q4).\nQuarter: Q0 | Q1 | Q2 | Q3 | Q4\nPolicy rate %: 8 | 6 | 6 | 6 | 6\nLoan rate %: 9.5 | 7.6 | 7.5 | 7.5 | 7.5\nExpected inflation %: 2.0 | 2.4 | 2.5 | 2.7 | 2.9\nInvestment growth %: -1.0 | -0.7 | 1.5 | 3.6 | 3.2\nInflation %: 1.8 | 1.8 | 2.0 | 2.4 | 2.8\nUnemployment %: 7.5 | 7.5 | 7.3 | 6.9 | 6.6\n(a) Banks lower loan rates\n(b) Expected inflation first moves\n(c) Investment growth reaches its peak\n(d) Inflation starts to rise\n(e) Unemployment starts to fall",
+      "options": [
+        "Immediate",
+        "Lagged",
+        "I'm not sure"
+      ],
+      "correct": "(a) Immediate (b) Immediate (c) Lagged (d) Lagged (e) Lagged",
+      "scoring": "Not counted toward the chapter pass. 5 parts, 0.2 pt each; mastery flag if >= 4/5 (same rule as the summative item). 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "Putting (d) or (e) under Immediate shows the 'policy works at once' belief, a learning difficulty named in LDD 2.3.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Financial prices and expectations react at once; spending, jobs and inflation follow with a lag.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Medium",
+      "notes": "Pre/post pair: Ch1-B2-S (direction reversed). LDD B2 condition 'given the following four quarters of indicators' is met by the table."
+    },
+    {
+      "id": "Ch1-B7-D",
+      "use": "diagnostic",
+      "quarter": "Pre",
+      "loop_step": "Pre-chapter diagnostic (before Opening)",
+      "objective": "B7",
+      "objective_text": "Given a Phillips curve plot of the economy's quarterly positions, learners will differentiate movements along the curve from shifts of the curve, correctly for at least 3 of 4 movements.",
+      "bloom": "Analyze",
+      "tier": "Core",
+      "item_type": "Classification (4 movements, from a plotted chart)",
+      "stem": "The chart plots an economy's quarterly positions (unemployment %, inflation %) and the expected inflation reported each quarter. Classify each movement as Along the curve, Shift up or Shift down.\nP1: (6.5, 3.0), expected 3.0\nP2: (6.0, 3.5), expected 3.0, after a government spending boom\nP3: (6.0, 5.5), expected 5.0, after the central bank broke a promise\nP4: (6.0, 4.0), expected 5.0, after world oil prices fell 30%\nP5: (6.6, 3.4), expected 5.0, after a tax rise lowered demand\n(a) P1 -> P2 (b) P2 -> P3 (c) P3 -> P4 (d) P4 -> P5",
+      "options": [
+        "Along the curve",
+        "Shift up",
+        "Shift down",
+        "I'm not sure"
+      ],
+      "correct": "(a) Along (b) Shift up (c) Shift down (d) Along",
+      "scoring": "Not counted toward the chapter pass. 4 parts, 0.25 pt each; mastery flag if >= 3/4. 'I'm not sure' = 0 and is logged as 'not yet known'",
+      "distractor_rationale": "(a) catches 'inflation up = curve shifted up'; (c) catches treating a supply shock as a demand movement. Phillips curve shifts are a difficulty named in LDD 2.3.",
+      "feedback": "Not shown per item (learner sees only the end summary). For instructors: Demand changes move along the curve; expectations and supply shocks shift it.",
+      "hints": "none (diagnostic)",
+      "difficulty": "Hard",
+      "notes": "Pre/post pair: Ch1-B7-S. UI: draw P1-P5 as a scatter with arrows and the expected-inflation value at each point (LDD B7 condition 'given a Phillips curve plot')."
+    }
+  ],
+  "quarters": [
+    {
+      "id": "Q1",
+      "title": "First Meeting",
+      "tutorial": true,
+      "quarter_opening": {
+        "voices": [
+          {
+            "speaker": "Jean",
+            "line": "Please don't choke the recovery. My budget is already tight."
+          }
+        ]
+      },
+      "situation": "Inflation 12%, unemployment 4.6%, growth 4%, loans growing fast.",
+      "advisors": {
+        "david": "Raise by the full 2 points now. Credibility is built on day one.",
+        "lauren": "1 point is enough. Let's see how the economy reacts.",
+        "dr_smith": {
+          "type": "recommend",
+          "text": "I would aim for 11.5% to 12% this quarter. A path to 12–14% over the year fits the evidence.",
+          "visibility": "shown_every_quarter"
+        }
+      },
+      "fiscal_panel": {
+        "view_only": true,
+        "values": {
+          "spending_bn": 34,
+          "spending_pct_gdp": 17,
+          "revenue_pct_gdp": 28,
+          "deficit_pct_gdp": 3.55,
+          "debt_pct_gdp": 55
+        },
+        "placeholder": true,
+        "minister_move": "Keeps last year's spending plan.",
+        "text": "spending 34 bn (17% of GDP) · revenue 28% of GDP · deficit 3.55% of GDP · debt 55% of GDP. Minister's move: keeps last year's spending plan."
+      },
+      "question": {
+        "prompt": "What is driving inflation this quarter?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Too much demand: the credit boom and last year's spending"
+          },
+          {
+            "id": "B",
+            "text": "Rising energy and import costs"
+          },
+          {
+            "id": "C",
+            "text": "Wages tied to past inflation"
+          }
+        ],
+        "correct": "A",
+        "why": "Growth is strong and demand is above what the economy can produce.",
+        "step": "committee",
+        "scored": false,
+        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+      },
+      "decision": {
+        "description": "rate change (up to 2 points). A move of 1 point or more shows a risk warning, which says: \"A warning does not mean the move is wrong. It asks you to check it.\"",
+        "rate_change": {
+          "min": -2,
+          "max": 2,
+          "step": 0.25
+        }
+      },
+      "outcomes": [
+        {
+          "choice": "big_hike",
+          "label": "Big hike (+1.5 to +2)",
+          "condition": "+1.5 to +2",
+          "headline": "New Governor hits the brakes hard",
+          "street_voice": {
+            "speaker": "Bakery owner",
+            "quote": "My oven loan just got more expensive."
+          }
+        },
+        {
+          "choice": "small_hike",
+          "label": "Small hike (+0.25 to +1)",
+          "condition": "+0.25 to +1",
+          "headline": "Cautious first step from the central bank",
+          "street_voice": {
+            "speaker": "Retired teacher",
+            "quote": "Prices are still climbing."
+          }
+        },
+        {
+          "choice": "no_change",
+          "label": "No change",
+          "headline": "Governor waits as prices soar",
+          "street_voice": {
+            "speaker": "Kestrel blue collared worker",
+            "quote": "My pay buys less every month."
+          }
+        }
+      ],
+      "press_conference": [
+        {
+          "id": "A",
+          "text": "We will do what it takes. No rate cuts this year.",
+          "headline": "Governor vows: no cuts until prices fall",
+          "promise_remembered": true,
+          "stance": "hawkish",
+          "guidance": "tight"
+        },
+        {
+          "id": "B",
+          "text": "Our next steps will depend on the data.",
+          "headline": "Governor keeps options open",
+          "stance": "neutral",
+          "guidance": "data_dependent"
+        },
+        {
+          "id": "C",
+          "text": "We expect to ease once the economy settles.",
+          "headline": "Governor hints at cuts already",
+          "stance": "dovish",
+          "guidance": "easing_possible",
+          "effects_text": [
+            "expectations rise"
+          ]
+        }
+      ],
+      "assessment_items": [
+        {
+          "id": "Ch1-A3-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Committee (quiz)",
+          "objective": "A3",
+          "objective_text": "Given the policy rate and 12-month inflation expectations, learners will calculate the ex-ante real interest rate to within ±0.5 percentage points in at least 4 of 5 items.",
+          "bloom": "Apply",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Committee, Q1 (tutorial). The policy rate is 10%. Inflation is 12% and households and firms expect 10% inflation over the next 12 months. What is the ex-ante real interest rate?",
+          "options": [
+            "A) -2%",
+            "B) 0%",
+            "C) 10%",
+            "D) 22%"
+          ],
+          "correct": "B",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "A: uses actual inflation (ex-post) instead of expected inflation. C: treats the nominal rate as the real rate ('10% is already high'). D: adds instead of subtracting.",
+          "feedback": "Ex-ante real rate = policy rate - expected inflation = 10 - 10 = 0%. Metunia's neutral real rate is 3%, so a real rate of 0% still STIMULATES the economy, even though 10% sounds high. This is why David (the hawk) argues for a rise.",
+          "hints": "Hint 1: Real = nominal minus inflation. Hint 2: 'Ex-ante' means looking forward: use EXPECTED inflation.",
+          "difficulty": "Easy",
+          "notes": "Uses engine v0.2 start values (i=10, pie=10, r*=3)."
+        },
+        {
+          "id": "Ch1-A4-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Briefing",
+          "objective": "A4",
+          "objective_text": "Given actual and potential output, learners will classify the output gap as positive or negative, correctly in at least 4 of 5 items.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Briefing, Q1 (tutorial). Potential output is 100 and actual output is 103.5. What does the output gap tell the Governor?",
+          "options": [
+            "A) Positive gap: the economy is producing above capacity, which adds to inflation pressure",
+            "B) Negative gap: the economy is producing below capacity",
+            "C) Positive gap: unemployment must be above its natural rate",
+            "D) It cannot be judged without the growth rate"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: sign confusion (actual minus potential). C: links a positive gap to HIGH unemployment; it is the opposite (Okun). D: confuses the LEVEL of output relative to capacity with its growth rate.",
+          "feedback": "Gap = (actual - potential) / potential = +3.5%. The economy is running hot: firms are stretched, unemployment (4.6%) is below its natural rate (6%) and prices are pushed up.",
+          "hints": "Hint 1: Subtract potential from actual. Hint 2: Above capacity means the economy is 'overheating'.",
+          "difficulty": "Easy"
+        },
+        {
+          "id": "Ch1-A6-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Briefing",
+          "objective": "A6",
+          "objective_text": "Given a quarterly briefing dashboard, learners will diagnose the dominant macroeconomic problem (demand-pull inflation, cost-push inflation, recession, stagflation, debt stress or external pressure), correctly in at least 3 of 4 quarters of a chapter.",
+          "bloom": "Analyze",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Briefing, Q1 (tutorial). Dashboard: inflation 12%, unemployment 4.6% (natural rate 6%), output gap +3.5%, bank loans growing fast, real interest rate 0%, energy prices stable. What is the dominant problem?",
+          "options": [
+            "A) Demand-pull inflation",
+            "B) Cost-push inflation",
+            "C) Stagflation",
+            "D) Debt stress"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: assumes all high inflation comes from costs; but energy prices are stable. C: needs weak output and high unemployment; here both point to overheating. D: deficit 3% and debt 55% are not the dominant issue.",
+          "feedback": "High inflation, low unemployment, a positive gap and a credit boom all point the same way: too much spending chasing limited output. That is demand-pull inflation, and the policy rate is the right tool.",
+          "hints": "Hint 1: Is output above or below capacity? Hint 2: Has anything raised firms' costs?",
+          "difficulty": "Easy",
+          "clash_note": "Feedback says the deficit is 3%; the Chapter 1 fiscal panel shows 3.55%. Align one of them."
+        },
+        {
+          "id": "Ch1-B1-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Forecast",
+          "objective": "B1",
+          "objective_text": "Given a change in the policy rate, learners will predict the direction of change in market interest rates, investment, aggregate demand and inflation, correctly for at least 3 of the 4 variables.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Forecast, Q1 (tutorial). You test raising the policy rate from 10% to 12%. Which chain of effects should the forecast show?",
+          "options": [
+            "A) Market rates up -> investment down -> aggregate demand down -> inflation down",
+            "B) Market rates up -> saving up -> aggregate demand up -> inflation up",
+            "C) Market rates up -> firms' borrowing costs up -> prices up -> inflation up",
+            "D) Market rates down -> investment up -> aggregate demand up -> inflation down"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: gets the saving effect right but then reverses its effect on demand. C: the 'cost channel' misconception (a rate rise is inflationary). D: thinks the policy rate and market rates move in opposite directions.",
+          "feedback": "Banks pass a higher policy rate on to loan and mortgage rates. Borrowing becomes expensive, so firms invest less and households buy fewer homes and cars. Lower demand eases inflation, but with a lag of several quarters.",
+          "hints": "Hint 1: What happens to the rate your bank charges you? Hint 2: Do people borrow more or less when loans are expensive?",
+          "difficulty": "Easy"
+        },
+        {
+          "id": "Ch1-B3-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Decision",
+          "objective": "B3",
+          "objective_text": "Given a diagnosed inflationary or recessionary problem, learners will select a policy-rate adjustment that moves the real interest rate in the direction the diagnosis requires, in at least 3 of 4 quarters.",
+          "bloom": "Apply",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Decision, Q1 (tutorial). You diagnosed demand-pull inflation. The policy rate is 10%, expected inflation is 10%, and the neutral real rate is 3%. The rate can move at most 2 points per quarter. Which decision moves the real interest rate in the direction your diagnosis requires?",
+          "options": [
+            "A) Cut to 9% to protect jobs",
+            "B) Hold at 10%, because 10% is already high",
+            "C) Raise to 12%",
+            "D) Hold, because inflation will fall by itself once the credit boom ends"
+          ],
+          "correct": "C",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: nominal illusion; 10% feels high, but the real rate is 0%, below neutral. A: treats the jobs guardrail as the main target. D: passive waiting; the credit boom is fuelled by the low real rate.",
+          "feedback": "Demand-pull inflation needs a tighter (higher) real rate. Raising to 12% lifts the real rate from 0% to about 2%: still below neutral, so more steps may be needed in later quarters.",
+          "hints": "Hint 1: Work out the real rate first. Hint 2: Is it above or below the 3% neutral rate?",
+          "difficulty": "Medium"
+        },
+        {
+          "id": "Ch1-B5-F",
+          "use": "formative",
+          "quarter": "Q1",
+          "loop_step": "Press conference",
+          "objective": "B5",
+          "objective_text": "Given two alternative press statements and the current Credibility level, learners will predict which statement moves inflation expectations more, correctly in at least 4 of 5 items.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Press conference, Q1. You have just raised the rate. Credibility is 50. Which statement will move inflation expectations down more?",
+          "options": [
+            "A) 'We will keep policy tight until inflation is back at 3%.'",
+            "B) 'We will monitor developments carefully.'",
+            "C) Both equally, because only the rate decision matters",
+            "D) B, because a cautious statement avoids market panic"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "C: ignores the expectations channel (statements only matter if people believe and act on them). D: confuses market calm with lower expectations.",
+          "feedback": "A clear commitment, matched by an actual rate rise, tells wage- and price-setters that high inflation will not be tolerated, so they expect less of it. How much it works depends on Credibility; at 50 it has a moderate effect. Promises are remembered: break it and Credibility falls.",
+          "hints": "Hint 1: Which statement tells people what you will DO? Hint 2: Does it match the decision you just made?",
+          "difficulty": "Medium"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "The Bite",
+      "situation": "Loan rates are up. Investment is slowing. Inflation has eased only a little.",
+      "warning": {
+        "source": "Market wire",
+        "text": "Energy traders expect a sharp price jump next quarter.",
+        "shown_in": "briefing"
+      },
+      "off_track": [
+        {
+          "id": "q2_off_track",
+          "checked_at": "start_of_quarter",
+          "condition": "The rate was not raised in Q1 (held or cut).",
+          "condition_code": "q1_rate_change <= 0",
+          "press_conference_replace": {
+            "B": {
+              "id": "B",
+              "text": "We are ready to act.",
+              "headline": "Governor promises action at last",
+              "stance": "hawkish",
+              "guidance": "tight"
+            }
+          },
+          "situation": "Inflation is still 12% and loans keep growing. Shops raise prices again.",
+          "advisors": {
+            "david": "We lost a quarter. Raise by the full 2 points now.",
+            "lauren": "Start small, but start. Waiting only makes the hike bigger later.",
+            "dr_smith": {
+              "type": "explain",
+              "text": "Nothing is in the pipeline yet. A hike made now still reaches inflation by the end of next year, which is what the Council's projection checks.",
+              "visibility": "always"
+            }
+          },
+          "news_rows": [
+            {
+              "headline": "Prices climb as Governor waits again",
+              "street_voice": {
+                "speaker": "retired teacher",
+                "quote": "My pension buys less every month."
+              }
+            }
+          ],
+          "talk_opening_line_instead": "Good. Business is happy. Let's keep it that way."
+        }
+      ],
+      "advisors": {
+        "david": "Keep the pressure on. Pausing now wastes the work.",
+        "lauren": "Investment is already falling. Let the delay play out.",
+        "dr_smith": {
+          "type": "explain",
+          "text": "Most of your Q1 move hasn't arrived yet. Check the pipeline.",
+          "visibility": "always"
+        }
+      },
+      "fiscal_panel": {
+        "view_only": true,
+        "text": "Minister adds 1 bn in support for small businesses. Spending 34 → 35 bn, deficit 3.55% → 4.05% of GDP.",
+        "minister_move": "Adds 1 bn (0.5% of GDP) in support for small businesses.",
+        "spending_bn": {
+          "from": 34,
+          "to": 35
+        },
+        "deficit_pct_gdp": {
+          "from": 3.55,
+          "to": 4.05
+        }
+      },
+      "question": {
+        "prompt": "Put the steps in order.",
+        "options": [
+          {
+            "id": "A",
+            "text": "Rate → loan rates → spending and investment → demand → inflation"
+          },
+          {
+            "id": "B",
+            "text": "Rate → inflation → demand → loan rates → investment"
+          },
+          {
+            "id": "C",
+            "text": "Rate → demand → loan rates → inflation → investment"
+          }
+        ],
+        "correct": "A",
+        "why": "The rate changes loan costs first; inflation moves last.",
+        "step": "committee",
+        "scored": false,
+        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+      },
+      "decision": {
+        "description": "hike again, hold, or cut; optionally advise the Minister to cut spending (his response shows on the fiscal panel next quarter).",
+        "options": [
+          "hike",
+          "hold",
+          "cut"
+        ],
+        "optional_advice": [
+          "spending_cut"
+        ],
+        "advice_response": "shown_on_fiscal_panel_next_quarter"
+      },
+      "talk_to_minister": {
+        "step": "decision",
+        "opening_line": "Business is complaining. Could the bank pause?",
+        "prompt": "Business owners are calling me every day. Can you pause?",
+        "options": [
+          {
+            "id": "A",
+            "text": "I'll pause if the data allows it.",
+            "effect_text": "counts as a promise to pause; Credibility falls if you hike again in Q3",
+            "effects": {
+              "promise_made": "pause",
+              "credibility": "down_if_hike_in_Q3"
+            }
+          },
+          {
+            "id": "B",
+            "text": "Your small-business support is fine, but it adds to demand.",
+            "effect_text": "no change",
+            "effects": {}
+          },
+          {
+            "id": "C",
+            "text": "No pause. Inflation comes first.",
+            "effect_text": "Jean complains in public (Approval falls slightly); Credibility up if you then hold firm",
+            "effects": {
+              "minister_action": "complains_publicly",
+              "approval": "small_loss",
+              "credibility": "up_if_hold_firm"
+            }
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "choice": "hike_again",
+          "label": "Hike again",
+          "headline": "Bank tightens further as prices stay high",
+          "street_voice": {
+            "speaker": "Business owner",
+            "quote": "We are cancelling our new branch."
+          }
+        },
+        {
+          "choice": "hold",
+          "label": "Hold",
+          "headline": "Bank holds steady, waits for effects",
+          "street_voice": {
+            "speaker": "Aylin",
+            "quote": "At least my loan didn't go up again."
+          }
+        },
+        {
+          "choice": "cut",
+          "label": "Cut",
+          "headline": "U-turn: bank cuts after one hike",
+          "street_voice": {
+            "speaker": "Market wire",
+            "quote": "Bond yields jump on doubts about the bank."
+          }
+        },
+        {
+          "choice": "advised_spending_cut",
+          "label": "Advised a spending cut",
+          "condition": "Spending-cut advice given (the Minister responds next quarter)",
+          "headline": "Governor tells Minister to tighten the belt",
+          "street_voice": {
+            "speaker": "Jean",
+            "quote": "The bank should mind its own business."
+          },
+          "shown_in_addition": true
+        }
+      ],
+      "press_conference": [
+        {
+          "id": "A",
+          "text": "We are staying the course.",
+          "headline": "Bank holds its nerve",
+          "stance": "hawkish",
+          "guidance": "tight"
+        },
+        {
+          "id": "B",
+          "text": "Most of our earlier move has not arrived yet. Patience.",
+          "headline": "Governor explains the waiting game",
+          "stance": "neutral",
+          "guidance": "data_dependent",
+          "effects_text": [
+            "small Credibility gain"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "We hear business concerns and may pause.",
+          "headline": "Bank softens tone",
+          "stance": "dovish",
+          "guidance": "easing_possible",
+          "effects_text": [
+            "breaks a Q1 promise if one was made"
+          ]
+        }
+      ],
+      "assessment_items": [
+        {
+          "id": "Ch1-A1-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Briefing",
+          "objective": "A1",
+          "objective_text": "Given inflation rates for two consecutive quarters, learners will classify the change as rising inflation, disinflation or deflation, correctly in at least 4 of 5 items.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Briefing, Q2. Metunia's annual inflation was 12.0% last quarter and is 11.1% this quarter. How should the dashboard label this change?",
+          "options": [
+            "A) Deflation: prices are now falling",
+            "B) Disinflation: prices are still rising, but more slowly",
+            "C) Rising inflation: 11.1% is far above the 3% target",
+            "D) Price stability has returned"
+          ],
+          "correct": "B",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "A: confuses a falling inflation RATE with a falling PRICE LEVEL (the most common misconception about disinflation). C: judges the level against the target instead of the change between quarters. D: equates 'lower' with 'on target'.",
+          "feedback": "Inflation fell from 12.0% to 11.1% but is still positive, so prices keep rising, only more slowly: that is disinflation. Deflation would need inflation below 0%. The target is 3%, so there is still a long way to go.",
+          "hints": "Hint 1: Is the inflation rate going up or down? Hint 2: If the rate is still above zero, are prices rising or falling?",
+          "difficulty": "Easy",
+          "notes": "[live] Bind both values to the player's own run (previous quarter -> this quarter). The values shown are the hold path of engine v0.2 (12.0 -> 11.1); after a Q1 rise they are 12.0 -> 10.9."
+        },
+        {
+          "id": "Ch1-A2-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Briefing",
+          "objective": "A2",
+          "objective_text": "Given real GDP for two consecutive quarters, learners will calculate the quarterly growth rate to within ±0.1 percentage points in at least 4 of 5 items.",
+          "bloom": "Apply",
+          "tier": "Core",
+          "item_type": "Numeric entry",
+          "stem": "Briefing, Q2. Real GDP was 410.0 billion marks in Q1 and 413.3 billion marks in Q2. What is the quarterly growth rate of real GDP, in %? (one decimal)",
+          "options": [],
+          "correct": "0.8 (accept 0.7 to 0.9)",
+          "scoring": "1 pt if within +/-0.1 pp (LDD A2 tolerance)",
+          "distractor_rationale": "Diagnostic wrong answers: 3.3 = absolute change, not a rate; 3.2 = annualised (x4) rate, the dashboard shows quarterly growth; 0.008 = forgot to convert to %.",
+          "feedback": "Growth = (413.3 - 410.0) / 410.0 x 100 = 0.80%. Always divide the change by the EARLIER value.",
+          "hints": "Hint 1: First find the change in billions. Hint 2: Divide the change by the Q1 value, then multiply by 100.",
+          "difficulty": "Easy"
+        },
+        {
+          "id": "Ch1-A5-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Committee (quiz)",
+          "objective": "A5",
+          "objective_text": "Given a news event (e.g., an energy price jump, a credit boom, a tax cut), learners will differentiate whether it shifts aggregate demand or aggregate supply on an AD-AS diagram, correctly for at least 4 of 5 events.",
+          "bloom": "Analyze",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Committee, Q2. The briefing warns that world oil prices are rising. Metunia imports most of its energy. Which curve shifts, and which way?",
+          "options": [
+            "A) Aggregate supply shifts left",
+            "B) Aggregate demand shifts left, because people spend less on other goods",
+            "C) Aggregate demand shifts right",
+            "D) Aggregate supply shifts right"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: picks a secondary effect (lower real income) instead of the primary one (higher production costs). C: thinks higher prices mean 'more spending'. D: direction error.",
+          "feedback": "Energy is an input for almost every firm. Higher energy costs mean firms supply less at each price level, so AS shifts left: prices rise while output falls (a cost-push shock). This shock arrives in Q3.",
+          "hints": "Hint 1: Who pays for energy first, households or firms? Hint 2: A change in production costs moves the supply side.",
+          "difficulty": "Medium"
+        },
+        {
+          "id": "Ch1-B2-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Outcome",
+          "objective": "B2",
+          "objective_text": "Given a rate decision and the following four quarters of indicators, learners will differentiate immediate effects from lagged effects, correctly sorting at least 4 of 5 listed effects.",
+          "bloom": "Analyze",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Outcome, Q2. You raised the policy rate in Q1. The Pipeline Tracker shows the effects still on the way. Which effect appeared FIRST?",
+          "options": [
+            "A) Banks raised loan and mortgage rates",
+            "B) Investment fell by its largest amount",
+            "C) Inflation fell to its lowest point",
+            "D) Unemployment reached its peak"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B/C/D: expecting the whole effect at once (no transmission lag). In Metunia only about 10% of a rate change reaches demand in the first quarter; the peak comes after 2-3 quarters.",
+          "feedback": "Financial prices react almost at once; spending, jobs and inflation follow over the next 1-4 quarters. That is why inflation barely moved in Q2.",
+          "hints": "Hint 1: Which of these is a price set by banks? Hint 2: Which take time because people must change plans?",
+          "difficulty": "Medium"
+        },
+        {
+          "id": "Ch1-B4-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Decision (justification)",
+          "objective": "B4",
+          "objective_text": "Given their own quarterly rate decision, learners will justify the decision using at least two dashboard indicators, scoring at least 3 on every criterion of the Policy Justification Rubric.",
+          "bloom": "Evaluate",
+          "tier": "Core",
+          "item_type": "Structured justification (4 parts)",
+          "stem": "Decision, Q2 (repeats each quarter). After you set the rate, justify it. (1) Which problem is this decision addressing? (2) Tick TWO dashboard indicators that support your decision. (3) Which mechanism will make it work? (4) Which cost or risk do you accept?",
+          "options": [
+            "(1) Demand-pull inflation / Cost-push inflation / Recession / Debt stress",
+            "(2) Inflation / Expected inflation / Real interest rate / Unemployment vs natural rate / Output gap / Public debt / Public Approval",
+            "(3) Higher borrowing costs reduce spending / Lower taxes raise income / Higher rates raise firms' costs / A stronger currency",
+            "(4) Unemployment may rise; I will slow further rises if it nears the 7% limit / Unemployment may rise / The deficit may grow / Credibility may fall / No cost"
+          ],
+          "correct": "Context-dependent (scored against the engine's diagnosis for the quarter). For a rise in Q2: (1) Demand-pull (2) any two of Inflation, Expected inflation, Real interest rate, Unemployment vs natural rate, Output gap (3) Higher borrowing costs reduce spending (4) 'Unemployment may rise; I will slow further rises if it nears the 7% limit' (level 4) or 'Unemployment may rise' (level 3)",
+          "scoring": "Policy Justification Rubric (sheet 'Rubric'): 4 criteria x 1-4. Item score = (total - 4) / 12, so all-level-1 answers score 0. Mastery flag if every criterion >= 3. Auto-scoring: each part maps to one rubric criterion (option levels: see Rubric sheet).",
+          "distractor_rationale": "'Public Approval' as evidence, 'Higher rates raise firms' costs' (cost-channel), and 'No cost' (no trade-off awareness) are the logged errors.",
+          "feedback": "Shown after submission: which criteria scored below 3 and why, with the dashboard indicators highlighted.",
+          "hints": "Hint 1: Which indicators show the problem you named? Hint 2: Every decision has a cost: what could get worse, and how would you limit it? (In Guided mode Dr. Smith's recommendation is also available.)",
+          "difficulty": "Medium",
+          "notes": "LDD 8.5.2: structured options keep B4 auto-scorable in the prototype; an optional free-text box can be scored by the instructor with the same rubric."
+        },
+        {
+          "id": "Ch1-B7-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Outcome",
+          "objective": "B7",
+          "objective_text": "Given a Phillips curve plot of the economy's quarterly positions, learners will differentiate movements along the curve from shifts of the curve, correctly for at least 3 of 4 movements.",
+          "bloom": "Analyze",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Outcome, Q2. The Phillips curve plot shows Metunia moving from (unemployment 4.6%, inflation 10.9%) in Q1 to (4.8%, 10.4%) in Q2 after your rate rise. The expected-inflation marker fell from 8.7% to 7.9%; there was no supply shock. How is this movement best described?",
+          "options": [
+            "A) Mostly a downward shift of the short-run curve, because expected inflation fell, plus a small movement along it as unemployment rose",
+            "B) Only a movement along the curve: the rate rise lowered demand",
+            "C) An upward shift of the Phillips curve",
+            "D) A movement of the natural rate of unemployment"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: ignores the change in expectations (sees every policy-driven move as 'along'). C: direction error. D: confuses actual unemployment with the natural rate.",
+          "feedback": "Expected inflation fell 0.8 points, which shifts the whole short-run curve down. Unemployment rose only 0.2 points: a small move along the curve. In Q2 most of the fall in inflation came from lower expectations; the demand effect of your rate rise is still in the pipeline.",
+          "hints": "Hint 1: Did expected inflation change between Q1 and Q2? Hint 2: How far did unemployment move?",
+          "difficulty": "Medium",
+          "notes": "[live] Bind to the player's run. Engine v0.2, 'to 12, hawkish': expected inflation 8.73 -> 7.86, inflation 10.92 -> 10.44, unemployment 4.60 -> 4.76. Key rule for other runs: if |change in expected inflation| >= 0.3 pp the key is A, otherwise B."
+        },
+        {
+          "id": "Ch1-B8-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Briefing",
+          "objective": "B8",
+          "objective_text": "Given an estimated NAIRU and the current unemployment rate, learners will predict the direction of inflationary pressure, correctly in at least 4 of 5 items.",
+          "bloom": "Understand",
+          "tier": "Supporting",
+          "item_type": "MCQ (single)",
+          "stem": "Briefing, Q2. Metunia's estimated natural rate of unemployment (NAIRU) is 6%. Unemployment is 4.6%. What does this suggest about inflation pressure?",
+          "options": [
+            "A) Upward pressure on inflation",
+            "B) Downward pressure on inflation",
+            "C) No pressure, because low unemployment is good for the economy",
+            "D) It depends only on the policy rate"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B/C: 'low unemployment is always good, so it cannot cause inflation'. D: ignores labour-market pressure.",
+          "feedback": "Unemployment below the NAIRU means a tight labour market: firms compete for workers, wages rise faster and prices follow. So inflation tends to rise.",
+          "hints": "Hint 1: Is unemployment above or below 6%? Hint 2: What happens to wages when workers are scarce?",
+          "difficulty": "Easy"
+        },
+        {
+          "id": "Ch1-E3-F",
+          "use": "formative",
+          "quarter": "Q2",
+          "loop_step": "Forecast",
+          "objective": "E3",
+          "objective_text": "Before submitting each quarterly decision, learners will predict the direction of change in three key indicators, correctly for at least 2 of 3 indicators in at least 3 of 4 quarters.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "Prediction grid (3 indicators)",
+          "stem": "Forecast, Q2. Before you submit a rise from 10% to 12% (held until Q4), predict how Q4 will differ from HOLDING the rate at 10%: inflation, unemployment, GDP growth (Higher / Lower / Same).",
+          "options": [
+            "Higher",
+            "Lower",
+            "Same"
+          ],
+          "correct": "Inflation Lower, Unemployment Higher, Growth Lower (engine v0.2 at Q4 vs the hold path: inflation -0.16 pp, unemployment +0.26 pp, growth -2.2 pp annualised)",
+          "scoring": "3 parts; mastery flag if >= 2/3 (LDD E3). Logged every quarter for the 3-of-4-quarters criterion. Scored against the engine's do-nothing run at the horizon named in the stem; a difference smaller than 0.1 pp counts as Same.",
+          "distractor_rationale": "'Inflation Higher' signals the cost-channel misconception. Comparing with this quarter instead of with holding is logged as a baseline error.",
+          "feedback": "Compared with holding, a rise slows demand: growth and inflation end up lower and unemployment higher. In Q2 itself the differences are below 0.1 pp because of lags; by Q4 they are visible.",
+          "hints": "Hint 1: Compare with holding the rate, not with this quarter. Hint 2: Effects on demand build up over 1-3 quarters; by Q4 they are visible.",
+          "difficulty": "Medium",
+          "notes": "Design choice: predictions are compared with the do-nothing path, so a shock that hits both paths does not punish a correct causal prediction."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "The Shock",
+      "situation": "World energy prices jump 40%. Inflation rises again.",
+      "event": {
+        "type": "energy_shock",
+        "energy_price_change_pct": 40,
+        "pre_planned": true,
+        "escalation": {
+          "condition": "No energy-support advice and nothing about wages in the press conference.",
+          "stages": [
+            "Unions demand pay rises that match prices (market stress)",
+            "Wage-price spiral"
+          ],
+          "starts": "next_quarter"
+        },
+        "text": "energy shock. If the player gives no energy-support advice and says nothing about wages in the press conference, it escalates next quarter: unions demand pay rises that match prices (market stress), then a wage-price spiral."
+      },
+      "off_track": [
+        {
+          "id": "q3_off_track",
+          "checked_at": "start_of_quarter",
+          "condition": "The rate has not been raised at all this year.",
+          "condition_code": "year_rate_change <= 0",
+          "situation": "World energy prices jump 40% on top of inflation that never came down. Inflation rises above 13%.",
+          "advisors": {
+            "david": "Two shocks at once and no hike in the pipeline. Raise now, or wages will lock it in.",
+            "lauren": "A hike can't lower energy prices. But demand was too high before the shock, and that part is still ours to fix.",
+            "dr_smith": {
+              "type": "recommend",
+              "text": "Help low-income homes with energy, and raise the rate for the demand part. They are two different problems.",
+              "visibility": "shown_every_quarter"
+            }
+          },
+          "news_rows": [
+            {
+              "headline": "Bank cuts while prices soar",
+              "note": "replaces \"U-turn: bank cuts after one hike\"",
+              "for_choice": "Cut\""
+            },
+            {
+              "headline": "Shock hits, and the bank still hasn't moved",
+              "street_voice": {
+                "speaker": "Ali (pensioner)",
+                "quote": "Heat, food, and now everything else."
+              },
+              "for_choice": "Hold\""
+            }
+          ]
+        }
+      ],
+      "advisors": {
+        "david": "If wages catch this, we lose a year. Raise again.",
+        "lauren": "This is an energy shock. Raising rates will only deepen the slowdown.",
+        "dr_smith": {
+          "type": "recommend",
+          "text": "Hold the rate and back targeted support for low-income homes.",
+          "visibility": "shown_every_quarter"
+        }
+      },
+      "fiscal_panel": {
+        "view_only": true,
+        "text": "shows the energy support the Minister chooses. None: deficit stays 4.05%. Targeted (1 bn, 0.5% of GDP): deficit 4.55%. Universal price cap (3 bn, 1.5% of GDP): deficit 5.55%. If he adopted your Q2 spending-cut advice, spending is 33 bn and each deficit is 1 point lower: none 3.05%, targeted 3.55%, price cap 4.55%.",
+        "minister_move": "Shows the energy support the Minister chooses.",
+        "variants": [
+          {
+            "energy_support": "none",
+            "spending_bn": 35,
+            "deficit_pct_gdp": 4.05
+          },
+          {
+            "energy_support": "targeted",
+            "support_bn": 1,
+            "support_pct_gdp": 0.5,
+            "spending_bn": 35,
+            "deficit_pct_gdp": 4.55
+          },
+          {
+            "energy_support": "universal_price_cap",
+            "support_bn": 3,
+            "support_pct_gdp": 1.5,
+            "spending_bn": 35,
+            "deficit_pct_gdp": 5.55
+          },
+          {
+            "energy_support": "none",
+            "condition": "q2_spending_cut_advice_adopted",
+            "spending_bn": 33,
+            "deficit_pct_gdp": 3.05
+          },
+          {
+            "energy_support": "targeted",
+            "condition": "q2_spending_cut_advice_adopted",
+            "spending_bn": 33,
+            "deficit_pct_gdp": 3.55
+          },
+          {
+            "energy_support": "universal_price_cap",
+            "condition": "q2_spending_cut_advice_adopted",
+            "spending_bn": 33,
+            "deficit_pct_gdp": 4.55
+          }
+        ]
+      },
+      "question": {
+        "prompt": "Is this the same kind of inflation as Q1?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Yes, too much demand again"
+          },
+          {
+            "id": "B",
+            "text": "No, it comes from rising costs (an energy shock)"
+          },
+          {
+            "id": "C",
+            "text": "No, it was caused by your rate hike"
+          }
+        ],
+        "correct": "B",
+        "why": "Energy prices rose outside Metunia. A rate hike cannot lower them.",
+        "step": "committee",
+        "scored": false,
+        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+      },
+      "decision": {
+        "description": "rate change; advice on energy support: none, targeted support, or a universal price cap. Jean follows your advice unless Public Approval is below 40; then he picks the price cap, the politically easiest option. A price cap lowers measured inflation while it lasts, but the Council's projection leaves it out.",
+        "rate_change": true,
+        "energy_support_advice": [
+          "none",
+          "targeted",
+          "universal_price_cap"
+        ],
+        "minister_follow_rule": "Jean follows your advice unless Public Approval is below 40; then he picks the price cap, the politically easiest option."
+      },
+      "talk_to_minister": {
+        "step": "decision",
+        "opening_line": "People can't pay their heating bills. What support would you back?",
+        "prompt": "Tell me honestly: what support would you back?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Targeted help for low-income homes. It's cheaper and doesn't fuel demand.",
+            "effect_text": "Jean adopts targeted support (sets \"Targeted design\")",
+            "effects": {
+              "energy_support": "targeted",
+              "flag": "targeted_design"
+            }
+          },
+          {
+            "id": "B",
+            "text": "A price cap. People need relief now.",
+            "effect_text": "Jean adopts the price cap (sets \"Subsidy dependence\")",
+            "effects": {
+              "energy_support": "universal_price_cap",
+              "flag": "subsidy_dependence"
+            }
+          },
+          {
+            "id": "C",
+            "text": "No support. We can't afford it.",
+            "effect_text": "Jean gives no support; Approval falls",
+            "effects": {
+              "energy_support": "none",
+              "approval": "down"
+            }
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "choice": "no_support",
+          "label": "No support",
+          "headline": "No help with bills, says Governor",
+          "street_voice": {
+            "speaker": "Ali (pensioner)",
+            "quote": "I'm choosing between heat and food."
+          }
+        },
+        {
+          "choice": "targeted_support",
+          "label": "Targeted support",
+          "headline": "Help aimed at poorest households",
+          "street_voice": {
+            "speaker": "Mother of three",
+            "quote": "The voucher covers half our gas bill."
+          }
+        },
+        {
+          "choice": "universal_price_cap",
+          "label": "Universal price cap",
+          "headline": "Price cap shields everyone from the shock",
+          "street_voice": {
+            "speaker": "Economist op-ed",
+            "quote": "Who pays for the cap later?"
+          }
+        },
+        {
+          "choice": "rate_hike_in_q3",
+          "label": "Rate hike in Q3 (with any support choice)",
+          "condition": "with any support choice",
+          "headline": "Bank raises rates despite energy shock",
+          "street_voice": {
+            "speaker": "Kestrel worker",
+            "quote": "They're cutting a shift at the plant."
+          }
+        }
+      ],
+      "press_conference": [
+        {
+          "id": "A",
+          "text": "This is an energy shock. We will not let it spread into wages.",
+          "headline": "Governor draws a line on wages",
+          "stance": "hawkish",
+          "guidance": "tight"
+        },
+        {
+          "id": "B",
+          "text": "Rates cannot lower energy prices; we will look through it.",
+          "headline": "Bank won't chase oil prices",
+          "stance": "neutral",
+          "guidance": "data_dependent",
+          "effects_text": [
+            "risky if Credibility is low"
+          ]
+        },
+        {
+          "id": "C",
+          "text": "We will act forcefully against all inflation.",
+          "headline": "Governor promises to fight every price rise",
+          "promise_remembered": true,
+          "stance": "hawkish",
+          "guidance": "tight"
+        }
+      ],
+      "assessment_items": [
+        {
+          "id": "Ch1-A7-F",
+          "use": "formative",
+          "quarter": "Q3",
+          "loop_step": "Committee (quiz)",
+          "objective": "A7",
+          "objective_text": "Given a change in real GDP growth, learners will predict the direction of change in unemployment (Okun's law), correctly in at least 4 of 5 items.",
+          "bloom": "Understand",
+          "tier": "Supporting",
+          "item_type": "MCQ (single)",
+          "stem": "Committee, Q3. After your rate rises, real GDP growth slowed from 4% to 1%. Potential output grows about 4% a year. What will most likely happen to unemployment?",
+          "options": [
+            "A) It rises",
+            "B) It falls, because the economy is still growing",
+            "C) It stays the same, because growth is positive",
+            "D) It falls, because inflation is coming down"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B/C: 'positive growth = fewer unemployed' misconception; Okun's law depends on growth RELATIVE to potential. D: mixes up Okun's law with the Phillips curve trade-off (and gets that direction wrong too).",
+          "feedback": "Okun's law: when output grows more slowly than potential, firms need fewer extra workers than the labour force supplies, so unemployment rises. In Metunia's model unemployment rises about 0.4 points for each point of negative output gap.",
+          "hints": "Hint 1: Compare growth with potential growth. Hint 2: What happens to hiring when demand grows slower than capacity?",
+          "difficulty": "Medium"
+        },
+        {
+          "id": "Ch1-E4-F",
+          "use": "formative",
+          "quarter": "Q3",
+          "loop_step": "Outcome",
+          "objective": "E4",
+          "objective_text": "Given a mismatch between their prediction and the actual outcome, learners will attribute the mismatch to a specific cause (transmission lag, shock, policy interaction or expectations), matching the outcome-explanation key in at least 3 of 4 cases.",
+          "bloom": "Analyze",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Outcome, Q3. You predicted that inflation would fall this quarter after two rate rises. Instead it jumped from 10.4% to 12.7%. What best explains the mismatch?",
+          "options": [
+            "A) A shock: the 40% energy price jump",
+            "B) Transmission lag: your rate rises have not worked yet",
+            "C) Policy interaction: Finance Minister Jean's spending",
+            "D) Expectations: people stopped believing you"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: partly true (lags exist) but cannot explain a JUMP of 2.3 points. C/D: possible in other quarters, but the dashboard shows no change in fiscal policy or expectations this quarter.",
+          "feedback": "The energy price jump hit costs directly (a supply shock) in Q3. Your rate rises are still working through the pipeline; the outcome is not evidence that tightening failed.",
+          "hints": "Hint 1: What new event appears in this quarter's news? Hint 2: Can a lag explain a sudden JUMP, or only a slow response?",
+          "difficulty": "Medium",
+          "notes": "Causes match the engine's outcome-explanation key (contribution decomposition)."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "The Bill",
+      "situation": "Inflation is falling. Unemployment is rising. Approval is down. This rate is where Chapter 2 starts.",
+      "off_track": [
+        {
+          "id": "still_hot",
+          "checked_at": "start_of_quarter",
+          "condition": "Projected inflation for next year is 7% or more (the rate was not raised enough, or it was cut).",
+          "condition_code": "projected_inflation >= 7",
+          "question_replace": {
+            "prompt": "Why is inflation still high at the end of the year?",
+            "options": [
+              {
+                "id": "A",
+                "text": "The rate was not raised enough, early enough, to slow demand"
+              },
+              {
+                "id": "B",
+                "text": "The energy shock alone kept it high"
+              },
+              {
+                "id": "C",
+                "text": "Inflation always falls by itself in Q4"
+              }
+            ],
+            "correct": "A",
+            "why": "A rate change reaches jobs in 1–3 quarters and inflation later (the peak comes after about 2 years), so a late or small hike works late."
+          },
+          "situation": "Inflation is still high, and the projection doesn't bring it below 7% by next year. Unemployment is low, for now.",
+          "advisors": {
+            "david": "Last chance this year. Raise, and say you will hold.",
+            "lauren": "A late hike hits jobs next year. Keep it small.",
+            "dr_smith": {
+              "type": "recommend",
+              "text": "A hike now still reaches inflation by next year. Tight guidance makes it work faster.",
+              "visibility": "shown_every_quarter"
+            }
+          },
+          "mandate_check": "The projected path is above 7%. A hike this quarter can still bend it down before the Council checks the projection at the end of the year. Cutting now would fail the mandate for certain.",
+          "news_rows": [
+            {
+              "headline": "Year ends with prices still running hot",
+              "street_voice": {
+                "speaker": "retired teacher",
+                "quote": "Prices are still climbing."
+              }
+            }
+          ]
+        },
+        {
+          "id": "overcooled",
+          "checked_at": "start_of_quarter",
+          "condition": "Unemployment is projected above 7% (the rate was raised too far, for example to 18%).",
+          "condition_code": "projected_unemployment > 7",
+          "situation": "Inflation is falling fast, but layoffs are spreading. Unemployment is heading above the Council's 7% limit.",
+          "advisors": {
+            "david": "Don't panic. Cut a little, not a lot.",
+            "lauren": "We overdid it. Cut now.",
+            "dr_smith": {
+              "type": "recommend",
+              "text": "The rate is far above what inflation needs. Cut, and explain why it isn't a U-turn.",
+              "visibility": "shown_every_quarter"
+            }
+          },
+          "mandate_check": "Unemployment above 7% fails the mandate even if inflation is on track. A cut this quarter is the way to keep it under the limit.",
+          "news_rows": [
+            {
+              "headline": "Bank's cure is costing jobs",
+              "street_voice": {
+                "speaker": "Kestrel worker",
+                "quote": "Half my team is on short hours."
+              }
+            }
+          ]
+        }
+      ],
+      "advisors": {
+        "david": "Hold. A cut now tells everyone we were never serious.",
+        "lauren": "Unemployment is rising. Start cutting.",
+        "dr_smith": {
+          "type": "recommend",
+          "text": "Hold this quarter. Cut once inflation is clearly below 7%.",
+          "visibility": "shown_every_quarter"
+        }
+      },
+      "fiscal_panel": {
+        "view_only": true,
+        "minister_move": "Cuts income tax by 0.5% of GDP (1 bn) before next year's vote.",
+        "values": {
+          "income_tax_change_pct_gdp": -0.5,
+          "deficit_change_pct_gdp": 0.5,
+          "debt_comparison": "Debt for the year is shown against last year's 55%."
+        },
+        "text": "Minister cuts income tax by 0.5% of GDP (1 bn) before next year's vote. Deficit rises by 0.5% of GDP. Debt for the year is shown against last year's 55%."
+      },
+      "question": {
+        "prompt": "Why is unemployment rising now, after rate rises made earlier in the year?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Rate changes reach jobs 1–3 quarters later"
+          },
+          {
+            "id": "B",
+            "text": "The energy shock caused all of it"
+          },
+          {
+            "id": "C",
+            "text": "Unemployment always rises in Q4"
+          }
+        ],
+        "correct": "A",
+        "step": "committee",
+        "scored": false,
+        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1).",
+        "why": "Rate changes reach spending and jobs over the next one to three quarters, so the rises made in Q1 and Q2 are hitting jobs now; inflation responds later still."
+      },
+      "decision": {
+        "description": "hold, cut, or hike once more.",
+        "options": [
+          "hold",
+          "cut",
+          "hike"
+        ]
+      },
+      "talk_to_minister": {
+        "step": "decision",
+        "opening_line": "An election is coming. Rates need to come down.",
+        "prompt": "I've cut taxes a little. Will you cut rates to match?",
+        "options": [
+          {
+            "id": "A",
+            "text": "Only when inflation is clearly below 7%.",
+            "effect_text": "no change, Credibility up",
+            "effects": {
+              "credibility": "up"
+            }
+          },
+          {
+            "id": "B",
+            "text": "Yes, let's support people together.",
+            "effect_text": "counts as a promise to cut next quarter; Credibility down if inflation is still high",
+            "effects": {
+              "promise_made": "cut_next_quarter",
+              "credibility": "down_if_inflation_high"
+            }
+          },
+          {
+            "id": "C",
+            "text": "A tax cut now works against my rate policy.",
+            "effect_text": "Jean keeps the tax cut; Approval falls slightly",
+            "effects": {
+              "minister_action": "keeps_tax_cut",
+              "approval": "small_loss"
+            }
+          }
+        ]
+      },
+      "outcomes": [
+        {
+          "choice": "hold",
+          "label": "Hold",
+          "headline": "Is the cure worse than the disease?",
+          "street_voice": {
+            "speaker": "Kestrel worker",
+            "quote": "Half my team is on short hours."
+          }
+        },
+        {
+          "choice": "cut",
+          "label": "Cut",
+          "headline": "Bank starts cutting as jobs suffer",
+          "street_voice": {
+            "speaker": "Aylin",
+            "quote": "Maybe I can buy that oven after all."
+          }
+        },
+        {
+          "choice": "hike",
+          "label": "Hike",
+          "headline": "Bank keeps squeezing despite job losses",
+          "street_voice": {
+            "speaker": "Union leader",
+            "quote": "We will not pay for this crisis."
+          }
+        },
+        {
+          "choice": "mandate_met",
+          "label": "Mandate met (projected inflation below 7%, any choice)",
+          "condition": "projected inflation below 7%, any choice",
+          "headline": "Inflation on track to fall below 7%",
+          "street_voice": {
+            "speaker": "Retired teacher",
+            "quote": "The market feels calmer."
+          }
+        }
+      ],
+      "press_conference": [
+        {
+          "id": "A",
+          "text": "The worst is behind us. We stay careful.",
+          "headline": "Cautious optimism at the central bank",
+          "stance": "neutral",
+          "guidance": "data_dependent"
+        },
+        {
+          "id": "B",
+          "text": "We know jobs are suffering; support is coming next year.",
+          "headline": "Governor promises relief",
+          "promise_remembered": true,
+          "stance": "dovish",
+          "guidance": "easing_possible"
+        },
+        {
+          "id": "C",
+          "text": "Inflation is beaten.",
+          "headline": "Governor declares victory",
+          "stance": "dovish",
+          "guidance": "easing_possible",
+          "effects_text": [
+            "Credibility falls if projected inflation is still 7% or more"
+          ]
+        }
+      ],
+      "assessment_items": [
+        {
+          "id": "Ch1-B6-F",
+          "use": "formative",
+          "quarter": "Q4",
+          "loop_step": "Committee (quiz)",
+          "objective": "B6",
+          "objective_text": "Given the same disinflation scenario under high and low Credibility, learners will explain why high Credibility lowers the unemployment cost of reducing inflation, naming the expectations channel and its effect on wage- and price-setting.",
+          "bloom": "Understand",
+          "tier": "Core",
+          "item_type": "MCQ (single)",
+          "stem": "Committee, Q4. Lauren (the dove) asks why a credible central bank can lower inflation at a smaller cost in jobs. Which answer is correct?",
+          "options": [
+            "A) People expect lower inflation, so workers and firms ask for smaller wage and price rises; inflation falls without such a deep fall in demand",
+            "B) A credible bank can keep interest rates low without inflation rising, so jobs are never at risk",
+            "C) Confidence makes people spend more, so unemployment falls",
+            "D) A credible bank can print money without causing inflation"
+          ],
+          "correct": "A",
+          "scoring": "1 pt (0/1)",
+          "distractor_rationale": "B: 'credibility removes the trade-off' (it lowers the cost, it does not remove it). C: confuses credibility with consumer confidence. D: a myth about credibility.",
+          "feedback": "When people believe the target, expected inflation falls. Wages and prices are set with lower inflation in mind, so the short-run Phillips curve shifts down: inflation falls with a smaller rise in unemployment.",
+          "hints": "Hint 1: Who sets wages and prices, and what do they look at? Hint 2: What does Credibility change first?",
+          "difficulty": "Medium",
+          "notes": "Engine note: in a same-decisions replay, engine v0.2 shows a HIGHER unemployment cost per point of disinflation at Credibility 80 than at 50 (engine-tests-v02). Any in-game high- vs low-Credibility comparison for B6 must use the rule replay (spec D20 method), or the game will contradict this item."
+        }
+      ],
+      "carries_rate_to_next_chapter": true
+    }
+  ],
+  "council_hearing": {
+    "asked_by": "Economic Development Council, Chair Varga",
+    "when": "after_Q4",
+    "source": "Macrodemy Prototype Assessment Item Bank v1.1",
+    "items": [
+      {
+        "id": "Ch1-E6-F",
+        "question": "Council hearing. Your annual report shows which mission targets were missed (for example: projected inflation 8.4% vs target below 7%). For each missed target: (1) name the cause, (2) choose a different action and when it must start, given lags, (3) name the mechanism, (4) name the cost you would accept and the limit you would watch.",
+        "options": [
+          "Four option banks generated from the player's own year: (1) causes from the outcome-explanation key; (2) actions from the instruments available in the chapter, with timing Q1-Q4; (3) mechanisms; (4) costs, each with or without a guardrail to watch. Each option carries a rubric level (1-4)."
+        ],
+        "correct": "Scored against the player's own report: e.g. (1) 'real rate stayed below neutral'; (2) 'raise to 12-14% from Q1'; (3) 'higher borrowing costs slow spending; effects peak 2-3 quarters later'; (4) 'unemployment rises toward 7%; slow the rises if it nears the limit'."
+      }
+    ]
+  },
+  "chapter_review": {
+    "summative_assessment": {
+      "source": "Macrodemy Prototype Assessment Item Bank v1.1",
+      "pass_rule": "At least 70% on this assessment AND a Chapter Score of at least 60; neither compensates for the other (IDD 9.4).",
+      "items": [
+        {
+          "id": "Ch1-A1-S",
+          "question": "Classify each change in annual inflation (previous quarter -> this quarter) as Rising inflation, Disinflation or Deflation.\n(a) 4.0% -> 6.5%\n(b) 9.0% -> 5.0%\n(c) 1.5% -> -0.8%\n(d) 2.0% -> 0.5%\n(e) -1.0% -> -0.3%",
+          "options": [
+            "Rising inflation",
+            "Disinflation",
+            "Deflation"
+          ],
+          "correct": "(a) Rising inflation (b) Disinflation (c) Deflation (d) Disinflation (e) Deflation"
+        },
+        {
+          "id": "Ch1-A2-S",
+          "question": "For each pair of quarterly real GDP values (billion marks), calculate the quarterly growth rate in % (one decimal).\n(a) 500.0 -> 504.5\n(b) 380.0 -> 377.0\n(c) 620.0 -> 626.2\n(d) 450.0 -> 450.9\n(e) 300.0 -> 304.2",
+          "options": [],
+          "correct": "(a) 0.9 (b) -0.8 (c) 1.0 (d) 0.2 (e) 1.4",
+          "answer_type": "numeric entry"
+        },
+        {
+          "id": "Ch1-A3-S",
+          "question": "Calculate the ex-ante real interest rate (%) for each case.\n(a) Policy rate 12%, expected inflation 9%, current inflation 11%\n(b) Policy rate 8%, expected inflation 10%, current inflation 7%\n(c) Policy rate 6%, expected inflation 3.5%, current inflation 1.5%\n(d) Policy rate 14%, expected inflation 10.5%, current inflation 13%\n(e) Policy rate 4%, expected inflation 4%, current inflation 6%",
+          "options": [],
+          "correct": "(a) 3.0 (b) -2.0 (c) 2.5 (d) 3.5 (e) 0.0",
+          "answer_type": "numeric entry"
+        },
+        {
+          "id": "Ch1-A4-S",
+          "question": "Classify each output gap as Positive or Negative.\n(a) Actual 104.2, potential 100\n(b) Actual 96, potential 100\n(c) Actual 512, potential 520\n(d) Actual 760, potential 748\n(e) The gap was zero last year. This year real GDP grew 4% while potential output grew 5%.",
+          "options": [
+            "Positive",
+            "Negative"
+          ],
+          "correct": "(a) Positive (b) Negative (c) Negative (d) Positive (e) Negative"
+        },
+        {
+          "id": "Ch1-A5-S",
+          "question": "Each news report contains one event that shifts a curve and some extra detail. State which curve shifts FIRST (AD or AS) and in which direction.\n(a) Energy prices jump 40%; newspapers report that households are angry about their bills\n(b) Banks ease lending standards; loans grow 20% a year and car sales hit a record\n(c) Before an election the government raises pensions; pensioners say they will spend the money\n(d) The central bank raises the policy rate; some firms complain that borrowing is now a bigger cost\n(e) A new factory technology raises productivity across industry; equipment makers report strong orders this quarter",
+          "options": [
+            "AD right",
+            "AD left",
+            "AS right",
+            "AS left"
+          ],
+          "correct": "(a) AS left (b) AD right (c) AD right (d) AD left (e) AS right"
+        },
+        {
+          "id": "Ch1-A6-S",
+          "question": "Diagnose the dominant problem in each dashboard.\n(a) Inflation 11%, unemployment 4.5%, output gap +3%, credit growing fast, energy prices flat\n(b) Inflation rose from 6% to 9% after energy prices jumped 40%; unemployment 5.8% and stable; output gap about 0\n(c) Inflation 2%, unemployment 8.5% and rising, output gap -3.5%, credit falling\n(d) Inflation 9%, unemployment 8% and rising, output gap -2%, after a large energy price shock",
+          "options": [
+            "Demand-pull inflation",
+            "Cost-push inflation",
+            "Recession",
+            "Stagflation",
+            "Debt stress",
+            "External pressure"
+          ],
+          "correct": "(a) Demand-pull (b) Cost-push (c) Recession (d) Stagflation"
+        },
+        {
+          "id": "Ch1-A7-S",
+          "question": "Potential growth is 4% a year. Predict the direction of unemployment: Rises, Falls or Roughly unchanged.\n(a) Real GDP growth 6%\n(b) Real GDP growth 1%\n(c) Real GDP growth -2%\n(d) Real GDP growth 4%\n(e) Real GDP growth 3%",
+          "options": [
+            "Rises",
+            "Falls",
+            "Roughly unchanged"
+          ],
+          "correct": "(a) Falls (b) Rises (c) Rises (d) Roughly unchanged (e) Rises"
+        },
+        {
+          "id": "Ch1-B1-S",
+          "question": "Another central bank CUTS its policy rate by 2 points. Predict the direction of change (Up / Down) in: (a) market interest rates (b) investment (c) aggregate demand (d) inflation (over the next year).",
+          "options": [
+            "Up",
+            "Down"
+          ],
+          "correct": "(a) Down (b) Up (c) Up (d) Up"
+        },
+        {
+          "id": "Ch1-B2-S",
+          "question": "A central bank raised its policy rate from 6% to 8% in Q1. Use the table to sort each effect into Immediate (in Q1, the quarter of the decision) or Lagged (Q2-Q4).\nQuarter: Q0 | Q1 | Q2 | Q3 | Q4\nPolicy rate %: 6 | 8 | 8 | 8 | 8\nMortgage rate %: 7.0 | 8.9 | 9.0 | 9.0 | 9.0\nExpected inflation %: 5.0 | 4.6 | 4.4 | 4.1 | 3.9\nInvestment growth %: 4.0 | 3.6 | 1.2 | -0.8 | -0.5\nInflation %: 5.5 | 5.5 | 5.3 | 4.8 | 4.3\nUnemployment %: 5.8 | 5.8 | 6.0 | 6.4 | 6.6\n(a) Banks raise mortgage rates\n(b) Expected inflation first moves\n(c) Investment growth falls the most\n(d) Inflation starts to fall\n(e) Unemployment starts to rise",
+          "options": [
+            "Immediate",
+            "Lagged"
+          ],
+          "correct": "(a) Immediate (b) Immediate (c) Lagged (d) Lagged (e) Lagged"
+        },
+        {
+          "id": "Ch1-B3-S",
+          "question": "Choose Raise, Hold or Cut for each scenario (neutral real rate 3%).\n(a) Recession: inflation 2%, expected 2.5%, policy rate 6%, unemployment 8.5%\n(b) Demand-pull: inflation 9%, expected 8%, policy rate 8%\n(c) On target: inflation 3%, expected 3%, unemployment 6%, output gap 0, policy rate 6%\n(d) Expected inflation rose from 4% to 6%; inflation 5%; policy rate still 7%",
+          "options": [
+            "Raise",
+            "Hold",
+            "Cut"
+          ],
+          "correct": "(a) Cut (b) Raise (c) Hold (d) Raise"
+        },
+        {
+          "id": "Ch1-B4-S",
+          "question": "Unfamiliar case. Inflation 7% (expected 6%), unemployment 5.0% (natural rate 6%), output gap +2%, policy rate 7%, neutral real rate 3%, energy prices stable; unemployment limit 7%. You decide to RAISE the rate to 8.5%. Build the justification: (1) problem (2) TWO supporting indicators (3) mechanism (4) accepted cost. Optional: 2-3 sentences for the Council (instructor-scored).",
+          "options": [
+            "Same option banks as the formative item"
+          ],
+          "correct": "(1) Demand-pull inflation (2) two of: Inflation 7% > 3% target; Expected inflation 6% > 3% target; Real rate 1% < 3% neutral; Unemployment below natural rate; Positive output gap (3) Higher borrowing costs reduce spending (4) 'Unemployment may rise; I will slow further rises if it nears the 7% limit' (level 4) or 'Unemployment may rise' (level 3)"
+        },
+        {
+          "id": "Ch1-B5-S",
+          "question": "In each pair, which situation LOWERS expected inflation more? Answer X or Y.\n(a) X: commitment to the target, Credibility 80 | Y: same statement, Credibility 30\n(b) X: 'Rates will stay high until inflation is at 3%' after a rate rise | Y: 'We are watching closely' after a rate rise\n(c) X: hawkish statement while CUTTING the rate | Y: hawkish statement while RAISING the rate\n(d) X: commitment from a bank that kept its last three promises | Y: same commitment from a bank that broke its last promise\n(e) X: vague statement, Credibility 80 | Y: clear commitment, Credibility 80",
+          "options": [
+            "X",
+            "Y"
+          ],
+          "correct": "(a) X (b) X (c) Y (d) X (e) Y"
+        },
+        {
+          "id": "Ch1-B6-S",
+          "question": "Two economies run the same disinflation, one with HIGH and one with LOW Credibility. (Part 1) Put the steps of the high-Credibility case in causal order. (Part 2) Choose why the low-Credibility economy suffers more unemployment.\nSteps: [P] Workers and firms agree smaller wage and price increases  [Q] The central bank announces and starts a disinflation  [R] Inflation falls with a smaller rise in unemployment  [S] Inflation expectations fall quickly",
+          "options": [
+            "Part 1: drag the four steps into order.",
+            "Part 2: A) Expected inflation stays high, so wages and prices keep rising and the bank must squeeze demand harder to bring inflation down",
+            "B) A low-Credibility bank is not allowed to raise rates",
+            "C) Low Credibility lowers consumer confidence, so people spend less",
+            "D) The government spends less when the central bank is not trusted",
+            "Optional text box (instructor-scored)."
+          ],
+          "correct": "Part 1: Q -> S -> P -> R. Part 2: A."
+        },
+        {
+          "id": "Ch1-B7-S",
+          "question": "The chart plots an economy's quarterly positions (unemployment %, inflation %) and the expected inflation reported each quarter. Classify each movement as Along the curve, Shift up or Shift down.\nP1: (5.0, 6.0), expected 5.0\nP2: (5.6, 5.4), expected 5.0, after a rate rise lowered demand\nP3: (5.6, 3.4), expected 3.0, after a credible announcement\nP4: (5.6, 5.4), expected 3.0, after energy prices jumped 40%\nP5: (5.0, 6.0), expected 3.0, after a credit boom raised demand\n(a) P1 -> P2 (b) P2 -> P3 (c) P3 -> P4 (d) P4 -> P5",
+          "options": [
+            "Along the curve",
+            "Shift up",
+            "Shift down"
+          ],
+          "correct": "(a) Along (b) Shift down (c) Shift up (d) Along"
+        },
+        {
+          "id": "Ch1-B8-S",
+          "question": "NAIRU = 6%. For each unemployment rate, predict the inflation pressure: Upward, Downward or Neutral.\n(a) 4.6% (b) 7.5% (c) 6.0% (d) 5.2% (e) 8.0%",
+          "options": [
+            "Upward",
+            "Downward",
+            "Neutral"
+          ],
+          "correct": "(a) Upward (b) Downward (c) Neutral (d) Upward (e) Downward"
+        },
+        {
+          "id": "Ch1-E3-S",
+          "question": "Unfamiliar case. A 30% energy price jump hits an economy in Q1. In the same quarter its central bank raises the policy rate by 2 points. Compared with NOT raising the rate (the energy jump happens in both cases), predict over the next year: (a) inflation (b) unemployment (c) GDP growth.",
+          "options": [
+            "Higher",
+            "Lower",
+            "Same"
+          ],
+          "correct": "(a) Lower (b) Higher (c) Lower"
+        },
+        {
+          "id": "Ch1-E4-S",
+          "question": "For each case, compare the prediction with the outcome and choose the main cause of the mismatch: Transmission lag, Shock, Policy interaction or Expectations.\n(a) Predicted: inflation falls in Q1 after a Q1 rate rise. Outcome: inflation unchanged in Q1\n(b) Predicted: inflation 5% in Q3. Outcome: 8%, after a drought destroyed half the harvest\n(c) Predicted: inflation falls by 2 points after a rate rise. Outcome: it fell 0.5 points; the bank had broken its last two promises and surveys show expected inflation rising\n(d) Predicted: demand slows after a rate rise. Outcome: demand kept rising; the government launched a large spending package in the same quarter",
+          "options": [
+            "Transmission lag",
+            "Shock",
+            "Policy interaction",
+            "Expectations"
+          ],
+          "correct": "(a) Transmission lag (b) Shock (c) Expectations (d) Policy interaction"
+        },
+        {
+          "id": "Ch1-E6-S",
+          "question": "Unfamiliar annual report (another country, same model). Start of the year: inflation 9%, expected inflation 8%, policy rate 8%, neutral real rate 3%, unemployment 5.0%. Mandate: projected inflation (4 quarters after the year, last decision held) below 5%; unemployment at most 7% in every quarter AND in the projection. Governor X held the rate at 8% all year. Result: projected inflation 7.0% (MISSED); unemployment at most 4.9%, projected 5.4% (met). Formulate an alternative plan: (1) cause of the miss, (2) action and timing, (3) mechanism, (4) cost accepted and the limit you would watch. Optional: 3-4 sentences (instructor-scored).",
+          "options": [
+            "(1) Cause: The real rate stayed at about 0%, below the 3% neutral rate, so demand kept pushing prices up [4] / Expected inflation stayed high [2] / Unemployment was too high [1] / The rate was changed too often [1]",
+            "(2) Action: Raise gradually to 10-11% starting in Q1, with a clear tightening statement [4] / Raise to 14% at maximum pace from Q1 [2] / Raise to 10% only in Q4 [1] / Hold at 8% and wait [1]",
+            "(3) Mechanism: A higher real rate raises borrowing costs and slows spending, so inflation falls after 1-3 quarters; a credible statement also lowers expectations [4] / A stronger currency lowers import prices [2] / Higher rates raise firms' costs, so they cut prices [1] / Higher saving raises investment [1]",
+            "(4) Cost: Unemployment rises to about 6.5-7% in the projection; slow the rises if it nears 7% [4] / Unemployment rises [3] / The deficit grows [2] / No cost [1]"
+          ],
+          "correct": "(1) Real rate below neutral (2) Raise gradually to 10-11% from Q1 with a tightening statement (3) Borrowing-cost channel with a lag, plus expectations (4) Unemployment toward 6.5-7%, watched against the 7% limit. Engine v0.2 for this case: to 10% with a hawkish statement -> projected inflation 4.6%, projected unemployment 6.5%; to 11% -> 4.6% / 6.8%; to 12% -> 3.9% / 7.2% (breaks the limit); to 14% -> 3.3% / 7.6% (breaks it); 10% only in Q4 -> 6.3% (misses the target)."
+        }
+      ]
+    }
+  },
+  "flags": [
+    {
+      "id": "tight_start",
+      "label": "Tight start",
+      "trigger": "rate ends the year at 14% or more",
+      "effect": "Chapter 2 opens with a deeper fall",
+      "full_game_only": true
+    },
+    {
+      "id": "subsidy_dependence",
+      "label": "Subsidy dependence",
+      "trigger": "price cap in Q3",
+      "effect": "the cap ends in Chapter 3, and Chapter 5 starts with higher debt",
+      "full_game_only": true
+    },
+    {
+      "id": "targeted_design",
+      "label": "Targeted design",
+      "trigger": "targeted support in Q3",
+      "effect": "a cheaper targeted subsidy in Chapter 3",
+      "full_game_only": true
+    },
+    {
+      "id": "word_is_bond_or_broken_guidance",
+      "label": "Word is bond / Broken guidance",
+      "effect": "the promise record carries into Chapter 6",
+      "values": [
+        "word_is_bond",
+        "broken_guidance"
+      ],
+      "trigger": "Word is bond if every press-conference promise was kept; Broken guidance if one was broken",
+      "full_game_only": true
+    }
+  ],
+  "fixes": [
+    {
+      "id": "CH1-F1",
+      "title": "Talk to the Minister removed from Q1",
+      "change": "Q1 has no talk_to_minister block. Jean's Q1 line (\"Please don't choke the recovery...\") is kept as a quarter-opening voice.",
+      "reason": "The content doc says Talk to the Minister runs from Chapter 1 Q2 (Overview and the Chapter 1 \"Minister\" line); the v2 JSON and the Q1 text still had a Q1 exchange.",
+      "source": "Content doc (Overview, Ch1 header); v2 JSON Q1",
+      "removed_content": {
+        "step": "decision",
+        "prompt": "Governor, I hope you won't make my job harder.",
+        "options": [
+          {
+            "id": "A",
+            "text": "We share the same goal: stable prices help your budget too.",
+            "effect_text": "Jean keeps his spending plan; no score change"
+          },
+          {
+            "id": "B",
+            "text": "The bank decides rates on its own.",
+            "effect_text": "no change, small Credibility gain",
+            "effects": {
+              "credibility": "small_gain"
+            }
+          },
+          {
+            "id": "C",
+            "text": "Your spending caused this inflation.",
+            "effect_text": "Jean criticises the bank in public; Approval falls slightly",
+            "effects": {
+              "approval": "small_loss"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "CH1-F2",
+      "title": "Jean's lines moved out of the committee",
+      "change": "In Q2-Q4 Jean's line is now talk_to_minister.opening_line (Decision step), not part of advisors. In the Q2 off-track block it is talk_opening_line_instead.",
+      "reason": "Overview rule: \"Jean does not speak in the committee.\" The v2 JSON listed Jean next to the advisors.",
+      "source": "Content doc (Overview)"
+    },
+    {
+      "id": "CH1-F3",
+      "title": "Spending-cut advice starts in Q2",
+      "change": "The \"Advised a spending cut\" news row moved from Q1 to Q2, and optional_advice moved from the Q1 decision to the Q2 decision.",
+      "reason": "Q1 Choices in the doc are a rate change only, and advice to the Minister starts with the Q2 exchange; the Q2 Choices line is where the doc offers the advice.",
+      "source": "Content doc Q1/Q2 Choices; v2 JSON Q1 decision"
+    },
+    {
+      "id": "CH1-F4",
+      "title": "Minister's response to spending-cut advice shown in Q3, not Q2",
+      "change": "Q2 fiscal panel now has only the default move (34 -> 35 bn, deficit 3.55% -> 4.05%). The advice-adopted variants (spending 33 bn, each deficit 1 point lower) are in the Q3 panel.",
+      "reason": "The doc says the Minister's response shows on the fiscal panel next quarter and lists the 33 bn variants under Q3. The v2 JSON put a 34 -> 32 bn variant in Q2.",
+      "source": "Content doc Q2 Choices and Q3 Fiscal panel; v2 JSON Q2 fiscal_panel"
+    },
+    {
+      "id": "CH1-F5",
+      "title": "Dr. Smith lines tagged explain or recommend",
+      "change": "Every dr_smith entry is now {type, text, visibility}. In Guided help, recommend lines are shown every quarter; explain lines are always free.",
+      "reason": "Overview: Dr. Smith's lines are tagged [explain] or [recommend]; IDD 5.4 help levels. The v2 JSON had plain strings.",
+      "source": "Content doc (Overview); IDD 5.4"
+    },
+    {
+      "id": "CH1-F6",
+      "title": "Mandate letter synced with the doc",
+      "change": "Added the sentence \"The Council's projection leaves out temporary price measures such as a price cap.\" and targets.projection_excludes_temporary_price_measures = true.",
+      "reason": "K1 fix in the doc (a price cap without a rate rise passed the mission); the v2 JSON letter did not have it.",
+      "source": "Content doc Ch1 Mandate and Engine note"
+    },
+    {
+      "id": "CH1-F7",
+      "title": "Everything after the quarter loop comes from the item bank",
+      "change": "chapter_review.summative_assessment.items = the 18 Chapter 1 summative items from item bank v1.1; council_hearing.items = Ch1-E6-F. The content doc's 5 hearing questions and 5 review questions are removed.",
+      "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank.",
+      "source": "Item bank v1.1; team decision"
+    },
+    {
+      "id": "CH1-F8",
+      "title": "Quarter questions marked as drafts; bank items attached by quarter",
+      "change": "Each quarter.question has scored = false. assessment_items lists the bank's formative items for that quarter with their loop step (Briefing, Forecast, Committee, Decision, Press conference, Outcome).",
+      "reason": "The doc's quarter questions and the bank's committee items differ (e.g. Q1: doc asks what drives inflation; bank Ch1-A3-F asks the real rate). Under the Assessment source rule the bank items are the scored ones.",
+      "source": "Item bank v1.1; content doc (Overview)"
+    },
+    {
+      "id": "CH1-F9",
+      "title": "Flags synced with the doc",
+      "change": "Removed soft_on_prices and fiscal_hawk (no later chapter used them; the doc dropped them). \"Word is bond / Broken guidance\" is one flag with two values. Every flag has full_game_only = true.",
+      "reason": "Content doc Ch1 Flags; the prototype has no carry-over (IDD 5.1, 5.5).",
+      "source": "Content doc Ch1 Flags; IDD 5.5"
+    },
+    {
+      "id": "CH1-F10",
+      "title": "Q4 quarter question given a \"Why\"",
+      "change": "Added: \"Rate changes reach spending and jobs over the next one to three quarters, so the rises made in Q1 and Q2 are hitting jobs now; inflation responds later still.\"",
+      "reason": "Every quarter question needs a one-line explanation (IDD 9.5); the doc and the v2 JSON had none for Q4.",
+      "source": "IDD 7.6, 9.5"
+    },
+    {
+      "id": "CH1-F11",
+      "title": "off_track is always a list",
+      "change": "Q2 and Q3 off_track are now lists like Q4, each block with id, condition, condition_code and its replacement lines.",
+      "reason": "The v2 JSON used an object in Q2/Q3 and a list in Q4, so code would need two readers.",
+      "source": "v2 JSON"
+    }
+  ],
+  "open_clashes": [
+    {
+      "id": "CH1-C1",
+      "issue": "IDD 5.6 asks for 3-6 hearing questions, at least one about a promise; the item bank has only E6-F for the hearing, so the promise question is gone.",
+      "decide": "Add hearing items (including a promise question) to the item bank, or change IDD 5.6."
+    },
+    {
+      "id": "CH1-C2",
+      "issue": "Fiscal panel deficit 3.55% vs item bank Ch1-A6-F feedback \"deficit 3%\".",
+      "decide": "Which value the dashboard shows at the start of Chapter 1."
+    },
+    {
+      "id": "CH1-C3",
+      "issue": "Item bank Ch1-B6-F note: in engine v0.2 a higher Credibility gives a HIGHER unemployment cost per point of disinflation, which contradicts the item's key.",
+      "decide": "Engine fix or a rule-replay comparison before the item is used (bank note, spec D20)."
+    }
+  ],
+  "sources": {
+    "content": "Game Chapter Content (Google Doc, read 14 Dec 2026)",
+    "design": "Macrodemy Integrated Design Document (read 14 Dec 2026)",
+    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV)",
+    "schema": "v2_chapter1_ceit435.json"
+  }
 }

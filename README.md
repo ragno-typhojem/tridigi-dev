@@ -1,4 +1,4 @@
-# Macrodemy from tridigi
+# Macrodemy
 
 An introductory macroeconomics strategy game set in the Republic of Metunia. This CEIT 435 build contains three independent scenarios out of the six-chapter campaign.
 
@@ -18,3 +18,5 @@ Edit the root `index.html` for markup and `src/` for CSS, data and game scripts.
 - [Optional Firebase setup](docs/firebase.md)
 
 Chapters II, V and VI and between-chapter state transfer belong to the planned campaign. Save schema 2 starts a new term independently of earlier prototype saves.
+
+See [screen review](docs/screen-review.md) for PDF mapping and differences. For offline play, extract the complete archive and open `public/index.html`.

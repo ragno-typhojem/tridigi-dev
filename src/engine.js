@@ -1,5 +1,5 @@
 // Integrated Design Document v0.2, §§6, 7 and 8. All rates are annual %.
-const ENGINE_VERSION='0.2-web.1';
+const ENGINE_VERSION='0.2-web.2';
 const weights={rate:[.1,.3,.3,.2,.1],spend:[.5,.3,.2],tax:[.2,.4,.25,.15],sub:[1]};
 const snap=(n,step)=>Math.round(n/step)*step;
 const chapterTools={1:['rate'],3:['spend','tax','sub'],4:['rate','fx','spend','tax','sub']};
@@ -10,7 +10,7 @@ const initialEconomies={
 };
 function initial(c){
  const start=initialEconomies[c];
- return {...start,spend:0,tax:0,sub:0,fx:c===4?35:30,net:c===4?29:30,mark:c===4?23:20,dep:.25,dep2:.25,reer:100,reer2:100,cds:c===4?320:250,cover:c===4?7:6,usd:200,price:1,pot:100,output:100+start.y,y2:start.y,avgRate:6,primary:-.55,def:3.55,disc:30,shock:0,lags:{rate:{effective:start.rate,changes:[]}},pipeline:[],relation:0,valdora:0,lastMove:0,forward:'neutral',promise:false,kept:0,broken:0};
+ return {...start,spend:0,tax:0,sub:0,fx:c===4?35:30,net:c===4?29:30,mark:c===4?23:20,dep:.25,dep2:.25,reer:100,reer2:100,cds:c===4?320:250,cover:c===4?8.05:6,usd:c===4?4000/23:200,price:1,pot:100,output:100+start.y,y2:start.y,avgRate:({1:9,3:8.5,4:6})[c],primary:-.55,def:3.55,disc:({1:45,3:50,4:40})[c],shock:0,lags:{rate:{effective:start.rate,changes:[]}},pipeline:[],commitments:[],nx:-1,lastMove:0,forward:'neutral',promise:false,kept:0,broken:0};
 }
 function defaults(e){return {rate:e.rate,spend:e.spend,tax:e.tax,sub:e.sub,fx:0};}
 function bounds(c,e,key){
@@ -22,11 +22,11 @@ function bounds(c,e,key){
 function validatePolicy(c,e,policy){
  for(const [key,value] of Object.entries(policy)){
    if(!chapterTools[c].includes(key)){
-     if(value!==defaults(e)[key]) throw new RangeError('Inactive instrument: '+key);
+     if(value!==defaults(e)[key]) throw Object.assign(new RangeError('Inactive instrument: '+key),{code:'INACTIVE_INSTRUMENT'});
      continue;
    }
    const [lo,hi,step]=bounds(c,e,key);
-   if(!Number.isFinite(value)||value<lo||value>hi||Math.abs(value-snap(value,step))>1e-8)throw new RangeError('Invalid policy setting: '+key);
+   if(!Number.isFinite(value)||value<lo||value>hi||Math.abs(value-snap(value,step))>1e-8)throw Object.assign(new RangeError('Invalid policy setting: '+key),{code:key==='fx'&&value>hi?'FX_FLOOR':key.toUpperCase()+'_STEP'});
  }
 }
 function stepEconomy(c,q,prev,decision,options={}){
@@ -38,18 +38,17 @@ function stepEconomy(c,q,prev,decision,options={}){
  if(c===3) p.rate=clamp(snap(3+prev.expect+.5*(prev.inf-3)+.5*prev.y,.25),Math.max(0,prev.rate-1),Math.min(50,prev.rate+1));
  const move=p.rate-prev.rate;
  if(c===1&&!extension){
-   const effect=chapterOne.quarters[q].talk_to_minister.options[reply]?.effects;
-   e.relation=clamp(prev.relation+(effect?.minister_relationship??0),-2,2);
-   if(q===0&&event===1&&e.relation>=0)e.cutAdvice=true;
+   if(q===0&&event===1&&prev.approval>=40)e.cutAdvice=true;
    if(q===1)p.spend=e.cutAdvice?-1:.5;
    if(q===2){
-     const support=e.relation>=0?event:2;
+     const support=prev.approval>=40?event:2;
      p.sub=[0,.5,1][support];e.cap=support===2;
      causes.push(['Jean kept subsidies unchanged.','Jean approved targeted energy support.','Jean applied a universal energy price cap.'][support]);
    }
    if(q===3)p.tax=-.5;
  }
- const stance=['tight','neutral','easing'][press];
+ const message=extension?null:chapters[c].quarters[q].press_conference[press];
+ const stance=({hawkish:'tight',dovish:'easing'})[message?.stance]||'neutral';
  const follow=prev.forward==='tight'?(move<0?-1:1):prev.forward==='easing'?(move>0?-1:1):0;
  const fit=stance==='tight'?(prev.inf>4?1:prev.inf<3?-1:0):stance==='easing'?(prev.inf>4?-1:prev.y< -1?1:0):0;
  const consistency=c===3?0:clamp(follow+fit,-1,1);
@@ -61,14 +60,12 @@ function stepEconomy(c,q,prev,decision,options={}){
  e.expect=clamp(prev.expect+clamp((.1+.5*prev.cred/100)*(desiredExpectation-prev.expect),-5,5),0,80);
  const credTarget=60-2*Math.abs(prev.inf-3)+5*consistency-6*penalty-3*reversal+4*pressure;
  e.cred=clamp(prev.cred+clamp(.25*(credTarget-prev.cred),-8,8),0,100);
- e.forward=c===3?'neutral':stance;e.lastMove=move||prev.lastMove;
- if(!extension&&c===1&&q===0&&press===0){e.promise=true;e.guidance='No rate cuts this year';}
- if(prev.promise&&move<0){e.broken++;e.promise=false;causes.push('The rate cut broke the no-cuts commitment.');}
- if(q===3&&e.promise){e.kept++;e.promise=false;}
+ e.forward=({tight:'tight',easing_possible:'easing'})[message?.guidance]||'neutral';
+ e.lastMove=move||prev.lastMove;
  let nx=-1,flow=2.5,dep=.25,demand=0;
  if(external){
-   if(!extension&&q===1)e.valdora=clamp(prev.valdora+[0,1,2][event],0,2);
-   const swap=!extension&&q===2&&event===1&&e.valdora>=1;
+   const swap=!extension&&q===2&&event===1;
+   if(swap)causes.push('The swap line added 5 bn to reserves.');
    const risk=extension?0:[2,2,4,0][q]-(q===1?[0,.3,.6][event]:0)-(swap?1:0);
    const differential=p.rate-e.expect-(5-2+prev.cds/100);
    flow=2.5+.4*(differential+1)-risk-.1*(prev.reer-100);
@@ -85,6 +82,8 @@ function stepEconomy(c,q,prev,decision,options={}){
    if(p.fx)causes.push(`FX intervention used ${signed(p.fx)} bn in net sales. Import cover is ${e.cover.toFixed(1)} months.`);
  }
  if(!extension&&c===3&&q===1){demand=[-.35,0,.35][event];causes.push(event===2?'Mediation reduced the strike’s drag on demand.':'The strike affected activity this quarter.');}
+ if(c===3&&!extension&&q===2&&prev.strikeUnresolved){demand-=.35;causes.push('The unresolved strike reduced demand again.');}
+ if(c===3&&q===1)e.strikeUnresolved=event===0;
  const pipeline=[];
  for(const [key,w] of Object.entries(weights)){
    const prior=prev.lags[key]??{effective:prev[key],changes:[]};
@@ -132,6 +131,26 @@ function stepEconomy(c,q,prev,decision,options={}){
  const approval=70-.5*Math.max(0,prev.disc-50)-3*Math.max(0,-e.y-2)-(dep>5.25?8:0);
  e.approval=clamp(prev.approval+clamp(.3*(approval-prev.approval),-8,8),0,100);
  Object.assign(e,{rate:p.rate,spend:p.spend,tax:p.tax,sub:p.sub,pipeline});
+ e.nx=nx;
+ e.communication=consistency<0?0:1;
+ e.commitments=[];
+ for(const pledge of prev.commitments||[]){
+   const failed=pledge.kind==='deficit'?e.def>6:pledge.kind==='jobs'?q===3&&e.jobs>=pledge.base:
+    pledge.kind==='currency'?dep>5.25&&move<=0&&p.fx<=0:move<0;
+   if(failed){
+    e.broken++;e.communication=0;
+    e.cred=Math.max(prev.cred-8,0,e.cred-3);
+    causes.push('Broken commitment: '+pledge.text);
+   }else if(q===3)e.kept++;
+   else e.commitments.push(pledge);
+ }
+ if(message?.promise_remembered){
+  const kind=c===3?(q===2?'jobs':'deficit'):c===4?'currency':'rate';
+  if(q<3)e.commitments.push({kind,text:message.text,base:e.jobs});
+  else causes.push('On record for next year: '+message.text);
+ }
+ e.promise=e.commitments.length>0;
+ e.guidance=e.commitments.map(x=>x.text).join(' ');
  const channels=Object.entries(demandTerms).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,2);
  causes.push(`Largest output-gap contributions: ${channels.map(([name,value])=>name+' '+signed(value)+' pp').join('; ')}.`);
  causes.push(`Inflation was ${pct(e.inf)}: ${pct(e.core)} core, ${signed(e.shock)} pp supply shock and ${signed(fxPass)} pp exchange-rate pass-through.`);
@@ -149,8 +168,8 @@ function extend(c,state){
  for(let q=4;q<8;q++){state=simulate(c,q,state,defaults(state),{extension:true,forecast:true}).e;path.push(state);}
  return path;
 }
-function guard(c,e){return c===1?e.jobs<=7:c===3?e.def<=6:e.cover>=3;}
-function target(c,e,projection=e){return c===1?projection.inf<7:c===3?e.jobs<7&&e.inf<=8:e.inf<6&&projection.inf<6;}
+function guard(c,e){return c===1?e.jobs<=7:c===3?e.def<=6:e.cover>=4;}
+function target(c,e,projection=e){return c===1?projection.inf<7:c===3?e.jobs<7&&e.inf<=7:e.inf<6&&projection.inf<6;}
 function stability(e,c=run()?.chapter??1){
  const scores=[1-Math.abs(e.inf-3)/5,1-Math.abs(e.y)/4,1-Math.abs(e.jobs-6)/4];
  if(c>1)scores.push((Math.max(0,1-Math.max(0,e.debt-50)/50)+Math.max(0,1-Math.max(0,-.55-e.primary)/4))/2);

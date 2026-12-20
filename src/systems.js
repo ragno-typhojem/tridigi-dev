@@ -1,11 +1,7 @@
-function orientation() {
- return `<section class="wide narrow">${title('Orientation','Your first year','You are the new Governor of the Central Bank of Metunia. The Council has asked you to bring inflation down while protecting jobs.')}
- <div class="orientation-list">${stations.map(([label,place,step,icon],i)=>`<article>${landmark(icon)}<div><h2>${place}</h2><p>${['Read the indicators and check what is driving inflation.','Try a rate and make a prediction before you commit.','Hear the advisors, talk to Jean and answer the committee’s question.','Set policy within your mandate and acknowledge risky moves.','See how the economy responds and which effects are still on the way.','Make a public statement and read the national reaction.'][i]}</p></div></article>`).join('')}</div>
- ${actions(primary('Choose a chapter','chapters'),button('Back to title','home'))}</section>`;
-}
 function showHistory() {
  $('dialog-title').textContent='Progress & reports';
- $('dialog-body').innerHTML=`<ul>${profile.history.map(h=>`<li>${content[h.chapter].title} · ${h.score}/100 · assessment ${h.assessment}%</li>`).join('')}</ul>`;
+ $('dialog-body').innerHTML=`<ul>${profile.history.map(h=>`<li>${content[h.chapter].title} · ${h.score}/100 · assessment ${h.assessment}% · Learning ${h.learning??'—'}%
+ ${h.rounds?`<details><summary>Review decisions · ${escapeHTML(h.version)}</summary>${h.rounds.map((x,i)=>`<p>Q${i+1} · ${escapeHTML(x.headline)}<br>${chapterTools[h.chapter].map(k=>fields.find(f=>f[0]===k)[1]+' '+Number(x.policy[k]).toFixed(2)).join(' · ')}<br>Inflation ${pct(x.e.inf)} · Jobs (unemployment) ${pct(x.e.jobs)}<br>${escapeHTML(x.causes.join(' '))}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>`;
  $('reference').showModal();
 }
 function showEdition(h) {
@@ -37,10 +33,10 @@ function curve(lens) {
 }
 function briefScreen() {
  const r=run();
- const advice=r.chapter===3?'The bank sets rates independently. Compare the fiscal tools with the deficit and unemployment targets.':entry().dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Check the mandate against the latest indicators.';
- return `<p class="lede">Read the evidence before you decide.</p>${guidance(r)==='Guided'?voice('Dr. Smith',advice):guidance(r)==='Standard'?`<details><summary>Ask Dr. Smith</summary>${voice('Dr. Smith',advice)}</details>`:''}
+ const advice=entry().dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Check the mandate against the latest indicators.';
+ return `<p class="lede">Read the evidence before you decide.</p>${advisor(r,advice)}
  <div class="lens-tabs" role="group" aria-label="Briefing lenses">${[['indicators','Indicator graphs'],...Object.entries(lenses).map(([key,val])=>[key,val[0]])].map(([key,label])=>`<button type="button" data-action="lens" data-value="${key}" aria-pressed="${key===briefLens}">${label}</button>`).join('')}</div>
- <div class="lens-page">${briefLens==='indicators'?chartPanel():curve(briefLens)}</div>
+ <div class="lens-page">${briefLens==='indicators'?tinyCharts(r,['inf','jobs','gdp','y'])+chartPanel():curve(briefLens)}</div>
  ${actions(primary('On to the Observatory','advance'))}`;
 }
 function projectYear(r,hold=false) {
@@ -52,33 +48,6 @@ function projectYear(r,hold=false) {
    path.push(e);
  }
  return {e,path,extended:extend(r.chapter,e)};
-}
-function forecastRoom() {
- const r=run();
- const goal=r.prophecy??(r.chapter===1?7:r.chapter===3?8:6);
- return `<p class="lede">Try a policy, then record where you think inflation will land by Q4.</p>
- <div class="forecast-grid">${chartPanel(true)}<aside class="forecast-tools">${sliders(available())}</aside></div>
- <div class="forecast-brief" id="forecast-brief" aria-live="polite"></div>
- <label class="slider prophecy" for="prophecy"><span><strong>Your Q4 inflation forecast</strong><output id="prophecy-value">${pct(goal)}</output></span><input id="prophecy" type="range" min="0" max="24" step=".1" value="${goal}"><small>Use the slider or arrow keys. We’ll revisit your forecast at the Counting House.</small></label>
- <fieldset><legend>What do you expect inflation to do this quarter?</legend>${choices(['Fall','Stay roughly steady','Rise'],'prediction',r.pred)}</fieldset><p class="error" id="error" role="alert"></p>
- ${actions(button('Back to the Library','back-brief'),primary('Seal forecast and go to the briefing panel','forecast'))}`;
-}
-function quarterlyReport() {
- const r=run(), hasResult=r.history.length>r.q;
- const base=hasResult?r.before:r.e;
- const estimated=hasResult?{e:r.e,causes:r.history.at(-1).causes}:simulate(r.chapter,r.q,r.e,r.draft,{event:r.event??0,reply:r.reply??1});
- const {e,causes}=estimated;
- const change=e.inf-base.inf;
- const observed=change<-.25?0:change>.25?2:1;
- const labels=['fall','stay roughly steady','rise'];
- return `<p class="lede">What moved, why it moved, and what reaches the economy next.</p>
- <div class="report-metrics">${[['Inflation',pct(base.inf),pct(e.inf)],['Unemployment',pct(base.jobs),pct(e.jobs)],['GDP growth',pct(base.gdp),pct(e.gdp)],['Stability',stability(base),stability(e)]].map(([label,before,after])=>`<div><small>${label}</small><strong>${before} <span aria-label="to">→</span> ${after}</strong></div>`).join('')}</div>
- <div class="report-plots">${[['inf','Inflation'],['jobs','Unemployment']].map(([key,name])=>`<section><h2>${name} · The trend</h2>${chart([initial(r.chapter),...r.history.slice(0,r.q).map(x=>x.e),e],key)}</section>`).join('')}</div>
- ${callout('Why did it move?',causes.map(escapeHTML).join(' '))}
- ${callout('Your forecast',`You expected inflation to ${labels[r.pred]}. The current estimate is that it will ${labels[observed]}.${Number.isFinite(r.prophecy)?` Your recorded Q4 forecast is ${pct(r.prophecy)}.`:''}`)}
- ${callout(r.answer===entry().quiz[2]?'Committee answer · Correct':'Committee answer · Review',escapeHTML(entry().quiz[3]||entry().quiz[1][entry().quiz[2]]))}
- <div class="report-trust">${confidenceMeter('Credibility',e.cred,`${signed(e.cred-base.cred)} pts before your statement`)}${confidenceMeter('Public approval',e.approval,`${signed(e.approval-base.approval)} pts before your statement`,'approval')}</div>
- ${actions(button('Back to the Vault','back-decision'),primary('To the Printing Press','report-to-press'))}`;
 }
 function showCrisis() {
  $('dialog-title').textContent='Extra edition · The Metunia Ledger';

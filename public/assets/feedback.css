@@ -1,0 +1,46 @@
+/* Enamel, brass and laid paper */
+:root{--navy:#192846;--brass:#c39950}
+body{font-size:16px;line-height:1.55}
+.top .nav{flex-wrap:wrap;gap:.4rem}
+#sound[aria-pressed=false]{opacity:.75}
+.office-stage,.year-atlas,.wide,.title-frame{animation:arrive .29s ease-out}
+@keyframes arrive{from{opacity:.35;transform:translateY(7px)}}
+button{transition:box-shadow .15s,transform .15s}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3682be;outline-offset:3px}
+.office .primary,.wide .primary{background:linear-gradient(#293e62,#17233e);color:#fff3cf;border:1px solid #927037;box-shadow:inset 0 0 0 2px #192846,inset 0 0 0 3px #ac8749,0 3px 0 #917342;padding:.8em 1.35em}
+.office .primary:hover,.wide .primary:hover{background:#324c75}
+.office .slider input{width:100%;accent-color:var(--sense,#233857);cursor:ew-resize;min-height:30px}
+.slider output{font-variant-numeric:tabular-nums}
+.slider .delta{color:var(--sense,#4c453b);font-size:.87rem;display:block;font-weight:700;margin:.1rem 0}
+.slider:focus-within{box-shadow:inset 3px 0 var(--sense,#233857)}
+.reveal{padding:clamp(12px,3vw,30px);background:repeating-linear-gradient(45deg,#ffffff05 0 1px,transparent 1px 23px),repeating-linear-gradient(-45deg,#ffffff05 0 1px,transparent 1px 23px),linear-gradient(#243761,#10192f);border:4px double #daba73;color:#ffedbc;text-align:center;margin:1rem 0;border-radius:10px}
+.reveal h2{font: bold clamp(22px,3vw,32px) Georgia;color:inherit;margin:0 0 16px}
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;font-variant-numeric:tabular-nums}
+.reels b{display:block;background:linear-gradient(#b5a47f,#fff6df 35%,#fffbee 49%,#ddcfae 51%,#fff5d8 69%,#c7b586);border:2px solid #dbb657;box-shadow:inset 0 4px 10px #44331055,0 3px 8px #0004;color:#172540;font:bold clamp(18px,3vw,38px)/2 Georgia;border-radius:6px;overflow:hidden}
+.reels em{display:block;font-style:normal;animation:settle .52s cubic-bezier(.17,.72,.39,1.2) both}
+.reels div:nth-child(2) em{animation-delay:.13s}
+.reels div:nth-child(3) em{animation-delay:.26s}
+.reels small{display:block;color:#fff2cf;font-size:clamp(11px,1.25vw,15px);margin-top:6px}
+@keyframes settle{from{transform:translateY(-95%);filter:blur(5px)}75%{transform:translateY(6%)}to{transform:none}}
+.dispatch,.mandate-letter{animation:unfold .42s ease-out;transform-origin:top}
+@keyframes unfold{from{transform:perspective(900px) rotateX(-10deg);opacity:.4}}
+.stars{animation:stamp .45s ease-out}
+@keyframes stamp{from{transform:scale(1.15);opacity:0}}
+.recommended,.option.recommended{border:2px solid #577355;background:#e3ebcf;color:#203522}
+.coach,.study{margin:12px 0;padding:13px 16px;border-left:4px solid #b38946;background:#f5e8c6;color:#302b22}
+.coach summary,.study summary{cursor:pointer;font-weight:700}
+.study select,.study input,.study textarea{display:block;max-width:100%;width:100%;font:inherit;color:#192846;background:#fffaf0;border:1px solid #967847;padding:.5em;margin:.4em 0 .9em}
+.study label{display:block;overflow-wrap:anywhere}
+.study option{white-space:normal}
+.study p{white-space:pre-line}
+.guide-link{border-bottom:1px dotted currentColor;cursor:help}
+#app .ledger-panel{background:#1d2c4b;color:#fff3d1}
+#app .ledger-panel :is(small,p,strong,summary,dt,dd,span,b){color:inherit}
+#app .ledger-panel :is(.ledger-main,.ledger-indicators div,.ledger-note,.trust-meter,.ledger-fiscal,.stability,.trust-box){background:transparent;color:#fff3d1;border-color:#ffffff42}
+#app .ledger-panel .last-edition{color:#302b22}
+.ledger-panel .guide-link:focus{outline:2px solid #ebcb86}
+#app .ledger-panel header{background:#101b32;color:#ffe8af}
+#app td.changed{background:#eddaa3;font-weight:700}
+@media(max-width:720px){.top-inner{flex-wrap:wrap;height:auto!important}.top .nav{display:flex}.top .nav button{font-size:13px;padding:6px 8px}.top #save-status{display:none}.reveal{padding:9px}.study{padding:9px}.office-stage{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

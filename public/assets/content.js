@@ -1,0 +1,1 @@
+const content = {"1": {"title": "The Fever"}, "2": {"title": "The Slump"}, "3": {"title": "Stagflation"}, "4": {"title": "Currency Run"}, "5": {"title": "Debt Spiral"}, "6": {"title": "Election Year"}};

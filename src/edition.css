@@ -1,0 +1,98 @@
+/* Metunia night edition · artwork extracted from the supplied screen designs */
+:root{--night:#161d36;--ivory:#fcf7eb;--gold:#edc262;--wine:#202b4b;--panel:#fcf7eb;--text:#192441;--muted:#585043;--mint:#803040}
+body,.office-stage{background-color:var(--night);background-image:repeating-linear-gradient(32deg,#ffffff07 0 1px,transparent 1px 30px),repeating-linear-gradient(-32deg,#ffffff07 0 1px,transparent 1px 30px),linear-gradient(#2b385e,#12162b);color:var(--ivory)}
+body{margin:0;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body .top{background:var(--ivory);color:var(--wine)}
+.top .nav button,.top .status,.brand{color:var(--wine)}
+.top .nav button{background:transparent}
+.seal{background:var(--wine);color:var(--gold)}
+body #app,body.in-office #app{width:min(1600px,100%);margin:0 auto}
+#app .office{border:none;min-height:calc(100vh - 58px)}
+#app .office-stage{border:0;padding:clamp(15px,2.5vw,38px);color:var(--ivory)}
+.office-stage>h1,.office-stage>h2,.office-stage>.lede,.office-stage>.muted,.wide>h1,.wide>.lede,.cabinet>h1,.cabinet>.lede,.night h1,.ceremony h1{color:var(--ivory)}
+.office-stage>.eyebrow,.wide>.eyebrow,.night .eyebrow,.cabinet>.eyebrow,.ceremony .eyebrow{color:var(--gold);font-size:.73rem}
+#app .wide,.cabinet{padding:clamp(18px,3vw,52px);min-width:0}
+#app .wide>h1,.cabinet h1,.office-stage>h1,.ceremony h1{font-variant:small-caps;letter-spacing:.018em;font-family:Georgia,serif}
+#app .wide>h1{font-size:clamp(30px,3vw,50px)}
+.start-layout{display:grid;grid-template-columns:minmax(285px,33%) minmax(0,1fr);min-height:calc(100vh - 58px)}
+.night{padding:10% 10% 16px;background:radial-gradient(circle at 12% 9%,#f9d585 0 1px,transparent 1.2px) 0 0/117px 161px,linear-gradient(#13192d,#243458 68%,#0e1328);display:flex;flex-direction:column;align-items:flex-start}
+.night .eyebrow{margin:2rem 0 1rem}
+.night h1{font:700 clamp(38px,4.4vw,78px)/1 Georgia;letter-spacing:-.055em;margin:0}
+.night p{font:italic 1.12rem/1.5 Georgia;color:#e0dac9}
+.night>img{width:125%;margin:auto -12.5% 0;display:block;mask-image:linear-gradient(transparent,#000 15%,#000 94%,transparent)}
+.moon{align-self:end;width:42px;height:42px;box-shadow:-11px 9px #dfb853;border-radius:50%;margin-bottom:-40px}
+.start-controls{display:grid;gap:10px;width:100%;margin:16px 0 26px}
+.start-controls button,.night>button{border:1px solid #ceb983;color:#fff4d5;background:#1a2544}
+.start-controls button,.actions button,.ceremony button{font:bold 1rem Georgia;letter-spacing:.035em;font-variant:small-caps;padding:13px 19px}
+#app button.primary,#app .chapter-button{background:linear-gradient(#fff9e7,#f1dfae)!important;color:#172443!important;border:1px solid #b4934f!important;box-shadow:inset 0 0 0 2px #f9eecb,inset 0 0 0 3px #c2a670,0 3px 0 #958052}
+#app button:hover{filter:brightness(1.08);outline:1px solid #cfa94e}
+.start-layout .chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#app .chapter{border-radius:6px;background:var(--ivory);color:#1c2541;min-height:180px;padding:0;border:1px solid #ead7a9}
+#app .chapter.locked{background:#e2d6b8;opacity:1}
+.chapter .chapter-body{padding:17px;box-sizing:border-box}
+.chapter p{font-size:.91rem}
+.chapter h2{font-weight:700}
+#app .journey-rail{background:linear-gradient(95deg,#fff8e8,#f2e3c2);color:var(--wine)}
+#app .journey-rail .ribbon,.quarters .current,.journey-stops .here .station-icon{background:#1c294a;color:#fff2cd}
+.journey-stops .here .station-icon{box-shadow:0 0 0 3px #d8ad52,0 0 14px #ce9e47}
+#app .ledger-panel{box-shadow:none;background:linear-gradient(#243459,#161e38);border-left:1px solid #98865e}
+.ledger-panel .barometer{width:84%;max-height:120px;display:block;margin:0 auto -7px}
+.ledger-panel .ledger-main{text-align:center}
+.ledger-main strong{font-variant-numeric:tabular-nums;background:#f6edcf;color:#172341!important;border:4px double #ad8641;padding:0 6px;display:inline-block;border-radius:5px}
+#app .ledger-panel .ledger-indicators div{border:1px solid #73809b;padding:8px;border-radius:4px;background:#ffffff06}
+#app .ledger-panel .ledger-note{background:#121a32;border:1px solid #aa9264;padding:9px}
+#app .ledger-panel .ledger-note strong{color:#efca74}
+#app .ledger-panel .callout{color:#302236}
+.office-stage :is(fieldset,.slider,.callout,.pulse,.scorecards,.table-wrap,.dispatch,.chart-panel,.lens-page,.stance,.mandate-letter,.forecast-brief,.street,.yearbook,.voice,.follow-up),.wide .voice,dialog{color:var(--text)}
+.office-stage :is(fieldset,.yearbook,.table-wrap,.voice,.follow-up),.wide .voice{background:var(--ivory);padding:15px;border:1px solid #cfbb8c;border-radius:6px}
+.office-stage fieldset{min-width:0;margin:16px 0}
+.office-stage legend{float:left;width:100%;margin-bottom:9px;color:var(--text);font-weight:bold}
+.office-stage legend+.option{clear:both}
+.office-stage .option{background:#f6efd9;border:1px solid #d6c391}
+.office-stage .option:has(:checked),.office-stage .option.recommended{background:#e3ebd6;border-color:#4b7952}
+.office-stage>.error,.office-stage #error{color:#ffba9f}
+.yearbook li p{grid-column:2}
+#app .meeting,.cameras img{display:block;margin:22px auto 10px;width:min(100%,480px);border-radius:6px}
+.avatar img{width:100%;border-radius:50%}
+.statement aside{margin-left:auto;flex:0 0 31%;text-align:center;font:italic .88rem Georgia;background:#eadfc0;padding:9px;transform:rotate(1deg)}
+.statement aside strong{display:block;border-top:1px solid;padding-top:5px;margin-top:4px}
+.cameras{position:relative;margin:auto;max-width:480px}
+.cameras:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 10% 42%,white,transparent 9%),radial-gradient(circle at 76% 42%,#fff9de,transparent 9%);animation:flash .85s ease-out both}
+@keyframes flash{0%,100%{opacity:0}28%{opacity:.86}}
+.minicharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.minicharts article{padding:10px;background:var(--ivory);border:1px solid #ceba90;border-radius:5px;color:var(--text)}
+.minicharts .plot{width:100%;height:auto;display:block}
+#trials .minicharts{grid-template-columns:1fr}
+#trials .plot{max-height:125px}
+.slider .dial{display:block;position:relative;border-radius:50%;margin:14px auto;width:88px;height:88px;background:radial-gradient(circle at 42% 37%,#ffe69d,#bb8e2a 43%,#1c2845 46%,#111931 59%,transparent 60%),repeating-conic-gradient(#e2b959 0deg 2deg,#1d2847 2deg 15deg);box-shadow:0 3px 7px #22180044}
+.dial:after{content:"";position:absolute;top:19%;left:49%;height:31%;width:3px;background:#232137;transform-origin:bottom;transform:rotate(var(--angle));transition:transform .09s}
+.postcard{text-align:center;max-width:680px;margin:5vh auto}
+.postcard img{width:100%;display:block;animation:delivery .68s ease-out;mask-image:linear-gradient(transparent,#000 11%,#000 96%,transparent)}
+@keyframes delivery{from{transform:translateY(-26px);opacity:.15}70%{transform:translateY(4px)}}
+.postcard article{background:var(--ivory);color:var(--wine);padding:26px;border-radius:8px;max-width:440px;margin:auto;border:2px solid #d8b96c}
+#app .postcard .primary{background:#95273b!important;color:white!important;box-shadow:none}
+.ceremony{text-align:center;padding:8% 14%;min-height:560px;background:url(art/banner.png) left top/13% auto no-repeat,url(art/banner.png) right top/13% auto no-repeat,#151d35}
+.awards{display:flex;justify-content:center;gap:4%;margin:25px 0;color:#f8cb5b;font-size:clamp(38px,5vw,86px);text-shadow:0 0 22px #f9cf6aa1}
+.awards span{animation:award .46s calc(.13s * var(--i)) both}
+@keyframes award{from{opacity:0;transform:scale(1.6) rotate(-12deg)}}
+.ceremony>strong{font:700 2rem Georgia;display:inline-block;padding:14px;border:3px double var(--gold)}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);background:#291e13;border:12px solid #503722;border-radius:8px}
+.shelves article{padding:22px 6px;text-align:center;border-bottom:10px solid #60442b}
+.shelves i{width:54px;height:54px;display:block;background:url(art/medals.png) no-repeat;background-size:auto 100%;margin:0 auto 10px;filter:grayscale(1);opacity:.42}
+.shelves .won i{filter:none;opacity:1}
+.shelves small{display:block;color:#dbccad}
+.searchbox{position:sticky;top:0;background:var(--ivory);display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px}
+.searchbox input{font:inherit;padding:7px;min-width:0}
+.exam-progress{width:100%;accent-color:var(--gold)}
+@media(max-width:850px){.start-layout{display:block}.night{padding:30px 7%}.night>img{width:116%;margin:0 -8%;max-height:140px;object-fit:cover}.shelves{grid-template-columns:repeat(2,1fr)}.statement{flex-wrap:wrap}.statement aside{flex-basis:100%}.statement span{width:80%}}
+@media(max-width:590px){.start-layout .chapter-grid,.minicharts{grid-template-columns:1fr}.office-stage .actions button{width:100%}.ledger-panel .barometer{grid-column:1/-1}.night h1{font-size:13vw}.scorecards{grid-template-columns:1fr}.ceremony{padding:15% 6%}.office-stage fieldset{padding:10px}.chart-head{flex-wrap:wrap}.chart-head select{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.postcard img,.awards span,.cameras:after{animation:none}.cameras:after{opacity:0}}
+.year-atlas,.road-card,.atlas-title{color:var(--text)}
+.slider .dial{touch-action:none;cursor:grab;background:radial-gradient(circle at center,#f7d66a,#ae771b 43%,#1c2845 46%,#111931 59%,transparent 60%),repeating-conic-gradient(#e2b959 0deg 2deg,#1d2847 2deg 15deg)}
+.slider .dial:active{cursor:grabbing}
+#trials{margin-top:10px}
+.country{width:min(100%,460px);margin:16px auto;display:block;border:6px solid var(--ivory);border-radius:5px}
+.office-stage>p.muted,.office-stage>small{color:#ffedc9}
+#app .office-stage .forecast-brief strong{overflow-wrap:anywhere}
+@media(min-width:1000px){.forecast-tools{position:sticky;top:72px}}
+@media(max-width:560px){.forecast-brief{grid-template-columns:1fr}.forecast-brief>div{display:flex;justify-content:space-between;align-items:center;gap:8px}}

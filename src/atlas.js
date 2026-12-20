@@ -4,8 +4,8 @@ const stations=[
  ['Forecast','The Observatory',2,'observatory'],
  ['Committee','The Council Table',3,'committee'],
  ['Decision','The Vault',4,'vault'],
- ['Report','The Counting House',5,'report'],
- ['Press','The Printing Press',10,'press']
+ ['Press','The Printing Press',10,'press'],
+ ['Debrief','The Counting House',6,'report']
 ];
 const institutions = {
  library:'<path d="M9 24 31 7l23 17z" fill="#8c3027"/><path d="M14 24h34v30H14z" fill="#d7b879"/><path d="M23 54V34h15v20" fill="#51352b"/><path d="M8 54h48v5H8z" fill="#a88046"/><path d="M19 28h23" stroke="#fae6ac" stroke-width="3"/>',
@@ -49,15 +49,20 @@ function ledgerPanel() {
  const rows=[['Unemployment',pct(e.jobs)],['GDP growth',pct(e.gdp)],['Policy rate',e.rate.toFixed(2)+'%'],['Expected inflation',pct(e.expect)]];
  const extra=r.chapter===4?[['FX reserves',e.fx.toFixed(1)+' bn'],['Exchange rate',e.mark.toFixed(1)],['Import cover',e.cover.toFixed(1)+' months']]:[];
  const fiscal=[['Spending adjustment',signed(e.spend)+' pp of GDP'],['Income tax adjustment',signed(e.tax)+' pp of GDP'],['Budget deficit',pct(e.def)],['Public debt',pct(e.debt)],...extra];
+ rows.push(['Output gap',pct(e.y)],['Real rate',pct(e.rate-e.expect)]);
+ if(r.chapter>=3)rows.push(['Core inflation',pct(e.core)],['Primary balance',pct(e.primary)],['Interest bill',pct(e.primary+e.def)]);
+ if(r.chapter===4)rows.push(['Current account',pct(e.nx)],['CDS spread',Math.round(e.cds)+' bp'],['Global rate','5%']);
+ const definitions=['Workers seeking a job as a share of the labour force.','Annualised change in real output.','The central bank’s nominal rate.','Inflation households expect.','Output relative to potential.','Policy rate minus expected inflation.','Inflation excluding immediate shocks.','Revenue less non-interest spending.','Interest payments as a share of GDP.','Net exports proxy in this model.','Extra yield for country risk.','Valdora’s benchmark rate.'];
  const pending=e.pipeline.filter(x=>x.due===r.q+(r.step===6||r.step===11?1:0));
- const upcoming=pending.map(x=>x.key+' '+signed(x.impulse)+' pp').join(' · ');
+ const upcoming=pending.map(pendingText).join(' · ');
  const latest=r.history.at(-1);
  return `<aside class="ledger-panel" aria-label="Economic ledger"><header><strong>The Ledger</strong><span>Year 1 · Quarter ${r.q+1}</span></header>
- <div class="ledger-main"><div><small>Inflation, annual</small><strong>${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
+ ${gauge(e)}<div class="ledger-main"><div><small>Inflation, annual</small><strong>${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
  <div class="stability"><meter min="0" max="100" value="${stability(e)}" aria-label="Macro Stability Index"></meter><span>Stability index <b>${stability(e)}/100</b></span></div>
- <div class="ledger-indicators">${rows.map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+ <div class="ledger-indicators">${rows.map(([k,v],i)=>`<div><small class="guide-link" tabindex="0" title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
  <details class="ledger-fiscal"><summary>Fiscal accounts${r.chapter===1?' · View only':''}</summary><dl>${fiscal.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
- <div class="trust-box">${confidenceMeter('Credibility',e.cred,`Term ends at 25 or below`)}${confidenceMeter('Public approval',e.approval,'Public support for your decisions','approval')}</div>
+ <div class="trust-box">${confidenceMeter('Credibility',e.cred,r.chapter===3?'Bank independence':'Term ends at 25 or below')}${confidenceMeter('Public approval',e.approval,r.chapter===1?'Jean acts independently below 40':'Term ends at 25 or below','approval')}</div>
+ ${e.approval<40||e.cred<35||e.debt>135?callout('Threshold warning',e.approval<40?'Approval below 40. Political pressure is rising.':e.cred<35?'Credibility is close to 25.':'Debt is approaching 150%.','warn'):''}
  <div class="ledger-note"><strong>Promise on record</strong><p>${e.promise?escapeHTML(e.guidance||'Active commitment'):'No active public commitment'}</p></div>
  <div class="ledger-note"><strong>Policy pipeline</strong><p>${upcoming?`${upcoming} due next simulation`:'No delayed policy effects due at the next decision.'}</p></div>
  ${latest?.headline?button(`<strong>The Metunia Ledger</strong><span>${escapeHTML(latest.headline)}</span>`,'last-edition','','last-edition'):''}</aside>`;
