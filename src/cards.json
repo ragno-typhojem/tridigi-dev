@@ -402,7 +402,7 @@
     "chapter": 3,
     "title": "Budget balance: primary and overall",
     "definition": "The overall balance is revenue minus all spending. The primary balance leaves out interest on the debt. A minus sign means a deficit.",
-    "why_it_matters": "The deficit is about 4.5% of GDP. Your guardrail is 6% in every quarter.",
+    "why_it_matters": "The deficit is about 3.5% of GDP. Your guardrail is 6% in every quarter.",
     "linked_indicators": [
       "spending",
       "taxes",
@@ -567,7 +567,7 @@
     "chapter": 4,
     "title": "FX reserves and import cover",
     "definition": "FX reserves are the foreign currency the central bank holds. Import cover is how many months of imports they could pay for.",
-    "why_it_matters": "Reserves are 35 bn gross and 29 bn net. Your guardrail is 3 months of imports, about 16.4 bn.",
+    "why_it_matters": "Reserves are 35 bn gross and 29 bn net. Your guardrail is 5 months of imports.",
     "linked_indicators": [
       "FX intervention",
       "exchange rate",
