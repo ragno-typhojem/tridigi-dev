@@ -34,14 +34,14 @@
   },
   "mandate": {
     "from": "Economic Development Council, Chair Varga",
-    "letter": "Keep inflation below 6% at the end of the year and on its projected path. Keep foreign currency reserves at or above 4 months of imports (about {limit_bn} billion marks, as shown live on the dashboard) in every quarter.",
+    "letter": "Keep inflation below 6% at the end of the year and on its projected path, but do not let the projected path fall below 0%. Keep foreign currency reserves at or above 5 months of imports (about {limit_bn} billion marks, as shown live on the dashboard) in every quarter.",
     "targets": {
       "inflation_below": 6,
       "inflation_checked_at": [
         "end_of_year",
         "projection"
       ],
-      "reserves_min_months_of_imports": 4,
+      "reserves_min_months_of_imports": 5,
       "reserves_check": "every_quarter",
       "reserves_hard_floor_months": 3,
       "reserves_shown_in": [
@@ -71,7 +71,7 @@
       "weakens_as_reserves_fall": true,
       "cannot_go_below_months": 3
     },
-    "text": "FX intervention: sell (or buy) foreign currency, up to 4 bn per quarter in 0.5 bn steps. It gets weaker as reserves fall and cannot take reserves below 3 months of imports (the hard floor, {floor_bn} bn). The Council's limit is higher: 4 months. The dashboard shows reserves in months and in bn, with both lines."
+    "text": "FX intervention: sell (or buy) foreign currency, up to 4 bn per quarter in 0.5 bn steps. It gets weaker as reserves fall and cannot take reserves below 3 months of imports (the hard floor, {floor_bn} bn). The Council's limit is higher: 5 months. The dashboard shows reserves in months and in bn, with both lines."
   },
   "lever_intro_screen": "after_mandate",
   "starting_state": {
@@ -105,7 +105,7 @@
       "then": "president_replaces_minister_chapter_restarts"
     }
   },
-  "engine_note": "calibrated (engine tests): selling 4 bn a quarter brings inflation down but ends near 20.8 bn, below the Council's 4-month limit, so it fails the reserves guardrail; a rate of 8% with 2 bn of sales passes; a rate of 10% overtightens; selling 3 bn while cutting the rate to 5% fails.",
+  "engine_note": "calibrated (engine tests): selling 4 bn a quarter brings inflation down but ends near 20.8 bn, below the Council's 5-month limit, so it fails the reserves guardrail; a rate of 8% with 2 bn of sales passes; a rate of 10% overtightens; selling 3 bn while cutting the rate to 5% fails.",
   "pre_chapter_diagnostic": [
     {
       "id": "Ch4-A6-D",
@@ -303,26 +303,30 @@
         }
       },
       "question": {
-        "prompt": "Why does money leave Metunia when Valdora raises its rate?",
+        "prompt": "Committee, Q1. The mark depreciated about 10%. Predict the direction of (a) import prices, (b) inflation, (c) net exports (over the next few quarters).",
         "options": [
           {
             "id": "A",
-            "text": "Investors earn more in Valdora"
+            "text": "(a) Up (b) Up (c) Up"
           },
           {
             "id": "B",
-            "text": "Metunia's prices fell"
+            "text": "(a) Up (b) Up (c) Down"
           },
           {
             "id": "C",
-            "text": "Valdora banned exports"
+            "text": "(a) Down (b) Down (c) Up"
+          },
+          {
+            "id": "D",
+            "text": "(a) Up (b) Down (c) Down"
           }
         ],
         "correct": "A",
-        "why": "Money moves to where it earns more for the same risk. A higher Valdoran rate pulls it out of Metunia.",
+        "why": "Imports cost more marks, so import prices and inflation rise (pass-through). Metunian cars get cheaper abroad, so exports rise and imports fall over time: net exports improve, with a lag.",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "scored": true,
+        "note": "Item bank Ch4-D2-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. Why money leaves when Valdora raises its rate is measured at the Q2 committee by Ch4-D3-F. The bank asks Up/Down for each part; here the three answers are combined into single-choice options because the game reads one correct option."
       },
       "decision": {
         "description": "Governor: raise the rate and/or sell reserves, or let the mark fall. Minister: adjust the budget."
@@ -591,7 +595,7 @@
         "why": "With free money flows, a fixed currency would force the country to copy its neighbour's rate.",
         "step": "committee",
         "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "note": "Draft quarter question from the content doc (not in the item bank). Doc: Not in item bank v1.2; kept until a trilemma item is added. The scored committee item here is Ch4-D3-F (item bank v1.2)."
       },
       "decision": {
         "description": "Governor: coordinate rates, issue a joint statement, or go it alone; then the usual levers. Minister: adjust the budget."
@@ -708,7 +712,7 @@
     {
       "id": "Q3",
       "title": "Market panic",
-      "situation": "A market panic. Investors sell marks and reserves fall fast.",
+      "situation": "A market panic. Investors sell marks and the mark falls fast; reserves fall only if the bank sells foreign currency to resist.",
       "event": {
         "kind": "pre_planned",
         "text": "capital flight. If the player does nothing, it escalates next quarter: the mark keeps falling (market stress), then a full currency crisis.",
@@ -724,8 +728,8 @@
         {
           "id": "q3_off_track",
           "checked_at": "start_of_quarter",
-          "condition": "Metunia did not coordinate with Valdora at the summit (no swap line), or reserves are below the Council's limit (4 months of imports).",
-          "condition_code": "summit_choice != 'coordinate' or reserves_months < 4",
+          "condition": "Metunia did not coordinate with Valdora at the summit (no swap line), or reserves are below the Council's limit (5 months of imports).",
+          "condition_code": "summit_choice != 'coordinate' or reserves_months < 5",
           "situation": [
             {
               "when": "no swap line",
@@ -741,7 +745,7 @@
             "lauren": "A big rise now will hit firms already paying more for imports.",
             "dr_smith": {
               "type": "recommend",
-              "text": "Without a swap line, protect what is left. Raise the rate and stay above the Council's 4-month limit.",
+              "text": "Without a swap line, protect what is left. Raise the rate and stay above the Council's 5-month limit.",
               "visibility": "on_request_costs_points",
               "cost_points": 10
             }
@@ -797,7 +801,7 @@
         "why": "10 × 0.30 × 0.5 = 1.5 percentage points.",
         "step": "committee",
         "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "note": "Draft quarter question from the content doc (not in the item bank). Doc: Not in item bank v1.2 at this step (the bank has no Q3 committee item); partly matches Ch4-D2-F."
       },
       "decision": {
         "description": "Governor: raise the rate and/or sell more reserves, and request a swap line (only if you coordinated at the summit). Minister: adjust the budget."
@@ -905,7 +909,7 @@
           "hints": "none (Expert mode)",
           "difficulty": "Hard",
           "notes": "Guardrail per IDD 9.3: reserves >= 3 months of imports (also shown in bn). Placement: the Decision step of Q3, triggered after the committee debate (one loopStep in the JSON).",
-          "clash_note": "Stem gives the guardrail as 3 months (about 12 bn) and the key says FX-only meets the Chapter 4 targets. The content mandate now uses 4 months (about 22 bn, live on the dashboard), and the engine note says FX-only (20.8 bn) breaks it. Update the stem, key and feedback."
+          "clash_note": "Stem gives the guardrail as 3 months (about 12 bn) and the key says FX-only meets the Chapter 4 targets. The content mandate now uses 5 months (live on the dashboard), and the engine note says FX-only (20.8 bn) breaks it. Check v1.2."
         },
         {
           "id": "Ch4-E4-F",
@@ -941,8 +945,8 @@
         {
           "id": "q4_off_track",
           "checked_at": "start_of_quarter",
-          "condition": "Reserves went below the Council's 4-month limit in any quarter, or projected inflation is 6% or more.",
-          "condition_code": "min_reserves_months < 4 or projected_inflation >= 6",
+          "condition": "Reserves went below the Council's 5-month limit in any quarter, or projected inflation is 6% or more.",
+          "condition_code": "min_reserves_months < 5 or projected_inflation >= 6",
           "advisors": {
             "david": "Don't ease now. The markets will read it as giving up.",
             "lauren": "The rate is crushing firms, and the mark has stopped falling.",
@@ -985,26 +989,30 @@
         }
       },
       "question": {
-        "prompt": "Why does a weaker mark help Kestrel Motors but hurt pensioners?",
+        "prompt": "Committee, Q4. As Governor you raised the policy rate; as Minister you then raised government spending. How is this policy mix best described, with respect to aggregate demand?",
         "options": [
           {
             "id": "A",
-            "text": "Exports get cheaper abroad while imports cost more at home"
+            "text": "Conflicting: monetary policy reduces demand while fiscal policy adds to it"
           },
           {
             "id": "B",
-            "text": "Kestrel pays no tax"
+            "text": "Complementary: both are active policies"
           },
           {
             "id": "C",
-            "text": "Pensions fall when the mark falls"
+            "text": "Complementary: both raise the budget deficit"
+          },
+          {
+            "id": "D",
+            "text": "Neutral: the two decisions are unrelated"
           }
         ],
         "correct": "A",
-        "why": "A weaker currency makes Metunian goods cheaper for foreigners and foreign goods dearer for Metunians.",
+        "why": "Complementary means both push demand the SAME way. Here one tightens and one loosens, so they partly cancel each other and the deficit grows for little gain.",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "scored": true,
+        "note": "Item bank Ch4-E1-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The effect of a weaker mark is measured by Ch4-D2-F."
       },
       "decision": {
         "description": "Governor: hold, ease, or rebuild reserves by buying foreign currency. Minister: adjust the budget."
@@ -1124,7 +1132,7 @@
   "council_hearing": {
     "asked_by": "Economic Development Council, Chair Varga",
     "when": "after_Q4",
-    "source": "Macrodemy Prototype Assessment Item Bank v1.1",
+    "source": "Macrodemy Prototype Assessment Item Bank (doc cites v1.2; texts from v1.1)",
     "items": [
       {
         "id": "Ch4-E6-F",
@@ -1133,6 +1141,12 @@
           "Four option banks generated from the player's own year (cause, action and timing, mechanism, cost with or without a limit to watch). Each option carries a rubric level (1-4)."
         ],
         "correct": "Scored against the player's own report and the reference policy run."
+      },
+      {
+        "id": "Ch4-B5-F",
+        "question": null,
+        "options": [],
+        "correct": null
       }
     ]
   },
@@ -1291,13 +1305,20 @@
       "id": "CH4-F3",
       "title": "Bank items that still use the 3-month reserve guardrail are flagged",
       "change": "Ch4-D4-F and Ch4-E6-F (and Ch4-A6-F for the 10% vs 15% fall) carry a clash_note; their text is kept exactly as in the bank.",
-      "reason": "The doc's mandate now uses 4 months of imports (fix K4), with 3 months as the engine's hard floor.",
+      "reason": "The doc's mandate now uses 5 months of imports (22 Dec; was 4), with 3 months as the engine's hard floor.",
       "source": "Content doc; item bank v1.1"
     },
     {
       "id": "CH4-F4",
+      "title": "Mandate follows the 22 Dec doc",
+      "change": "mandate.targets.reserves_min_months_of_imports = 5 (was 4). The new rule that the projected inflation path must not fall below 0% is in mandate.letter only; there is no target key for it, so the engine check has to read it from the letter or be added by the developer.",
+      "reason": "Content doc changes of 22 Dec.",
+      "source": "Content doc (22 Dec)"
+    },
+    {
+      "id": "CH4-F5",
       "title": "Everything after the quarter loop comes from the item bank",
-      "change": "council_hearing.items and chapter_review.summative_assessment.items hold only item bank v1.1 items (E6-F and the summative items).",
+      "change": "council_hearing.items = Ch4-E6-F, then Ch4-B5-F, which is asked only if the player made the promise. Summative items from item bank v1.1. The doc's unscored recap questions and the review item it repeats are not in the JSON (same as before).",
       "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank. The content doc's hearing and review questions are removed.",
       "source": "Team decision; item bank v1.1"
     }
@@ -1305,18 +1326,18 @@
   "open_clashes": [
     {
       "id": "CH4-C1",
-      "issue": "IDD 5.6 asks for 3-6 hearing questions, at least one about a promise; the item bank has only E6-F for this chapter, so the hearing has only E6-F.",
-      "decide": "Add hearing items (including a promise question) to the item bank, or change IDD 5.6."
+      "issue": "The doc cites item bank v1.2. Ch4-B5-F (the promise item in the hearing) is not in v1.1, so its question, options and answer are null. Ask it only if the player made the promise; skip it while question is null.",
+      "decide": "Share item bank v1.2 so the text can be filled in."
     },
     {
       "id": "CH4-C2",
-      "issue": "IDD 9.3 still lists the Chapter 4 guardrail as reserves >= 3 months; the doc uses 4 months (about 22 bn) with 3 months as the hard floor.",
+      "issue": "IDD 9.3 still lists the Chapter 4 guardrail as reserves >= 3 months; the doc uses 5 months ({limit_bn}, live) with 3 months as the hard floor.",
       "decide": "Update IDD 9.3 and rerun the engine tests."
     },
     {
       "id": "CH4-C3",
-      "issue": "Item bank Ch4-D4-F says FX-only meets the Chapter 4 targets and gives the guardrail as 3 months (about 12 bn); with the 4-month limit FX-only (20.8 bn) fails. The bank also says 3 months is about 12 bn, while the doc says about 16.4 bn.",
-      "decide": "Update the D4 and E6 items; use the live dashboard value in their text."
+      "issue": "Item bank Ch4-D4-F says FX-only meets the Chapter 4 targets and gives the guardrail as 3 months (about 12 bn); with the 5-month limit FX-only (20.8 bn) fails. The bank also says 3 months is about 12 bn, while the doc now shows the floor live ({floor_bn}).",
+      "decide": "Check v1.2; use the live dashboard value in the item text."
     },
     {
       "id": "CH4-C4",
@@ -1330,9 +1351,9 @@
     }
   ],
   "sources": {
-    "content": "Game Chapter Content (Google Doc, read 14 Dec 2026)",
+    "content": "Game Chapter Content (Google Doc, read 22 Dec 2026)",
     "design": "Macrodemy Integrated Design Document (read 14 Dec 2026)",
-    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV)",
+    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV); the doc cites v1.2, which was not available",
     "schema": "v2_chapter1_ceit435.json"
   }
 }

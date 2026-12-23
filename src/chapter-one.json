@@ -92,11 +92,11 @@
       "spending_bn": 34,
       "spending_pct_gdp": 17,
       "revenue_pct_gdp": 28,
-      "deficit_pct_gdp": 3.55,
+      "deficit_pct_gdp": "{deficit}",
       "debt_pct_gdp": 55,
       "gdp_bn": 200,
       "placeholder": true,
-      "note": "Restated from the engine baseline (IDD Issue 24); to be revised from an engine run."
+      "note": "Deficit is live from the engine ({deficit}, about 3.1% in Q1); other values restated from the engine baseline."
     }
   },
   "dismissal": {
@@ -323,7 +323,7 @@
         "lauren": "1 point is enough. Let's see how the economy reacts.",
         "dr_smith": {
           "type": "recommend",
-          "text": "I would aim for 11.5% to 12% this quarter. A path to 12–14% over the year fits the evidence.",
+          "text": "I would aim for 11.5% to 12% this quarter. A path to 11–12% over the year fits the evidence.",
           "visibility": "shown_every_quarter"
         }
       },
@@ -333,34 +333,38 @@
           "spending_bn": 34,
           "spending_pct_gdp": 17,
           "revenue_pct_gdp": 28,
-          "deficit_pct_gdp": 3.55,
+          "deficit_pct_gdp": "{deficit}",
           "debt_pct_gdp": 55
         },
         "placeholder": true,
         "minister_move": "Keeps last year's spending plan.",
-        "text": "spending 34 bn (17% of GDP) · revenue 28% of GDP · deficit 3.55% of GDP · debt 55% of GDP. Minister's move: keeps last year's spending plan."
+        "text": "spending 34 bn (17% of GDP) · revenue 28% of GDP · deficit {deficit}% of GDP (live from the engine; about 3.1% in Q1) · debt 55% of GDP. Minister's move: keeps last year's spending plan."
       },
       "question": {
-        "prompt": "What is driving inflation this quarter?",
+        "prompt": "Committee, Q1 (tutorial). The policy rate is 10%. Inflation is 12% and households and firms expect 10% inflation over the next 12 months. What is the ex-ante real interest rate?",
         "options": [
           {
             "id": "A",
-            "text": "Too much demand: the credit boom and last year's spending"
+            "text": "-2%"
           },
           {
             "id": "B",
-            "text": "Rising energy and import costs"
+            "text": "0%"
           },
           {
             "id": "C",
-            "text": "Wages tied to past inflation"
+            "text": "10%"
+          },
+          {
+            "id": "D",
+            "text": "22%"
           }
         ],
-        "correct": "A",
-        "why": "Growth is strong and demand is above what the economy can produce.",
+        "correct": "B",
+        "why": "Ex-ante real rate = policy rate - expected inflation = 10 - 10 = 0%. Metunia's neutral real rate is 3%, so a real rate of 0% still STIMULATES the economy, even though 10% sounds high. This is why David (the hawk) argues for a rise.",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "scored": true,
+        "note": "Item bank Ch1-A3-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The demand diagnosis this text used to ask is measured at the Q1 briefing by Ch1-A6-F."
       },
       "decision": {
         "description": "rate change (up to 2 points). A move of 1 point or more shows a risk warning, which says: \"A warning does not mean the move is wrong. It asks you to check it.\"",
@@ -501,7 +505,7 @@
           "feedback": "High inflation, low unemployment, a positive gap and a credit boom all point the same way: too much spending chasing limited output. That is demand-pull inflation, and the policy rate is the right tool.",
           "hints": "Hint 1: Is output above or below capacity? Hint 2: Has anything raised firms' costs?",
           "difficulty": "Easy",
-          "clash_note": "Feedback says the deficit is 3%; the Chapter 1 fiscal panel shows 3.55%. Align one of them."
+          "clash_note": "Feedback says the deficit is 3%; the Chapter 1 fiscal panel now shows it live from the engine (about 3.1% in Q1). Check v1.2."
         },
         {
           "id": "Ch1-B1-F",
@@ -634,38 +638,42 @@
       },
       "fiscal_panel": {
         "view_only": true,
-        "text": "Minister adds 1 bn in support for small businesses. Spending 34 → 35 bn, deficit 3.55% → 4.05% of GDP.",
+        "text": "Minister adds 1 bn in support for small businesses. Spending 34 → 35 bn, deficit {deficit_prev}% → {deficit}% of GDP (live from the engine).",
         "minister_move": "Adds 1 bn (0.5% of GDP) in support for small businesses.",
         "spending_bn": {
           "from": 34,
           "to": 35
         },
         "deficit_pct_gdp": {
-          "from": 3.55,
-          "to": 4.05
+          "from": "{deficit_prev}",
+          "to": "{deficit}"
         }
       },
       "question": {
-        "prompt": "Put the steps in order.",
+        "prompt": "Committee, Q2. The briefing warns that world oil prices are rising. Metunia imports most of its energy. Which curve shifts, and which way?",
         "options": [
           {
             "id": "A",
-            "text": "Rate → loan rates → spending and investment → demand → inflation"
+            "text": "Aggregate supply shifts left"
           },
           {
             "id": "B",
-            "text": "Rate → inflation → demand → loan rates → investment"
+            "text": "Aggregate demand shifts left, because people spend less on other goods"
           },
           {
             "id": "C",
-            "text": "Rate → demand → loan rates → inflation → investment"
+            "text": "Aggregate demand shifts right"
+          },
+          {
+            "id": "D",
+            "text": "Aggregate supply shifts right"
           }
         ],
         "correct": "A",
-        "why": "The rate changes loan costs first; inflation moves last.",
+        "why": "Energy is an input for almost every firm. Higher energy costs mean firms supply less at each price level, so AS shifts left: prices rise while output falls (a cost-push shock). This shock arrives in Q3.",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "scored": true,
+        "note": "Item bank Ch1-A5-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The transmission order this text used to ask is measured at the Q1 forecast by Ch1-B1-F."
       },
       "decision": {
         "description": "hike again, hold, or cut; optionally advise the Minister to cut spending (his response shows on the fiscal panel next quarter).",
@@ -1035,69 +1043,73 @@
       },
       "fiscal_panel": {
         "view_only": true,
-        "text": "shows the energy support the Minister chooses. None: deficit stays 4.05%. Targeted (1 bn, 0.5% of GDP): deficit 4.55%. Universal price cap (3 bn, 1.5% of GDP): deficit 5.55%. If he adopted your Q2 spending-cut advice, spending is 33 bn and each deficit is 1 point lower: none 3.05%, targeted 3.55%, price cap 4.55%.",
+        "text": "shows the energy support the Minister chooses and its cost: none; targeted (1 bn, 0.5% of GDP); universal price cap (3 bn, 1.5% of GDP). The deficit is shown live from the engine ({deficit}% of GDP), so it already includes his choice and whether he took your Q2 spending-cut advice.",
         "minister_move": "Shows the energy support the Minister chooses.",
         "variants": [
           {
             "energy_support": "none",
             "spending_bn": 35,
-            "deficit_pct_gdp": 4.05
+            "deficit_pct_gdp": "{deficit}"
           },
           {
             "energy_support": "targeted",
             "support_bn": 1,
             "support_pct_gdp": 0.5,
             "spending_bn": 35,
-            "deficit_pct_gdp": 4.55
+            "deficit_pct_gdp": "{deficit}"
           },
           {
             "energy_support": "universal_price_cap",
             "support_bn": 3,
             "support_pct_gdp": 1.5,
             "spending_bn": 35,
-            "deficit_pct_gdp": 5.55
+            "deficit_pct_gdp": "{deficit}"
           },
           {
             "energy_support": "none",
             "condition": "q2_spending_cut_advice_adopted",
             "spending_bn": 33,
-            "deficit_pct_gdp": 3.05
+            "deficit_pct_gdp": "{deficit}"
           },
           {
             "energy_support": "targeted",
             "condition": "q2_spending_cut_advice_adopted",
             "spending_bn": 33,
-            "deficit_pct_gdp": 3.55
+            "deficit_pct_gdp": "{deficit}"
           },
           {
             "energy_support": "universal_price_cap",
             "condition": "q2_spending_cut_advice_adopted",
             "spending_bn": 33,
-            "deficit_pct_gdp": 4.55
+            "deficit_pct_gdp": "{deficit}"
           }
         ]
       },
       "question": {
-        "prompt": "Is this the same kind of inflation as Q1?",
+        "prompt": "Committee, Q3. After your rate rises, real GDP growth slowed from 4% to 1%. Potential output grows about 4% a year. What will most likely happen to unemployment?",
         "options": [
           {
             "id": "A",
-            "text": "Yes, too much demand again"
+            "text": "It rises"
           },
           {
             "id": "B",
-            "text": "No, it comes from rising costs (an energy shock)"
+            "text": "It falls, because the economy is still growing"
           },
           {
             "id": "C",
-            "text": "No, it was caused by your rate hike"
+            "text": "It stays the same, because growth is positive"
+          },
+          {
+            "id": "D",
+            "text": "It falls, because inflation is coming down"
           }
         ],
-        "correct": "B",
-        "why": "Energy prices rose outside Metunia. A rate hike cannot lower them.",
+        "correct": "A",
+        "why": "Okun's law: when output grows more slowly than potential, firms need fewer extra workers than the labour force supplies, so unemployment rises. In Metunia's model unemployment rises about 0.4 points for each point of negative output gap.",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
+        "scored": true,
+        "note": "Item bank Ch1-A7-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. Whether the Q3 jump is a supply shock is measured at the Q3 outcome by Ch1-E4-F."
       },
       "decision": {
         "description": "rate change; advice on energy support: none, targeted support, or a universal price cap. Jean follows your advice unless Public Approval is below 40; then he picks the price cap, the politically easiest option. A price cap lowers measured inflation while it lasts, but the Council's projection leaves it out.",
@@ -1271,25 +1283,7 @@
           "checked_at": "start_of_quarter",
           "condition": "Projected inflation for next year is 7% or more (the rate was not raised enough, or it was cut).",
           "condition_code": "projected_inflation >= 7",
-          "question_replace": {
-            "prompt": "Why is inflation still high at the end of the year?",
-            "options": [
-              {
-                "id": "A",
-                "text": "The rate was not raised enough, early enough, to slow demand"
-              },
-              {
-                "id": "B",
-                "text": "The energy shock alone kept it high"
-              },
-              {
-                "id": "C",
-                "text": "Inflation always falls by itself in Q4"
-              }
-            ],
-            "correct": "A",
-            "why": "A rate change reaches jobs in 1–3 quarters and inflation later (the peak comes after about 2 years), so a late or small hike works late."
-          },
+          "question_replace": null,
           "situation": "Inflation is still high, and the projection doesn't bring it below 7% by next year. Unemployment is low, for now.",
           "advisors": {
             "david": "Last chance this year. Raise, and say you will hold.",
@@ -1358,26 +1352,30 @@
         "text": "Minister cuts income tax by 0.5% of GDP (1 bn) before next year's vote. Deficit rises by 0.5% of GDP. Debt for the year is shown against last year's 55%."
       },
       "question": {
-        "prompt": "Why is unemployment rising now, after rate rises made earlier in the year?",
+        "prompt": "Committee, Q4. Lauren (the dove) asks why a credible central bank can lower inflation at a smaller cost in jobs. Which answer is correct?",
         "options": [
           {
             "id": "A",
-            "text": "Rate changes reach jobs 1–3 quarters later"
+            "text": "People expect lower inflation, so workers and firms ask for smaller wage and price rises; inflation falls without such a deep fall in demand"
           },
           {
             "id": "B",
-            "text": "The energy shock caused all of it"
+            "text": "A credible bank can keep interest rates low without inflation rising, so jobs are never at risk"
           },
           {
             "id": "C",
-            "text": "Unemployment always rises in Q4"
+            "text": "Confidence makes people spend more, so unemployment falls"
+          },
+          {
+            "id": "D",
+            "text": "A credible bank can print money without causing inflation"
           }
         ],
         "correct": "A",
         "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1).",
-        "why": "Rate changes reach spending and jobs over the next one to three quarters, so the rises made in Q1 and Q2 are hitting jobs now; inflation responds later still."
+        "scored": true,
+        "note": "Item bank Ch1-B6-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. Why unemployment rises after earlier rate rises is measured at the Q2 outcome by Ch1-B2-F.",
+        "why": "When people believe the target, expected inflation falls. Wages and prices are set with lower inflation in mind, so the short-run Phillips curve shifts down: inflation falls with a smaller rise in unemployment."
       },
       "decision": {
         "description": "hold, cut, or hike once more.",
@@ -1519,7 +1517,7 @@
   "council_hearing": {
     "asked_by": "Economic Development Council, Chair Varga",
     "when": "after_Q4",
-    "source": "Macrodemy Prototype Assessment Item Bank v1.1",
+    "source": "Macrodemy Prototype Assessment Item Bank (doc cites v1.2; texts from v1.1)",
     "items": [
       {
         "id": "Ch1-E6-F",
@@ -1528,6 +1526,12 @@
           "Four option banks generated from the player's own year: (1) causes from the outcome-explanation key; (2) actions from the instruments available in the chapter, with timing Q1-Q4; (3) mechanisms; (4) costs, each with or without a guardrail to watch. Each option carries a rubric level (1-4)."
         ],
         "correct": "Scored against the player's own report: e.g. (1) 'real rate stayed below neutral'; (2) 'raise to 12-14% from Q1'; (3) 'higher borrowing costs slow spending; effects peak 2-3 quarters later'; (4) 'unemployment rises toward 7%; slow the rises if it nears the limit'."
+      },
+      {
+        "id": "Ch1-B5-F2",
+        "question": null,
+        "options": [],
+        "correct": null
       }
     ]
   },
@@ -1802,8 +1806,8 @@
     {
       "id": "CH1-F4",
       "title": "Minister's response to spending-cut advice shown in Q3, not Q2",
-      "change": "Q2 fiscal panel now has only the default move (34 -> 35 bn, deficit 3.55% -> 4.05%). The advice-adopted variants (spending 33 bn, each deficit 1 point lower) are in the Q3 panel.",
-      "reason": "The doc says the Minister's response shows on the fiscal panel next quarter and lists the 33 bn variants under Q3. The v2 JSON put a 34 -> 32 bn variant in Q2.",
+      "change": "Q2 fiscal panel has only the default move (34 -> 35 bn). The Minister's response to the advice shows on the Q3 panel. Deficits on all panels are live engine placeholders ({deficit}, {deficit_prev}), not fixed numbers.",
+      "reason": "The doc says the Minister's response shows on the fiscal panel next quarter, and (22 Dec) that the deficit is shown live from the engine. The v2 JSON put a 34 -> 32 bn variant in Q2.",
       "source": "Content doc Q2 Choices and Q3 Fiscal panel; v2 JSON Q2 fiscal_panel"
     },
     {
@@ -1823,16 +1827,16 @@
     {
       "id": "CH1-F7",
       "title": "Everything after the quarter loop comes from the item bank",
-      "change": "chapter_review.summative_assessment.items = the 18 Chapter 1 summative items from item bank v1.1; council_hearing.items = Ch1-E6-F. The content doc's 5 hearing questions and 5 review questions are removed.",
-      "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank.",
+      "change": "chapter_review.summative_assessment.items = the 18 Chapter 1 summative items from item bank v1.1. council_hearing.items = Ch1-E6-F, then Ch1-B5-F2, which is asked only if the player made the promise. The doc's other hearing and review questions are not in the JSON (same as before): Question 2 is an unscored recap outside the bank, and Reviews 1-5 repeat bank items already in assessment_items.",
+      "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank. The 22 Dec doc applies this itself.",
       "source": "Item bank v1.1; team decision"
     },
     {
       "id": "CH1-F8",
-      "title": "Quarter questions marked as drafts; bank items attached by quarter",
-      "change": "Each quarter.question has scored = false. assessment_items lists the bank's formative items for that quarter with their loop step (Briefing, Forecast, Committee, Decision, Press conference, Outcome).",
-      "reason": "The doc's quarter questions and the bank's committee items differ (e.g. Q1: doc asks what drives inflation; bank Ch1-A3-F asks the real rate). Under the Assessment source rule the bank items are the scored ones.",
-      "source": "Item bank v1.1; content doc (Overview)"
+      "title": "Quarter questions are the bank committee items",
+      "change": "Each quarter.question is now the bank item the doc names (Q1 A3-F, Q2 A5-F, Q3 A7-F, Q4 B6-F), with scored = true and the text from item bank v1.1. The item ID is in question.note; the full bank item (hints, objective, etc.) is still in assessment_items.",
+      "reason": "The 22 Dec doc replaced its own quarter questions with these item references.",
+      "source": "Content doc (22 Dec); item bank v1.1"
     },
     {
       "id": "CH1-F9",
@@ -1843,13 +1847,6 @@
     },
     {
       "id": "CH1-F10",
-      "title": "Q4 quarter question given a \"Why\"",
-      "change": "Added: \"Rate changes reach spending and jobs over the next one to three quarters, so the rises made in Q1 and Q2 are hitting jobs now; inflation responds later still.\"",
-      "reason": "Every quarter question needs a one-line explanation (IDD 9.5); the doc and the v2 JSON had none for Q4.",
-      "source": "IDD 7.6, 9.5"
-    },
-    {
-      "id": "CH1-F11",
       "title": "off_track is always a list",
       "change": "Q2 and Q3 off_track are now lists like Q4, each block with id, condition, condition_code and its replacement lines.",
       "reason": "The v2 JSON used an object in Q2/Q3 and a list in Q4, so code would need two readers.",
@@ -1859,13 +1856,13 @@
   "open_clashes": [
     {
       "id": "CH1-C1",
-      "issue": "IDD 5.6 asks for 3-6 hearing questions, at least one about a promise; the item bank has only E6-F for the hearing, so the promise question is gone.",
-      "decide": "Add hearing items (including a promise question) to the item bank, or change IDD 5.6."
+      "issue": "The doc cites item bank v1.2. Ch1-B5-F2 (the promise item in the hearing) is not in v1.1, so its question, options and answer are null. Ask it only if the player made the promise; skip it while question is null.",
+      "decide": "Share item bank v1.2 so the text can be filled in."
     },
     {
       "id": "CH1-C2",
-      "issue": "Fiscal panel deficit 3.55% vs item bank Ch1-A6-F feedback \"deficit 3%\".",
-      "decide": "Which value the dashboard shows at the start of Chapter 1."
+      "issue": "The Q1 deficit is now live from the engine (about 3.1%); item bank v1.1 Ch1-A6-F feedback says \"deficit 3%\".",
+      "decide": "Check whether v1.2 updated A6-F."
     },
     {
       "id": "CH1-C3",
@@ -1874,9 +1871,9 @@
     }
   ],
   "sources": {
-    "content": "Game Chapter Content (Google Doc, read 14 Dec 2026)",
+    "content": "Game Chapter Content (Google Doc, read 22 Dec 2026)",
     "design": "Macrodemy Integrated Design Document (read 14 Dec 2026)",
-    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV)",
+    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV); the doc cites v1.2, which was not available",
     "schema": "v2_chapter1_ceit435.json"
   }
 }
