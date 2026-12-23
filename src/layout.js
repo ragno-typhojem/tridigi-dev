@@ -1,15 +1,91 @@
-// Keep the printed artwork and its hit regions in the same coordinate space.
+// The frame has its own containing block so browser zoom and fractional
+// device pixels never change the layout of the printed controls.
 function fitFrame(){
- if(!document.body)return;
  const app=document.getElementById('app');
- const width=document.documentElement.clientWidth,height=window.innerHeight;
- const narrow=Math.min(width/1440,height/960)<.67;
- const desk=narrow&&app.querySelector('.desk');
- const map=narrow&&app.querySelector('.route');
- const scale=desk?width/892:Math.min(width/(map?1140:1440),height/960);
- app.classList.toggle('compact',Boolean(desk||map));
- app.style.zoom=scale;
- app.style.setProperty('--room-height',desk?Math.floor(height/scale)+'px':'960px');
+ if(!app)return;
+ const host=app.parentElement;
+ const w=document.documentElement.clientWidth,h=window.innerHeight;
+ const small=Math.min(w/1440,h/960)<.67;
+ const single=small&&app.querySelector('.desk'), map=small&&app.querySelector('.route');
+ const width=single?892:map?1140:1440;
+ const scale=single?Math.min(w/width,h/510):Math.min(w/width,h/960);
+ const height=single?Math.floor(h/scale):960;
+ app.classList.toggle('compact',!!(single||map));
+ app.style.setProperty('--room-height',height+'px');
+ if(host.id==='viewport'){
+   host.style.width=Math.floor(width*scale)+'px';
+   host.style.height=Math.floor(height*scale)+'px';
+   app.style.transform='scale('+scale+')';
+ }else app.style.zoom=scale;
+}
+function switchPane(btn){
+ const box=btn.closest('[data-panes]');
+ box.querySelectorAll(':scope > nav > button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+ box.querySelectorAll(':scope > [data-section]').forEach(s=>s.hidden=s.dataset.section!==btn.dataset.tab);
+}
+function paneTabs(root,groups){
+ const used=groups.filter(([,nodes])=>nodes.length);
+ if(used.length<2)return;
+ const box=document.createElement('div'),nav=document.createElement('nav');
+ box.dataset.panes='';box.append(nav);
+ used[0][1][0].before(box);
+ used.forEach(([name,nodes],i)=>{
+   const tab=document.createElement('button'),part=document.createElement('div');
+   tab.type='button';tab.textContent=name;tab.dataset.tab=i;
+   tab.setAttribute('aria-pressed',String(i===0));
+   tab.onclick=()=>{switchPane(tab);root.closest('.office-stage').scrollTop=0};
+   nav.append(tab);part.dataset.section=i;part.hidden=i!==0;
+   part.append(...nodes);box.append(part);
+ });
+}
+function layoutSections(desk,stage){
+ const tools=stage.querySelector('.forecast-tools .sliders');
+ if(tools&&tools.children.length>4){
+   const list=[...tools.children];
+   paneTabs(tools,[['Monetary',list.slice(0,4)],['Fiscal',list.slice(4)]]);
+ }
+ const grid=stage.querySelector('.forecast-grid');
+ if(grid){
+   const nav=document.createElement('nav');
+   nav.className='forecast-switch';
+   grid.before(nav);
+   ['Levers','Charts','Predictions'].forEach((text,i)=>{
+     const b=document.createElement('button');
+     b.type='button';b.textContent=text;
+     b.onclick=()=>{
+       stage.dataset.viewTab=String(i);
+       for(const child of nav.children)child.setAttribute('aria-pressed',String(child===b));
+       stage.scrollTop=0;
+     };
+     nav.append(b);
+   });
+   nav.firstChild.onclick();
+ }
+ for(const select of stage.querySelectorAll('.study select')){
+   const copy=document.createElement('span');copy.className='answer-copy';
+   select.after(copy);
+   const show=()=>{
+     const opt=select.selectedOptions[0];
+     copy.textContent=select.value&&opt&&opt.text.length>60?opt.text:'';
+     copy.hidden=!copy.textContent;
+   };
+   show();select.addEventListener('change',show);
+ }
+ const sections=[...stage.children].filter(x=>!x.matches('h1,.eyebrow,.error,.actions'));
+ const groups=[];
+ function group(name,from,to){
+   const i=from?sections.findIndex(el=>el.matches(from)):0;
+   const j=to?sections.findIndex(el=>el.matches(to)):sections.length;
+   if(i>=0&&j>i)groups.push([name,sections.slice(i,j)]);
+ }
+ if(stage.querySelector('.evening')){
+   group('News',null,'.table-wrap');group('Indicators','.table-wrap','.callout');
+   group('Analysis','.callout','fieldset');group('Reflection','fieldset');
+ }else if(stage.querySelector('.yearbook')){
+   group('Summary',null,'.chart-panel');group('History','.chart-panel','.yearbook');
+   group('Headlines','.yearbook','.table-wrap');group('Score','.table-wrap','details');group('Review','details');
+ }
+ if(groups.flatMap(g=>g[1]).length===sections.length)paneTabs(stage,groups);
 }
 function arrangeFrame(){
  const desk=document.querySelector('#app .desk');
@@ -21,6 +97,7 @@ function arrangeFrame(){
   if(error)foot.append(error);
   foot.append(buttons);
   desk.append(foot);
+  layoutSections(desk,stage);
  }
  fitFrame();
 }

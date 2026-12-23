@@ -132,7 +132,12 @@ function questions(items,prefix,answers=[]) {
 function allAnswers(prefix,n) {
   return Array.from({length:n},(_,i)=>Number(document.querySelector(`input[name="${prefix+i}"]:checked`)?.value ?? -1));
 }
-function error(message) {sound('error');$('error').textContent=message;}
+function error(message) {
+ if(document.body && run()?.step===2 && $('app').classList.contains('compact')){
+   const tabs=document.querySelector('.forecast-switch');
+   if(tabs)tabs.children[predictions.some(([k])=>run()[k]==null)?2:0].click();
+ }
+ sound('error');$('error').textContent=message;}
 function chart(history,key,forecast,showLimits=true,baseline=[]) {
   const r=run(), m=metric.find(row=>row[0]===key), unit=m[2]||'';
   const values=history.map(e=>e[key]), future=forecast??[];

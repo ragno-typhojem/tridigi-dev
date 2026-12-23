@@ -20,7 +20,7 @@ await mkdir(output('assets/'),{recursive:true});
 await cp(source('art'),output('assets/art'),{recursive:true});
 const assets=['layout.js','classic.css','edition.css','edition.js','experience.js','practice.js','base.css','game.css','content.js','art.js','chapter.js','atlas.js','systems.js','assessment.js','storage.js','engine.js','feedback.js','learning.js','feedback.css','game.js'];
 await Promise.all([
-  copyFile(new URL('index.html',root),output('index.html')),
+  writeFile(output('index.html'),(await readFile(new URL('index.html',root),'utf8')).replace('<base href="./public/">','')),
   ...assets.map(name=>copyFile(source(name),output('assets/'+name))),
   writeFile(output('assets/datasets.js'),'const datasets = '+JSON.stringify(datasets)+';\n'),
   writeFile(output('assets/chapter-one.js'),'const chapterOne = '+JSON.stringify(chapter)+';\n'),

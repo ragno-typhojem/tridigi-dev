@@ -148,3 +148,97 @@ body #app.compact:has(.route){width:1140px}
 #app .desk .office-stage .forecast-grid{align-items:start}
 #app .road .player meter{accent-color:#dcbb6d}
 #app .office-stage .actions:empty{display:none}
+
+/* One viewport and one design coordinate system on all browsers. */
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+body:not([data-view=cabinet]){display:flex;align-items:center;justify-content:center;height:100dvh;min-height:0}
+#viewport{position:relative;flex:none;overflow:clip;margin:auto}
+#viewport #app{position:absolute;inset:0 auto auto 0;transform-origin:0 0;zoom:1;margin:0;max-width:none}
+body[data-view=cabinet] #viewport{overflow:auto}
+#app .desk{grid-template-rows:auto minmax(0,1fr) auto}
+#app .office-stage{scrollbar-gutter:stable;scrollbar-color:#caa65b #202c4a}
+#app .desk .office-stage{padding:22px 32px}
+#app .desk footer{padding:10px 32px}
+#app .office-stage>h1{font-size:26px;margin:4px 0 12px}
+#app .office-stage .voice{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:start}
+#app .voice .avatar{width:46px;height:46px;display:grid;place-items:center;overflow:hidden}
+#app .voice p{margin:4px 0 0}
+#app .voice small{display:block;font:12px Inter}
+#app .office-stage .option{min-height:38px;line-height:1.35;margin:4px 0;padding:8px 10px}
+#app .office-stage .option input[type=radio]{flex:none}
+#app .office-stage legend{float:none;display:block;width:auto;max-width:100%;line-height:1.4;padding:0 6px;margin:0;color:inherit;background:var(--cream);border-radius:4px}
+#app .office-stage fieldset{padding:10px 14px;margin:12px 0}
+#app .office-stage .bets fieldset{padding:4px 7px;margin:0}
+#app .office-stage .bets .option{padding:4px 1px;margin:0;gap:3px}
+#app .office-stage .bets legend{font-size:14px}
+#app .office-stage .coach,#app .office-stage .notes{margin:7px 0;padding:9px 12px}
+#app .office-stage .notes{padding-left:0}
+#app .office-stage .callout{margin:8px 0;padding:10px 14px}
+#app .office-stage .callout p{margin:3px 0 0}
+#app .office-stage .meeting{max-height:128px}
+#app .office-stage .forecast-grid{gap:14px}
+#app .forecast-tools .sliders{display:block;margin:0}
+#app .forecast-tools .slider{padding:7px 10px;border-radius:3px;font:13px/1.25 Inter}
+#app .forecast-tools .slider input{display:block;min-height:20px;height:20px;margin:3px 0}
+#app .forecast-tools .slider small{font:12px/1.25 Inter}
+#app .forecast-tools .slider .delta{font-size:12px;margin:2px 0}
+#app .forecast-tools .dial{width:56px;height:56px;margin:6px auto}
+#app .forecast-tools:has([data-panes]) .dial{width:42px;height:42px}
+#app .forecast-tools output{font-size:12px}
+#app .forecast-grid .chart-panel{padding:10px;margin:0}
+#app .forecast-grid .chart-panel p{margin:3px 0}
+#app .forecast-grid .minicharts{margin:7px 0;gap:6px}
+#app .forecast-grid .minicharts article{padding:6px 10px}
+#app .forecast-grid .minicharts svg{height:78px}
+#app .forecast-brief{margin:9px 0}
+#app [data-panes]>nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+#app [data-panes]>nav button{flex:1 1 auto;min-height:37px;font:600 14px Inter;background:#faf3df;color:#17213c;padding:6px 10px;border:1px solid #c8ad6e;border-radius:4px;box-shadow:none}
+#app [data-panes]>nav button[aria-pressed=true]{background:#253559;color:#fff;border-color:#d9ba73;box-shadow:inset 0 -3px #d9ba73}
+#app [data-section][hidden]{display:none!important}
+#app .office-stage .study{padding:12px 16px}
+#app .study select{min-width:0;width:100%;text-overflow:ellipsis}
+#app .study .answer-copy{font:14px/1.4 Inter;display:block;margin:-6px 0 12px;color:#243455;overflow-wrap:anywhere}
+#app .desk .office-stage .study .voice p{white-space:pre-line}
+#app .ledger-panel .ledger-note{overflow-wrap:anywhere}
+#app .office .ledger-panel{padding:16px 18px;gap:9px}
+#app .office .emblems{width:260px;align-self:center}
+#app .office .ledger-panel .ledger-indicators small{font-size:11px}
+#app.compact .desk .office-stage{padding:12px 22px}
+#app.compact .desk header{height:50px}
+#app.compact .desk footer{padding:6px 22px}
+#app.compact .office-stage>h1{font-size:22px}
+#app.compact .desk .office-stage>.eyebrow{display:none}
+#app.compact .postcard img{width:110px}
+#app.compact .postcard article{padding:14px}
+#app.compact .desk .office-stage .sliders{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app.compact .desk .office-stage .minicharts:not(#trials .minicharts){grid-template-columns:1fr 1fr}
+#app.compact .desk .office-stage .minicharts svg{max-height:98px}
+#app.compact .office-stage .meeting{max-height:86px}
+#app .study .answer-copy[hidden],#app .forecast-switch{display:none}
+#app.compact .stage2 .forecast-switch{display:flex;gap:6px;margin:0 0 8px}
+#app.compact .forecast-switch button{flex:1;padding:5px 10px;min-height:36px;background:var(--cream);color:var(--navy);border:1px solid #dfbc70}
+#app.compact .forecast-switch [aria-pressed=true]{background:#293656;color:white}
+#app.compact .office-stage[data-view-tab] .forecast-grid{display:block}
+#app.compact .office-stage[data-view-tab="0"] .forecast-grid>div,
+#app.compact .office-stage[data-view-tab="1"] .forecast-tools,
+#app.compact .office-stage[data-view-tab="2"] .forecast-grid,
+#app.compact .office-stage[data-view-tab]:not([data-view-tab="2"]) :is(.bets,.forecast-brief){display:none}
+#app.compact .forecast-tools .sliders:not(:has([data-panes])),#app.compact .forecast-tools [data-section]:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#app.compact .forecast-tools .slider{padding:6px 10px}
+#app.compact .forecast-tools .slider .dial{float:right;margin:0 0 0 6px;width:32px;height:32px}
+#app.compact .forecast-tools .instrument-rate input{width:calc(100% - 45px)}
+#app.compact .forecast-tools #trial-note{margin:0;padding:5px 10px}
+#app.compact .forecast-grid #trials .minicharts{grid-template-columns:1fr 1fr}
+#app.compact .stage2 .office-stage{padding-top:8px}
+#app.compact .stage2 .office-stage h1{margin:0 0 8px}
+#app.compact .stage2 .forecast-tools nav{margin-bottom:4px}
+#app.compact .stage2 .forecast-tools nav button{min-height:30px;padding:3px}
+#app .office-stage .report-plots{grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .office-stage [data-section]>*{max-width:100%;min-width:0}
+#app .office-stage .dispatch.evening{animation:none}
+#app .office-stage .street{background:var(--cream);margin:12px 0;padding:14px 18px}
+#app .street p{margin:0 0 5px}
+@media(prefers-reduced-motion:no-preference){
+ #app .office-stage .dispatch.evening{animation:print-in .3s ease-out both}
+ @keyframes print-in{from{opacity:.2;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
