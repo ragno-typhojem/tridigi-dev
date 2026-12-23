@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const html=fs.readFileSync('public/index.html','utf8');
 assert.doesNotMatch(html,/<style\b|<script>/);
-const scripts=[...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(match=>match[1]);
+const scripts=[...html.matchAll(/<script defer src="([^"]+)"><\/script>/g)].map(match=>match[1].split('?')[0]);
 assert.equal(scripts.length,18);
 const storage=new Map(), nodes=new Map(), handlers={}, radios={};
 const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',focus(){},showModal(){}});return nodes.get(id);};

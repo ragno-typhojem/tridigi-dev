@@ -1,8 +1,37 @@
-// Coordinates are in the design file's 1440 × 960 frame.
+// Keep the printed artwork and its hit regions in the same coordinate space.
 function fitFrame(){
  if(!document.body)return;
- const scale=Math.min(document.documentElement.clientWidth/1440,Math.max(.7,window.innerHeight/960));
- $('app').style.zoom=scale;
+ const app=document.getElementById('app');
+ const width=document.documentElement.clientWidth,height=window.innerHeight;
+ const narrow=Math.min(width/1440,height/960)<.67;
+ const desk=narrow&&app.querySelector('.desk');
+ const map=narrow&&app.querySelector('.route');
+ const scale=desk?width/892:Math.min(width/(map?1140:1440),height/960);
+ app.classList.toggle('compact',Boolean(desk||map));
+ app.style.zoom=scale;
+ app.style.setProperty('--room-height',desk?Math.floor(height/scale)+'px':'960px');
+}
+function arrangeFrame(){
+ const desk=document.querySelector('#app .desk');
+ const stage=desk?.querySelector('.office-stage');
+ const buttons=stage?.querySelector(':scope > .actions:last-of-type')||stage?.querySelector(':scope > .actions');
+ if(buttons){
+  const foot=document.createElement('footer');
+  const error=stage.querySelector(':scope > #error');
+  if(error)foot.append(error);
+  foot.append(buttons);
+  desk.append(foot);
+ }
+ fitFrame();
+}
+function panelView(name){
+ const popup=$('side-sheet');
+ const source=document.querySelector('#app .'+name);
+ if(!source)return;
+ popup.className=name==='road'?'left-sheet':'right-sheet';
+ popup.querySelector('section').replaceChildren(source.cloneNode(true));
+ popup.showModal();
+ popup.scrollTop=0;
 }
 window.addEventListener?.('resize',fitFrame);
 function spot(label,action,x,y,w,h,style='',value=''){
@@ -41,12 +70,12 @@ function rail(r){
  <strong>Quarter ${r.q+1} · The loop</strong>${spot('The chapter road<br>Mandate · Q1 · Q2 · Q3 · Q4<br>Chapter Review →','show-map',20,874,207,72,'paper')}</aside>`;
 }
 function room(r,body){
- return `<section class="desk stage${r.step}"><header><b>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</b>${button('Glossary','glossary') + button('Menu','home')}</header><section class="office-stage">${body}</section></section>`;
+ return `<section class="desk stage${r.step}"><header><b>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</b>${button('Road','panel','road','compact-only')+button('Ledger','panel','ledger-panel','compact-only')+button('Glossary','glossary') + button('Menu','home')}</header><section class="office-stage">${body}</section></section>`;
 }
 function atlas(){
  const r=run(),next=mapPreview?'close-map':r.step===-2?'open-mandate':'map-continue';
  const q=r.q+(r.step===11?1:0);
- return `<section class="route"><h1>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</h1>${spot('Menu','home',1010,20,104,42,'paper')}
+ return `<section class="route"><h1>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</h1>${spot('Ledger','panel',884,20,112,42,'paper compact-only')}${spot('Menu','home',1010,20,104,42,'paper')}
  ${[[190,250],[364,451],[507,342],[700,535],[524,694],[895,774]].map(([x,y],i)=>`<b style="left:${x}px;top:${y}px" class="${i===(r.step===-2?0:q+1)?'here':''}">${['Mandate','Q1','Q2','Q3','Q4','Chapter Review'][i]}</b>`).join('')}
  ${spot(mapPreview?'Return to current stop':r.step===-2?'Read the mandate':q===4?'Chapter Review':'Begin Quarter '+(q+1),next,785,868,312,60,'paper')}</section>`;
 }

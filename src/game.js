@@ -107,16 +107,17 @@ function go(view) {
  const cue=view==='home'?'back':view!=='game'?'next':r.step===6&&!r.revealed?'reels':r.step===0&&!r.mailRead?'paper':r.step===10?'press':r.step===9&&!r.reportRead&&r.report?.passed?'award':'next';
  sound(cue);page=view;nextFocus=true;render();}
 function render() {
-  fitFrame();
+
   if(document.body){
    document.body.dataset.view=page;
    document.body.dataset.chapter=page==='game'?String(run().chapter):'';
   }
   $('app').innerHTML=page==='home'?startScreen():page==='cabinet'?cabinet():page==='orientation'?orientation():page==='chapters'?chapterSelect():game();
+  if(document.body)arrangeFrame();
   document.body?.classList.toggle('in-office',page==='game');
   $('save-status').textContent=!storageOK?'Saving unavailable':run()?'Local save active':'Offline simulation';
   if(page==='game'&&run().step===6&&!mapPreview)animateFigures();
-  if(nextFocus) {($('screen-title')||document.querySelector('.office-stage .primary'))?.focus({preventScroll:true});window.scrollTo(0,0);nextFocus=false;}
+  if(nextFocus) {($('screen-title')||document.querySelector('.desk .primary'))?.focus({preventScroll:true});window.scrollTo(0,0);nextFocus=false;}
   if(page==='game' && !mapPreview && run().step===2) updatePreview();
   if(page==='game'&&!mapPreview&&[2,4].includes(run().step))paintLevers(run());
   if(page==='game' && !mapPreview && run().step===4) updateRisk();
@@ -388,7 +389,9 @@ document.addEventListener('click',ev=>{
   const control=ev.target.closest('button[data-action]');
   if(!control)return;
   const {action,value}=control.dataset, r=run();
+  if($('side-sheet')?.open)$('side-sheet').close();
   switch(action) {
+    case 'panel':panelView(value);break;
     case 'practice':gradePractice(r,value);break;
     case 'compare-plan':comparePlan(r);break;
     case 'show-letter':r.introRead=true;setStep(-1);break;

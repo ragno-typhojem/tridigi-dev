@@ -1,4 +1,4 @@
-# Macrodemy Classic 0.4.1
+# Macrodemy Classic 0.4.2
 
 An introductory macroeconomics strategy game set in the Republic of Metunia. This CEIT 435 build contains three independent scenarios out of the six-chapter campaign.
 
@@ -39,3 +39,9 @@ Missing a main target or breaching a guardrail caps the score at 59. Passing req
 ## Verification
 
 Run `npm run check`. The prototype suite covers twelve quarters, chapter review and boundary tests. The live paths suite uses current parameters. The archived Python comparison has an isolated adapter for legacy spending and lag assumptions. It matches 1,691 lab values and 3,092 of 3,192 strategy values. The remaining strategy asks for a +4 spending move outside the +2 limit. Historical notes under docs are retained for context and predate this release.
+
+## Layout checks in 0.4.2
+
+The printed chapter artwork uses the original 1440 × 960 coordinates. Short or narrow game windows show the desk at full available width, with Road and Ledger opening from the header. The footer stays outside the scrolling questions and reports.
+
+Run `npm run check` followed by `node tests/layout-preview.cjs` to generate a temporary public/qa.html. Open it in a browser at each target size and reload after resizing. The output lists horizontal overflow candidates and intentionally scrollable regions separately. It measures rendered test states, not artwork inside static images. Exclude qa.html from deployment.

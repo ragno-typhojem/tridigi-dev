@@ -91,3 +91,60 @@ body #app,body.in-office #app{width:1440px;max-width:none;padding:0;margin:0 aut
 #app .desk.stage2 .office-stage{padding-bottom:20px}
 #app .office .ledger-main small{display:block}
 #app .stage2 .forecast-grid aside{min-width:0}
+
+/* Keep the heading and action row in the room, scroll only its contents. */
+body:not([data-view=cabinet]){display:grid;place-items:center;min-height:100dvh;margin:0}
+#app .desk{display:grid;grid-template-rows:56px minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-width:0}
+#app .office-stage{height:auto;min-height:0;overscroll-behavior:contain;scroll-padding:20px;animation:none;overflow-wrap:anywhere}
+#app .desk footer{padding:10px 40px 16px;background:#172038;color:var(--cream);position:static}
+#app .desk footer .actions{margin:0;justify-content:flex-end;flex-wrap:wrap}
+#app .desk footer button{min-height:44px;max-width:100%;white-space:normal}
+#app .desk footer .error{margin:0 0 8px}
+#app .desk footer .error:empty{display:none}
+#app .forecast-tools{position:static}
+#app .forecast-grid{grid-template-columns:minmax(0,280fr) minmax(0,516fr)}
+#app .forecast-grid>*,#app .office-stage :is(.voice>div,fieldset,legend,.option>span,.chart-panel,.study,.chart-head,article){min-width:0;max-width:100%}
+#app .ledger-panel{overscroll-behavior:contain;scrollbar-width:thin}
+#app .goal{font-size:12.5px;line-height:15px;top:262px}
+#app .office-stage :is(select,input,textarea,img,svg){max-width:100%}
+#app .office-stage .table-wrap{overflow:auto;max-width:100%}
+#app .office-stage .statement{display:grid;grid-template-columns:auto minmax(0,1fr) 30%;align-items:center;gap:12px}
+#app .statement :is(span,aside){width:100%;margin:0;transform:none}
+#app .office-stage .bets fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#app .bets fieldset legend{grid-column:1/-1}
+#app .bets label{margin:0;justify-content:center;padding:4px 1px}
+#app .bets input{margin:0;flex:none}
+#app .compact-only,#app .spot.compact-only{display:none}
+body #app.compact{width:892px}
+body #app.compact:has(.route){width:1140px}
+#app.compact .office{display:block;min-height:0}
+#app.compact .desk{height:var(--room-height)}
+#app.compact .office>:is(.road,.ledger-panel){display:none}
+#app.compact .compact-only,#app.compact .spot.compact-only{display:inline-block}
+#app.compact .desk>header button{min-height:40px;font-size:15px}
+#app.compact .office-stage{padding:16px 32px}
+#app.compact .desk footer{padding:8px 32px}
+#app.compact .postcard{margin:0 auto}
+#app.compact .postcard img{width:142px;margin:0 auto}
+#side-sheet{margin:0;padding:0;max-height:100dvh;height:100dvh;border:0;overflow:auto;overscroll-behavior:contain;background:#19223f;color:#fcf7eb;width:300px}
+#side-sheet.left-sheet{width:248px;background:#f5ead0}
+#side-sheet.right-sheet{margin-left:auto}
+#side-sheet form{position:sticky;top:0;z-index:2;text-align:right;padding:4px;background:#19223f}
+#side-sheet form button{min-height:36px}
+#side-sheet .road .spot{position:absolute;font:600 12px Inter}
+#side-sheet .ledger-panel{display:flex;padding:20px;background:#19223f;color:#fcf7eb}
+#side-sheet .ledger-indicators{display:grid;grid-template-columns:1fr 1fr}
+#side-sheet .ledger-indicators div{background:none;color:inherit}
+#side-sheet::backdrop{background:#0e142b99}
+#reference{max-height:90dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#reference form[method=dialog]{position:sticky;bottom:0;background:var(--cream);padding:6px}
+#app .route{display:flow-root}
+#app .stars{width:fit-content;max-width:75%;margin:12px auto;animation:none}
+#app .awards span{animation:none}
+#app .desk footer .actions button:first-child:not(:only-child){margin-right:auto}
+#app .office-stage .postcard article{margin-bottom:14px}
+#app .office-stage .postcard img{mask-image:none}
+#app .desk .office-stage .forecast-tools{position:static;align-self:start}
+#app .desk .office-stage .forecast-grid{align-items:start}
+#app .road .player meter{accent-color:#dcbb6d}
+#app .office-stage .actions:empty{display:none}
