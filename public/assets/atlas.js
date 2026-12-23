@@ -19,31 +19,6 @@ const institutions = {
  hall:'<path d="M14 25a18 18 0 0 1 36 0" fill="#cb9b40" stroke="#5c3927" stroke-width="2"/><path d="M32 5v6m-13 13h26" stroke="#5c3927" stroke-width="2"/><path d="M5 36 32 24l27 12z" fill="#873027"/><path d="M9 37h46v18H9" fill="#ead29a"/><path d="M15 38v17m9-17v17m16-17v17m9-17v17M5 58h54" stroke="#654b35" stroke-width="3"/><path d="M29 54V42h6v12" fill="#662c23"/>'
 };
 const landmark = (name) => `<svg viewBox="0 0 64 64" aria-hidden="true">${institutions[name]}</svg>`;
-function atlas() {
- const r=run(), accepted=r.step!==-2, done=r.q+((r.step===11||r.step>=7&&r.step<=9)?1:0);
- const nodes=[{x:12,y:31,k:'flag',name:'Mandate',note:accepted?'Accepted':'Read the letter',action:'open-mandate',state:accepted?'done':'now'},
-  ...[[28,49],[46,36],[62,58],[46,77]].map(([x,y],i)=>({
-   x,y,k:i===2?'storm':'',name:'Q'+(i+1),note:i<done?`Rate ${pct(r.history[i]?.e.rate??r.e.rate)}`:i===2&&r.chapter===1?'Energy shock':i===3?'Year-end target':'Six stops',action:'map-continue',state:i<done?'done':accepted&&i===r.q?'now':''
-  })),
-  {x:76,y:82,k:'hall',name:'Chapter Review',note:'Assessment & results',action:'map-continue',state:done===4?'now':''}];
- const action=mapPreview?button('Return to current stop','close-map'):r.step===-2?primary('Read the mandate','open-mandate'):primary(r.step===11?(r.q===3?'Open Chapter Review':'Begin Quarter '+(r.q+2)):'Begin Quarter '+(r.q+1),'map-continue');
- return `<div class="year-atlas"><div class="terrain" aria-hidden="true"><svg viewBox="0 0 800 600" preserveAspectRatio="none"><path d="M-50 450 Q180 270 390 420 T850 385V650H-50Z" fill="#cdb783" opacity=".36"/><path d="M-40 490Q170 410 390 485T840 470V620H-40z" fill="#c3a770" opacity=".31"/><path d="M674 -10Q616 170 699 279T704 610" stroke="#829293" opacity=".62" stroke-width="28" fill="none"/><path d="M672 -10Q614 170 697 279T702 610" stroke="#b8b9a5" stroke-width="2" fill="none"/><path d="M96 186C150 181 169 300 224 294 S313 217 368 216 S441 356 496 348 S337 427 368 462 S548 475 608 492" fill="none" stroke="#fff0c2" stroke-width="12"/><path d="M96 186C150 181 169 300 224 294 S313 217 368 216 S441 356 496 348 S337 427 368 462 S548 475 608 492" fill="none" stroke="#9a774e" stroke-width="3" stroke-dasharray="5 6"/>${[[150,220],[290,135],[303,154],[590,208],[612,201],[102,359],[681,510],[533,463],[244,528],[265,550],[746,389],[766,367]].map(([x,y])=>`<path d="M${x} ${y}l-9 19h7v5h4v-5h7z" fill="#6a7651" opacity=".73"/>`).join('')}</svg></div>
- <div class="atlas-title">${title('YEAR ONE · CHAPTER '+roman[r.chapter],content[r.chapter].title,scenario().target+' · '+scenario().guard)}</div>
- <div class="compass" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="27" fill="none" stroke="#846035"/><path d="M40 3 47 33 77 40 47 47 40 77 33 47 3 40 33 33Z" fill="#a97139" stroke="#654425"/><path d="M40 3v37h37l-30 7-7 30V40H3l30-7z" fill="#762b23"/><circle cx="40" cy="40" r="5" fill="#f4d574"/></svg></div>
- ${nodes.map(n=>`<div class="atlas-node ${n.state}" style="--x:${n.x}%;--y:${n.y}%">${n.state==='now'?button(n.k?landmark(n.k):n.name,n.action,'','map-medal'):`<span class="map-medal">${n.k?landmark(n.k):n.name}</span>`}<strong>${n.name}</strong><small>${n.note}</small></div>`).join('')}
- <section class="road-card"><div class="eyebrow">The chapter road</div><div class="road-icons">${stations.map(s=>landmark(s[3])).join('')}</div>${action}</section></div>`;
-}
-function journeyRail(r) {
- const stops=stations.map(s=>s[2]);
- const at=r.step===6?5:stops.indexOf(r.step);
- return `<nav class="journey-rail" aria-label="Chapter journey"><div class="rail-brand">Macrodemy</div><div class="ribbon">Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</div><p class="rail-role">${scenario().role}</p><div class="quarters" aria-label="Quarter progress">${[0,1,2,3].map(q=>`<span class="${q<r.q||r.step>=7&&r.step<=9?'complete':q===r.q?'current':''}">Q${q+1}</span>`).join('')}</div>
- <h2>Quarter ${r.q+1} · The road</h2><ol class="journey-stops">${stations.map(([label,where,_,icon],i)=>`<li class="${i<at?'done':i===at?'here':''}" ${i===at?'aria-current="step"':''}><span class="station-icon">${landmark(icon)}</span><strong>${label}</strong><small>${i<at?'Done':i===at?'You are here':where}</small></li>`).join('')}</ol>
- ${button('Year map','show-map','','map-link')}</nav>`;
-}
-function confidenceMeter(label, value, note, kind='') {
- const number=Math.round(value);
- return `<div class="trust-meter ${kind}"><div><strong>${label}</strong><b>${number}</b></div><meter min="0" max="100" value="${number}" aria-label="${label}"></meter><small>${note}</small></div>`;
-}
 function ledgerPanel() {
  const r=run(),e=r.e,prev=r.history.at(-1)?.before;
  const rows=[['Unemployment',pct(e.jobs)],['GDP growth',pct(e.gdp)],['Policy rate',e.rate.toFixed(2)+'%'],['Expected inflation',pct(e.expect)]];
@@ -51,17 +26,16 @@ function ledgerPanel() {
  const fiscal=[['Spending adjustment',signed(e.spend)+' pp of GDP'],['Income tax adjustment',signed(e.tax)+' pp of GDP'],['Budget deficit',pct(e.def)],['Public debt',pct(e.debt)],...extra];
  rows.push(['Output gap',pct(e.y)],['Real rate',pct(e.rate-e.expect)]);
  if(r.chapter>=3)rows.push(['Core inflation',pct(e.core)],['Primary balance',pct(e.primary)],['Interest bill',pct(e.primary+e.def)]);
- if(r.chapter===4)rows.push(['Current account',pct(e.nx)],['CDS spread',Math.round(e.cds)+' bp'],['Global rate','5%']);
- const definitions=['Workers seeking a job as a share of the labour force.','Annualised change in real output.','The central bank’s nominal rate.','Inflation households expect.','Output relative to potential.','Policy rate minus expected inflation.','Inflation excluding immediate shocks.','Revenue less non-interest spending.','Interest payments as a share of GDP.','Net exports proxy in this model.','Extra yield for country risk.','Valdora’s benchmark rate.'];
+ if(r.chapter===4)rows.push(['Current account',pct(e.currentAccount??e.nx-1.5)],['CDS spread',Math.round(e.cds)+' bp'],['Global rate',pct(e.foreignRate??5)]);
+ const definitions=['Workers seeking a job as a share of the labour force.','Annualised change in real output.','The central bank’s nominal rate.','Inflation households expect.','Output relative to potential.','Policy rate minus expected inflation.','Inflation excluding immediate shocks.','Revenue less non-interest spending.','Interest payments as a share of GDP.','Net exports plus net income from abroad.','Extra yield for country risk.','Valdora’s benchmark rate.'];
  const pending=e.pipeline.filter(x=>x.due===r.q+(r.step===6||r.step===11?1:0));
  const upcoming=pending.map(pendingText).join(' · ');
  const latest=r.history.at(-1);
  return `<aside class="ledger-panel" aria-label="Economic ledger"><header><strong>The Ledger</strong><span>Year 1 · Quarter ${r.q+1}</span></header>
  ${gauge(e)}<div class="ledger-main"><div><small>Inflation, annual</small><strong>${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
- <div class="stability"><meter min="0" max="100" value="${stability(e)}" aria-label="Macro Stability Index"></meter><span>Stability index <b>${stability(e)}/100</b></span></div>
- <div class="ledger-indicators">${rows.map(([k,v],i)=>`<div><small class="guide-link" tabindex="0" title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
- <details class="ledger-fiscal"><summary>Fiscal accounts${r.chapter===1?' · View only':''}</summary><dl>${fiscal.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
- <div class="trust-box">${confidenceMeter('Credibility',e.cred,r.chapter===3?'Bank independence':'Term ends at 25 or below')}${confidenceMeter('Public approval',e.approval,r.chapter===1?'Jean acts independently below 40':'Term ends at 25 or below','approval')}</div>
+ <div class="ledger-indicators">${rows.slice(0,4).map(([k,v],i)=>`<div><small title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
+ <details class="ledger-fiscal"><summary>More indicators & accounts${r.chapter===1?' · View only':''}</summary><dl>${[...rows.slice(4),...fiscal].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
+ <div class="emblems"><b aria-label="Credibility">${Math.round(e.cred)}</b><b aria-label="Approval">${Math.round(e.approval)}</b></div>
  ${e.approval<40||e.cred<35||e.debt>135?callout('Threshold warning',e.approval<40?'Approval below 40. Political pressure is rising.':e.cred<35?'Credibility is close to 25.':'Debt is approaching 150%.','warn'):''}
  <div class="ledger-note"><strong>Promise on record</strong><p>${e.promise?escapeHTML(e.guidance||'Active commitment'):'No active public commitment'}</p></div>
  <div class="ledger-note"><strong>Policy pipeline</strong><p>${upcoming?`${upcoming} due next simulation`:'No delayed policy effects due at the next decision.'}</p></div>

@@ -96,3 +96,33 @@ body #app,body.in-office #app{width:min(1600px,100%);margin:0 auto}
 #app .office-stage .forecast-brief strong{overflow-wrap:anywhere}
 @media(min-width:1000px){.forecast-tools{position:sticky;top:72px}}
 @media(max-width:560px){.forecast-brief{grid-template-columns:1fr}.forecast-brief>div{display:flex;justify-content:space-between;align-items:center;gap:8px}}
+body[data-chapter="1"]{--crest:#852939;--inkpanel:#521c2c}
+body[data-chapter="3"]{--crest:#235688;--inkpanel:#112d54}
+body[data-chapter="4"]{--crest:#166052;--inkpanel:#103d36}
+#app .office .ledger-panel{background:linear-gradient(158deg,var(--crest),var(--inkpanel) 65%);color:#fff8e4}
+#app .office .journey-rail .ribbon,#app .office .quarters .current{background:var(--crest);color:#fff}
+#app .office .primary{border-color:var(--crest)!important;box-shadow:inset 0 0 0 2px #f9eecb,inset 0 0 0 3px #c2a670,0 4px 0 var(--crest)}
+.office .slider input,.office .option input{accent-color:var(--crest)}
+.rail-role span{display:block;margin:5px auto;width:32px;height:32px;border:2px solid #b99243;background:var(--crest);border-radius:50%;overflow:hidden}
+.rail-role img,.rail-role svg{width:100%}
+.station-icon{position:relative}
+.station-icon:after{position:absolute;right:-7px;bottom:-1px;background:#fff7dd;color:#352313;border:1px solid #95743b;border-radius:50%;width:18px;height:18px;font:14px/18px Georgia}
+.station-icon[data-state=done]:after{content:"✓";background:#e7c05d}
+.station-icon[data-state=now]:after{content:"♟";color:white;background:var(--crest)}
+.station-icon[data-state=locked]:after{content:"";width:11px;height:9px;right:0;border-radius:2px;background:#78694e;box-shadow:0 -3px 0 -1px #f9eece,0 -5px 0 -1px #78694e}
+.rail-role{display:flex;align-items:center;gap:6px;justify-content:center;flex-direction:column}
+.office .voice{border:1px solid #c49c54;box-shadow:inset 0 0 0 3px #f6e9cf}
+.office .callout.warn strong:before{content:"⚠ ";font-size:1.12em}
+.fx-grid{display:flex;flex-wrap:wrap;gap:6px;clear:both}
+.fx-grid .option:has(:disabled){opacity:.56;cursor:not-allowed}
+#fx-custom{margin-left:8px}
+.office .ledger-panel .guide-link{color:#fff8df}
+.chapter{transition:transform .2s,box-shadow .2s}
+@media(hover:hover){.chapter:not(.locked):hover{transform:translateY(-3px);box-shadow:0 6px 14px #10152566}}
+@media(prefers-reduced-motion:no-preference){
+.dispatch.evening{animation:paper-drop .6s ease-out both}
+.evening h2{animation:press-ink .65s .42s ease-out}
+@keyframes paper-drop{from{opacity:.05;transform:translateY(-48px) rotate(-5deg)}75%{transform:translateY(4px) rotate(.7deg)}to{transform:none}}
+@keyframes press-ink{0%{color:#bd8f34;text-shadow:0 0 6px #f4d582}100%{text-shadow:none}}
+}
+@media(max-width:850px){.rail-role span{display:none}.top-inner{flex-wrap:wrap}.top .nav{gap:4px}.top .nav button{padding:6px 7px;font-size:13px}}

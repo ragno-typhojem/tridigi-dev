@@ -20,3 +20,18 @@ for(const cue of ['next','lever','seal','paper','error','press','award','reels']
 assert.deepEqual([...new Set(starts)],[.39,.52,.65]);
 toggle();starts.length=0;context.cue('next');assert.equal(starts.length,0);
 console.log('Audio schedule and mute checks passed.');
+let musicClick,interval,level;
+const musicButton={setAttribute(){},addEventListener(type,fn){musicClick=fn}};
+class ScoreContext extends AudioContext{
+ resume(){return Promise.resolve()}
+ createGain(){const node=super.createGain();node.gain.setTargetAtTime=v=>level=v;return node}
+}
+vm.runInNewContext(fs.readFileSync('src/experience.js','utf8'),{
+ window:{AudioContext:ScoreContext},
+ document:{addEventListener(){},getElementById:()=>musicButton},
+ setInterval(fn){interval=fn;return 1},clearInterval(){interval=null}
+});
+musicClick();assert.equal(musicButton.textContent,'Music on');assert(level>0);assert.equal(starts.length,6);
+interval();assert.equal(starts.length,12);
+musicClick();assert.equal(interval,null);assert.equal(level,0);assert.equal(musicButton.textContent,'Music off');
+console.log('Music loop and fade targets passed.');

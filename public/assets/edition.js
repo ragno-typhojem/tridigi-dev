@@ -1,23 +1,4 @@
 // Presentation state never advances the economic model.
-function startScreen(){
- return `<div class="start-layout"><aside class="night">
- <div class="moon" aria-hidden="true"></div><span class="seal">M</span>
- <div class="eyebrow">An economic policy simulation</div>
- <h1 id="screen-title" tabindex="-1">Macrodemy</h1>
- <p>Steer the Republic of Metunia through four quarters of policy decisions.</p>
- <div class="start-controls">
- ${primary('Start a new year','chapters')}
- ${run()?button('Continue · Chapter '+roman[run().chapter]+' · Q'+(run().q+1),'resume'):''}
- ${button('Orientation','orientation')}
- ${button('Glossary & library','glossary')}
- ${button('Trophy cabinet · '+medals().filter(x=>x.won).length+' / 12','cabinet')}
- ${profile.history.length?button('Progress & reports','history'):''}
- ${button('Cloud saves','cloud')}
- </div>
- <img src="assets/art/skyline.png" alt="">
- ${run()||profile.history.length?button('Reset local progress','reset'):''}
- </aside>${chapterSelect().replace('id="screen-title"','id="scenario-title"')}</div>`;
-}
 function medals(records=profile.history){
  const rules=[
  ['Promise keeper','Keep a public commitment',h=>h.rounds.at(-1).e.kept>0],
@@ -38,10 +19,10 @@ function medals(records=profile.history){
 function cabinet(){
  const items=medals();
  return `<section class="cabinet">${title('Your achievements','The Trophy Cabinet',items.filter(m=>m.won).length+' of 12 medals earned')}
- <div class="shelves">${items.map((m,i)=>`<article class="${m.won?'won':''}"><i style="background-position:${[0,50,100][i%3]}% center"></i><strong>${m.name}</strong><small>${m.won?'Earned · ':''}${m.goal}</small></article>`).join('')}</div>${actions(button('Menu','home'),button('Open library','glossary'))}</section>`;
+ <div class="shelves">${items.map((m,i)=>`<article class="${m.won?'won':''}"><i style="background-position:${[0,50,100][i%3]}% center"></i><strong>${m.name}</strong><small>${m.won?'Earned · ':''}${m.goal}</small></article>`).join('')}</div>${actions(button('Menu','home'),button('Open library','glossary'),button('Cloud saves','cloud'))}</section>`;
 }
 function presentation(r){
- if(r.step===0&&!r.mailRead)return `<section class="postcard"><img src="assets/art/post.png" alt="An owl delivers a sealed letter"><article><div class="eyebrow">Economic Development Council</div><h2 id="screen-title" tabindex="-1">Quarter ${r.q+1} · ${entry().title}</h2><p>${entry().warning||'The latest figures are ready for your review.'}</p>${primary('Break the seal','read-post')}</article></section>`;
+ if(r.step===0&&!r.mailRead)return `<section class="postcard"><img src="assets/art/owl.png" alt="An owl delivers a sealed letter"><article><div class="eyebrow">Economic Development Council</div><h2 id="screen-title" tabindex="-1">Quarter ${r.q+1} · ${entry().title}</h2><p>${entry().warning||'The latest figures are ready for your review.'}</p>${primary('Break the seal','read-post')}</article></section>`;
  if(r.step===6&&!r.revealed)return reveal(r,r.history.at(-1))+actions(primary('See why','explain-result'));
  if(r.step===9&&!r.reportRead){
   const s=r.report;

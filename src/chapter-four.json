@@ -41,7 +41,7 @@
         "end_of_year",
         "projection"
       ],
-      "reserves_min_months_of_imports": 5,
+      "reserves_min_months_of_imports": 4,
       "reserves_check": "every_quarter",
       "reserves_hard_floor_months": 3,
       "reserves_shown_in": [
@@ -303,30 +303,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q1. The mark depreciated about 10%. Predict the direction of (a) import prices, (b) inflation, (c) net exports (over the next few quarters).",
-        "options": [
-          {
-            "id": "A",
-            "text": "(a) Up (b) Up (c) Up"
-          },
-          {
-            "id": "B",
-            "text": "(a) Up (b) Up (c) Down"
-          },
-          {
-            "id": "C",
-            "text": "(a) Down (b) Down (c) Up"
-          },
-          {
-            "id": "D",
-            "text": "(a) Up (b) Down (c) Down"
-          }
-        ],
-        "correct": "A",
-        "why": "Imports cost more marks, so import prices and inflation rise (pass-through). Metunian cars get cheaper abroad, so exports rise and imports fall over time: net exports improve, with a lag.",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch4-D2-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. Why money leaves when Valdora raises its rate is measured at the Q2 committee by Ch4-D3-F. The bank asks Up/Down for each part; here the three answers are combined into single-choice options because the game reads one correct option."
+        "id": "Ch4-D2-F"
       },
       "decision": {
         "description": "Governor: raise the rate and/or sell reserves, or let the mark fall. Minister: adjust the budget."
@@ -408,123 +385,19 @@
       ],
       "assessment_items": [
         {
-          "id": "Ch4-A6-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Briefing",
-          "objective": "A6",
-          "objective_text": "Given a quarterly briefing dashboard, learners will diagnose the dominant macroeconomic problem (demand-pull inflation, cost-push inflation, recession, stagflation, debt stress or external pressure), correctly in at least 3 of 4 quarters of a chapter.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Briefing, Q1. Valdora has raised its interest rates. Money is leaving Metunia, the mark has fallen about 10%, FX reserves are 35 bn and under pressure, import prices and inflation are rising, unemployment is 6.2%. What is the dominant problem?",
-          "options": [
-            "A) External pressure (capital outflows and a falling currency)",
-            "B) Demand-pull inflation",
-            "C) Cost-push inflation from domestic wages",
-            "D) Debt stress"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: rising inflation is read as excess demand, but unemployment is at its natural rate and demand is not booming. C: the cost rise comes from import prices, a consequence of the external problem. D: debt is 55% of GDP and stable.",
-          "feedback": "The trigger is outside Metunia: a rate rise abroad pulls capital out, the mark falls, and imports get dearer. Treating the symptom (inflation) without the cause (outflows) wastes reserves or growth.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Medium",
-          "clash_note": "Stem says the mark has fallen about 10%; the Chapter 4 opening card says 15% (23 marks from 20). Align one of them."
+          "id": "Ch4-A6-F"
         },
         {
-          "id": "Ch4-D1-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Opening",
-          "objective": "D1",
-          "objective_text": "Given two exchange-rate quotes in marks per Valdoran unit, learners will classify the movement as an appreciation or a depreciation of the mark, correctly in 5 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Opening, Q1. The exchange rate moved from 23.0 to 25.3 marks per Valdoran unit. What happened to the mark?",
-          "options": [
-            "A) It depreciated (weakened) by about 10%",
-            "B) It appreciated, because the number went up",
-            "C) It appreciated by 2.3 marks",
-            "D) Nothing; only the Valdoran unit changed"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B/C: the 'bigger number = stronger currency' error with an indirect quote. D: misses that an exchange rate is a relative price of both currencies.",
-          "feedback": "One Valdoran unit now costs MORE marks, so each mark buys less: the mark depreciated by (25.3-23.0)/23.0 = 10%.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Easy"
+          "id": "Ch4-D1-F"
         },
         {
-          "id": "Ch4-D2-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Committee (quiz)",
-          "objective": "D2",
-          "objective_text": "Given a depreciation of the mark, learners will predict the direction of change in import prices, inflation and net exports, correctly for all three variables in at least 4 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "Prediction grid (3 variables)",
-          "stem": "Committee, Q1. The mark depreciated about 10%. Predict the direction of (a) import prices, (b) inflation, (c) net exports (over the next few quarters).",
-          "options": [
-            "Up",
-            "Down"
-          ],
-          "correct": "(a) Up (b) Up (c) Up",
-          "scoring": "1 pt only if all three are correct (LDD D2)",
-          "distractor_rationale": "'Net exports Down' comes from 'a weak currency is bad for the economy'. 'Inflation Down' misses pass-through.",
-          "feedback": "Imports cost more marks, so import prices and inflation rise (pass-through). Metunian cars get cheaper abroad, so exports rise and imports fall over time: net exports improve, with a lag.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Easy"
+          "id": "Ch4-D2-F"
         },
         {
-          "id": "Ch4-E2-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Forecast",
-          "objective": "E2",
-          "objective_text": "Given two alternative monetary–fiscal packages, learners will differentiate their short-run effects on inflation, unemployment and the budget balance, correctly for at least 5 of the 6 effects.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Forecast, Q1. The forecast panel compares two packages held all year. Package A: raise the policy rate to 8% AND cut spending by 1% of GDP. Package B: hold the rate at 6% AND cut spending by 2% of GDP. Which statement matches the forecast for Q4?",
-          "options": [
-            "A) A gives clearly lower inflation; B gives a clearly better budget balance; unemployment ends about the same",
-            "B) B gives lower inflation, because it cuts spending more",
-            "C) A gives the better budget balance, because the higher rate brings in more revenue",
-            "D) The packages differ only in unemployment"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: ignores the exchange-rate channel of the rate rise (in an open economy the rate also supports the currency and lowers imported inflation). C: a higher rate raises the interest bill. D: the two packages are not seen as different.",
-          "feedback": "Engine v0.2 at Q4: A -> inflation 6.8%, unemployment 7.0%, deficit 4.8% of GDP; B -> 8.6%, 7.1%, 3.2%. The rate rise attracts capital, so the mark falls less and imported inflation is lower; the bigger spending cut works on the budget directly but does not support the currency.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Hard",
-          "notes": "Both packages combine a monetary and a fiscal change (LDD E2 condition)."
+          "id": "Ch4-E2-F"
         },
         {
-          "id": "Ch4-E3-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Forecast",
-          "objective": "E3",
-          "objective_text": "Before submitting each quarterly decision, learners will predict the direction of change in three key indicators, correctly for at least 2 of 3 indicators in at least 3 of 4 quarters.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "Prediction grid (3 indicators)",
-          "stem": "Forecast, Q1. Before submitting FX sales of 4 bn this quarter, predict how THIS quarter's outcome will differ from doing nothing: inflation, the mark's depreciation, FX reserves (Higher / Lower / Same).",
-          "options": [
-            "Higher",
-            "Lower",
-            "Same"
-          ],
-          "correct": "Inflation Lower, Depreciation Lower (smaller), Reserves Lower",
-          "scoring": "3 parts; mastery flag if >= 2/3 (LDD E3). Scored against the engine's do-nothing run at the horizon named in the stem; a difference smaller than 0.1 pp counts as Same.",
-          "distractor_rationale": "'Reserves Same' shows the learner does not see intervention as spending reserves.",
-          "feedback": "Selling FX supports the mark, so the currency falls less and imported inflation is smaller (engine v0.2: about 5.0% instead of 7.2% in Q1), but reserves fall by the amount sold.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Medium"
+          "id": "Ch4-E3-F"
         }
       ]
     },
@@ -576,26 +449,7 @@
         }
       ],
       "question": {
-        "prompt": "What is the \"policy trilemma\"?",
-        "options": [
-          {
-            "id": "A",
-            "text": "A country can't have a fixed currency, free money flows and its own rate all at once"
-          },
-          {
-            "id": "B",
-            "text": "Inflation, growth and jobs always move together"
-          },
-          {
-            "id": "C",
-            "text": "Three central banks must agree on every rate"
-          }
-        ],
-        "correct": "A",
-        "why": "With free money flows, a fixed currency would force the country to copy its neighbour's rate.",
-        "step": "committee",
-        "scored": false,
-        "note": "Draft quarter question from the content doc (not in the item bank). Doc: Not in item bank v1.2; kept until a trilemma item is added. The scored committee item here is Ch4-D3-F (item bank v1.2)."
+        "id": "Ch4-D3-F"
       },
       "decision": {
         "description": "Governor: coordinate rates, issue a joint statement, or go it alone; then the usual levers. Minister: adjust the budget."
@@ -684,28 +538,7 @@
       },
       "assessment_items": [
         {
-          "id": "Ch4-D3-F",
-          "use": "formative",
-          "quarter": "Q2",
-          "loop_step": "Committee (quiz)",
-          "objective": "D3",
-          "objective_text": "Given an interest-rate rise in Valdora, learners will explain how capital flows out of Metunia, naming the interest differential and its effect on the exchange rate and FX reserves.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q2 (regional summit). Why did money leave Metunia after Valdora raised its interest rates?",
-          "options": [
-            "A) The interest gap now favours Valdora, so investors sell marks to buy Valdoran assets; the mark falls and the central bank loses reserves if it sells FX to resist",
-            "B) Valdora banned investment in Metunia",
-            "C) Metunia's inflation fell, so investors lost interest",
-            "D) Higher Valdoran rates made Metunian exports cheaper"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "C: reverses the role of inflation. D: mixes up the trade channel with the capital channel.",
-          "feedback": "Capital goes where it earns more for the same risk. A smaller interest differential means selling marks; that pushes the mark down, and if the central bank sells FX reserves to support the mark, reserves fall.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Medium"
+          "id": "Ch4-D3-F"
         }
       ]
     },
@@ -729,7 +562,7 @@
           "id": "q3_off_track",
           "checked_at": "start_of_quarter",
           "condition": "Metunia did not coordinate with Valdora at the summit (no swap line), or reserves are below the Council's limit (5 months of imports).",
-          "condition_code": "summit_choice != 'coordinate' or reserves_months < 5",
+          "condition_code": "summit_choice != 'coordinate' or reserves_months < 4",
           "situation": [
             {
               "when": "no swap line",
@@ -801,7 +634,7 @@
         "why": "10 × 0.30 × 0.5 = 1.5 percentage points.",
         "step": "committee",
         "scored": false,
-        "note": "Draft quarter question from the content doc (not in the item bank). Doc: Not in item bank v1.2 at this step (the bank has no Q3 committee item); partly matches Ch4-D2-F."
+        "note": "Draft quarter question from the content doc. The scored items for this quarter are in assessment_items (item bank v1.1)."
       },
       "decision": {
         "description": "Governor: raise the rate and/or sell more reserves, and request a swap line (only if you coordinated at the summit). Minister: adjust the budget."
@@ -885,55 +718,10 @@
       ],
       "assessment_items": [
         {
-          "id": "Ch4-D4-F",
-          "use": "formative",
-          "quarter": "Q3",
-          "loop_step": "Decision (after the committee debate)",
-          "objective": "D4",
-          "objective_text": "Given a capital-flight quarter with an FX reserve guardrail, learners will evaluate FX intervention against a policy-rate rise as the primary response, citing at least one cost of each option for reserves, growth or inflation.",
-          "bloom": "Evaluate",
-          "tier": "Core",
-          "item_type": "Structured evaluation (rubric)",
-          "stem": "Decision, Q3 (market panic), after the committee debate. Reserves are 28 bn, about 6.8 months of imports (guardrail: 3 months, about 12 bn). FX intervention loses power as cover falls toward 3 months, and low cover raises the risk premium. The mark is falling fast. David wants a rate rise; Lauren wants FX sales. Choose the PRIMARY response, give one cost of EACH option, and justify your choice.",
-          "options": [
-            "Primary: FX intervention / Policy-rate rise / Both, rate rise leading",
-            "Cost of FX sales: Reserves and import cover fall, each further sale works less and the risk premium rises / Reserves fall below the guardrail at once / Inflation rises / None",
-            "Cost of a rate rise: Slower growth and higher unemployment, and a higher interest bill / The currency weakens / Reserves fall / None",
-            "Justification: The cause is the interest differential; FX only buys time, so the rate rise leads and reserves are kept for the next shock [4] / FX sales are enough for now because cover is still about 6.8 months, but each sale works less as cover falls [3] / A rate rise is always the better tool [2] / Neither option has a real cost [1]",
-            "Optional text box (instructor-scored)."
-          ],
-          "correct": "Best supported: Both, with the rate rise leading, or the rate rise as primary (level 4). FX as primary earns level 3 if both costs are named: in engine v0.2 FX-only also meets the Chapter 4 targets but leaves less cover and a higher risk premium. Costs: FX = falling cover, weaker intervention, higher risk premium; rate rise = slower growth, higher unemployment, higher interest bill.",
-          "scoring": "Policy Justification Rubric (sheet 'Rubric'): 4 criteria x 1-4. Item score = (total - 4) / 12, so all-level-1 answers score 0. Mastery flag if every criterion >= 3 (criteria adapted for D4: see Rubric sheet)",
-          "distractor_rationale": "'None' as a cost of either option is logged as missing trade-off awareness; 'Reserves fall below the guardrail at once' shows the floor rule is not understood (sales stop at 3 months of cover).",
-          "feedback": "Engine v0.2, whole year: FX sales of 4 bn a quarter -> Q4 inflation 4.3%, reserves 20.8 bn (5.0 months), risk premium (CDS) 348 bp; rate 8% with FX sales of 2 bn a quarter -> 4.7%, 28.9 bn (7.1 months), 326 bp, unemployment up to 6.8%. Both meet the Chapter 4 targets; the difference is how much protection each leaves for the next shock and what it costs in jobs.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Hard",
-          "notes": "Guardrail per IDD 9.3: reserves >= 3 months of imports (also shown in bn). Placement: the Decision step of Q3, triggered after the committee debate (one loopStep in the JSON).",
-          "clash_note": "Stem gives the guardrail as 3 months (about 12 bn) and the key says FX-only meets the Chapter 4 targets. The content mandate now uses 5 months (live on the dashboard), and the engine note says FX-only (20.8 bn) breaks it. Check v1.2."
+          "id": "Ch4-D4-F"
         },
         {
-          "id": "Ch4-E4-F",
-          "use": "formative",
-          "quarter": "Q3",
-          "loop_step": "Outcome",
-          "objective": "E4",
-          "objective_text": "Given a mismatch between their prediction and the actual outcome, learners will attribute the mismatch to a specific cause (transmission lag, shock, policy interaction or expectations), matching the outcome-explanation key in at least 3 of 4 cases.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Outcome, Q3. You kept selling FX and predicted that inflation would keep easing. Instead it jumped from 5.5% to 7.8%. The news reports a market panic. What best explains the mismatch?",
-          "options": [
-            "A) A shock: the market panic raised the risk premium and pushed the mark down",
-            "B) Transmission lag",
-            "C) Policy interaction with the Minister",
-            "D) Your FX sales caused inflation"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "D: reverses the effect of FX sales. B/C: no sign of either on the dashboard this quarter.",
-          "feedback": "The panic is an outside shock: investors demanded a higher risk premium, the mark fell, and import prices jumped. Without your FX sales the jump would have been bigger (engine: 12.4% under do-nothing).",
-          "hints": "none (Expert mode)",
-          "difficulty": "Medium"
+          "id": "Ch4-E4-F"
         }
       ]
     },
@@ -946,7 +734,7 @@
           "id": "q4_off_track",
           "checked_at": "start_of_quarter",
           "condition": "Reserves went below the Council's 5-month limit in any quarter, or projected inflation is 6% or more.",
-          "condition_code": "min_reserves_months < 5 or projected_inflation >= 6",
+          "condition_code": "min_reserves_months < 4 or projected_inflation >= 6",
           "advisors": {
             "david": "Don't ease now. The markets will read it as giving up.",
             "lauren": "The rate is crushing firms, and the mark has stopped falling.",
@@ -989,30 +777,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q4. As Governor you raised the policy rate; as Minister you then raised government spending. How is this policy mix best described, with respect to aggregate demand?",
-        "options": [
-          {
-            "id": "A",
-            "text": "Conflicting: monetary policy reduces demand while fiscal policy adds to it"
-          },
-          {
-            "id": "B",
-            "text": "Complementary: both are active policies"
-          },
-          {
-            "id": "C",
-            "text": "Complementary: both raise the budget deficit"
-          },
-          {
-            "id": "D",
-            "text": "Neutral: the two decisions are unrelated"
-          }
-        ],
-        "correct": "A",
-        "why": "Complementary means both push demand the SAME way. Here one tightens and one loosens, so they partly cancel each other and the deficit grows for little gain.",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch4-E1-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The effect of a weaker mark is measured by Ch4-D2-F."
+        "id": "Ch4-E1-F"
       },
       "decision": {
         "description": "Governor: hold, ease, or rebuild reserves by buying foreign currency. Minister: adjust the budget."
@@ -1103,28 +868,7 @@
       },
       "assessment_items": [
         {
-          "id": "Ch4-E1-F",
-          "use": "formative",
-          "quarter": "Q4",
-          "loop_step": "Committee (quiz)",
-          "objective": "E1",
-          "objective_text": "Given a monetary and a fiscal decision made in the same quarter, learners will classify the policy mix as complementary or conflicting with respect to aggregate demand, correctly in at least 4 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q4. As Governor you raised the policy rate; as Minister you then raised government spending. How is this policy mix best described, with respect to aggregate demand?",
-          "options": [
-            "A) Conflicting: monetary policy reduces demand while fiscal policy adds to it",
-            "B) Complementary: both are active policies",
-            "C) Complementary: both raise the budget deficit",
-            "D) Neutral: the two decisions are unrelated"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: 'both are doing something' = complementary. C: judges the mix by its budget effect instead of its effect on demand. D: the two desks are not linked in the learner's mind.",
-          "feedback": "Complementary means both push demand the SAME way. Here one tightens and one loosens, so they partly cancel each other and the deficit grows for little gain.",
-          "hints": "none (Expert mode)",
-          "difficulty": "Easy"
+          "id": "Ch4-E1-F"
         }
       ]
     }
@@ -1132,21 +876,14 @@
   "council_hearing": {
     "asked_by": "Economic Development Council, Chair Varga",
     "when": "after_Q4",
-    "source": "Macrodemy Prototype Assessment Item Bank (doc cites v1.2; texts from v1.1)",
+    "source": "Macrodemy Prototype Assessment Item Bank v1.1",
     "items": [
       {
-        "id": "Ch4-E6-F",
-        "question": "Council hearing. For each missed Chapter 4 target (inflation below 6% at Q4 and in the projection; reserves at least 3 months of imports in every quarter): (1) name the cause, (2) choose a different monetary-fiscal-FX mix and when to start it, (3) name the mechanism, (4) name the cost you would accept and the limit you would watch.",
-        "options": [
-          "Four option banks generated from the player's own year (cause, action and timing, mechanism, cost with or without a limit to watch). Each option carries a rubric level (1-4)."
-        ],
-        "correct": "Scored against the player's own report and the reference policy run."
+        "id": "Ch4-E6-F"
       },
       {
         "id": "Ch4-B5-F",
-        "question": null,
-        "options": [],
-        "correct": null
+        "conditional": true
       }
     ]
   },
@@ -1156,106 +893,34 @@
       "pass_rule": "At least 70% on this assessment AND a Chapter Score of at least 60; neither compensates for the other (IDD 9.4).",
       "items": [
         {
-          "id": "Ch4-A6-S",
-          "question": "Diagnose the dominant problem in each dashboard.\n(a) A foreign central bank raised rates; capital outflows; currency down 12%; reserves falling\n(b) Debt 95% of GDP; rating cut; bond yields up 4 points; interest bill rising\n(c) Inflation 8% after a 40% energy price jump; unemployment stable at 6%; currency stable\n(d) Inflation 7%, unemployment 4.5%, output gap +3%, credit boom, currency stable",
-          "options": [
-            "Demand-pull inflation",
-            "Cost-push inflation",
-            "Recession",
-            "Stagflation",
-            "Debt stress",
-            "External pressure"
-          ],
-          "correct": "(a) External pressure (b) Debt stress (c) Cost-push (d) Demand-pull"
+          "id": "Ch4-A6-S"
         },
         {
-          "id": "Ch4-D1-S",
-          "question": "Classify each move of the mark as Appreciation or Depreciation (quotes are marks per Valdoran unit).\n(a) 20.0 -> 22.0\n(b) 24.0 -> 21.0\n(c) 23.0 -> 23.5\n(d) 30.0 -> 27.6\n(e) One Valdoran unit now buys fewer marks than last month",
-          "options": [
-            "Appreciation",
-            "Depreciation"
-          ],
-          "correct": "(a) Depreciation (b) Appreciation (c) Depreciation (d) Appreciation (e) Appreciation"
+          "id": "Ch4-D1-S"
         },
         {
-          "id": "Ch4-D2-S",
-          "question": "For each currency move, predict import prices, inflation and net exports over the next year (Up / Down).\n(a) Mark depreciates 10%\n(b) Mark appreciates 5%\n(c) Mark depreciates 3% (energy is imported and priced in Valdoran units)\n(d) Mark appreciates 8% after capital returns\n(e) The exchange rate goes from 21.0 to 23.1 marks per Valdoran unit",
-          "options": [
-            "Up",
-            "Down"
-          ],
-          "correct": "(a) Up, Up, Up (b) Down, Down, Down (c) Up, Up, Up (d) Down, Down, Down (e) Up, Up, Up"
+          "id": "Ch4-D2-S"
         },
         {
-          "id": "Ch4-D3-S",
-          "question": "(Part 1) Put the steps in causal order. (Part 2) Choose what happens to FX reserves if the central bank resists the fall of the currency.\nSteps: [P] Investors sell marks to buy Valdoran assets  [Q] Valdora raises its interest rates  [R] The mark depreciates  [S] The interest differential moves in Valdora's favour",
-          "options": [
-            "Part 1: drag the four steps into order.",
-            "Part 2: A) Reserves fall, because the bank sells foreign currency to buy marks / B) Reserves rise, because the bank buys foreign currency / C) Reserves do not change; only the exchange rate moves / D) Reserves fall, because Valdora withdraws its deposits"
-          ],
-          "correct": "Part 1: Q -> S -> P -> R. Part 2: A."
+          "id": "Ch4-D3-S"
         },
         {
-          "id": "Ch4-D4-S",
-          "question": "Unfamiliar case. Country Z has FX reserves of 18 bn (guardrail 12 bn), capital outflows of about 5 bn per quarter, inflation 6% and unemployment 7.5%. Evaluate FX intervention against a policy-rate rise as the PRIMARY response. Choose the primary response, one cost of each option and the justification. Optional: 3-4 sentences (instructor-scored).",
-          "options": [
-            "Primary: FX intervention / Policy-rate rise",
-            "Cost of FX: Reserves reach the 12 bn guardrail in just over one quarter / Inflation rises / Growth falls / None",
-            "Cost of the rate rise: Unemployment rises from an already high 7.5% and the interest bill grows / Reserves fall / Inflation rises / None",
-            "Justification: The reserve room (6 bn) lasts about one quarter, so FX only buys time; the rate rise addresses the cause / FX is free because reserves exist to be used / A rate rise is always the better tool / Neither option has a real cost"
-          ],
-          "correct": "Rate rise as primary, costs as listed first in each bank, justification first option (all level 4). FX as primary with the correct costs and the reserve arithmetic in the justification earns level 3 on criterion 1."
+          "id": "Ch4-D4-S"
         },
         {
-          "id": "Ch4-E1-S",
-          "question": "Classify each policy mix as Complementary or Conflicting with respect to aggregate demand.\n(a) Rate rise + spending cut\n(b) Rate cut + tax cut\n(c) Rate rise + tax cut\n(d) Rate cut + spending cut\n(e) Rate cut + tax rise",
-          "options": [
-            "Complementary",
-            "Conflicting"
-          ],
-          "correct": "(a) Complementary (b) Complementary (c) Conflicting (d) Conflicting (e) Conflicting"
+          "id": "Ch4-E1-S"
         },
         {
-          "id": "Ch4-E2-S",
-          "question": "In Country Q, within one year: a 1-point rise in the policy rate lowers inflation by 0.3 points, raises unemployment by 0.2 points and worsens the budget balance by 0.1% of GDP (interest bill). A rise in government spending of 1% of GDP raises inflation by 0.2 points, lowers unemployment by 0.4 points and worsens the budget balance by 0.8% of GDP. Effects add up. Compared with no change, predict each package's effect.\nPackage X: policy rate +1 point AND spending +1% of GDP\nPackage Y: policy rate -1 point AND spending -1% of GDP",
-          "options": [
-            "Inflation: Up / Down",
-            "Unemployment: Up / Down",
-            "Budget balance: Improves / Worsens"
-          ],
-          "correct": "X: inflation Down (-0.1), unemployment Down (-0.2), budget Worsens (-0.9). Y: inflation Up (+0.1), unemployment Up (+0.2), budget Improves (+0.9)."
+          "id": "Ch4-E2-S"
         },
         {
-          "id": "Ch4-E3-S",
-          "question": "Unfamiliar case. During capital outflows, a central bank raises its rate by 2 points and the government cuts spending by 1% of GDP. Compared with doing nothing, predict over the next year: (a) inflation (b) unemployment (c) depreciation of the currency.",
-          "options": [
-            "Higher",
-            "Lower",
-            "Same"
-          ],
-          "correct": "(a) Lower (b) Higher (c) Lower"
+          "id": "Ch4-E3-S"
         },
         {
-          "id": "Ch4-E4-S",
-          "question": "For each case, compare the prediction with the outcome and choose the main cause of the mismatch: Transmission lag, Shock, Policy interaction or Expectations.\n(a) Predicted: inflation falls in Q1 after a Q1 rate rise. Outcome: unchanged in Q1\n(b) Predicted: the currency stabilises. Outcome: sudden capital flight after a banking crisis in a neighbouring country\n(c) Predicted: demand falls after the Governor tightened. Outcome: demand barely changed; the Minister cut taxes in the same quarter\n(d) Predicted: wage growth slows. Outcome: wage claims rose; after a broken promise people expect higher inflation",
-          "options": [
-            "Transmission lag",
-            "Shock",
-            "Policy interaction",
-            "Expectations"
-          ],
-          "correct": "(a) Transmission lag (b) Shock (c) Policy interaction (d) Expectations"
+          "id": "Ch4-E4-S"
         },
         {
-          "id": "Ch4-E6-S",
-          "question": "Unfamiliar annual report (another country, same model). Start of the year: inflation 5.0%, policy rate 7%, reserves 30 bn (about 7 months of imports); a foreign rate rise and a market panic in Q2. Mandate: inflation below 5% at Q4 and in the projection; reserves at least 4 months of imports in every quarter. Governor W cut the rate to 6% and sold 3 bn of FX every quarter. Result: inflation 5.8% at Q4 and 5.8% projected (MISSED); reserves 19.6 bn = 4.9 months (met). Formulate an alternative plan: (1) cause, (2) instruments and timing, (3) mechanism, (4) cost accepted and the limit you would watch. Optional: 3-4 sentences (instructor-scored).",
-          "options": [
-            "(1) Cause: The cut narrowed the interest differential, so capital left, the currency fell and imported inflation stayed high; FX sales could not offset it [4] / The panic alone [2] / FX sales caused the inflation [1] / Government spending [1]",
-            "(2) Action: Raise the rate to about 9% from Q1 and keep FX sales small (about 2 bn a quarter) [4] / Sell 4 bn of FX every quarter and keep the rate at 7% [2] / Raise to 9% without FX sales [2] / Cut further and sell more FX [1]",
-            "(3) Mechanism: A higher rate widens the interest differential, attracts capital, limits depreciation and imported inflation and cools demand; small FX sales smooth the panic [4] / FX sales permanently strengthen the currency [2] / Higher rates raise import prices [1] / A weaker currency lowers inflation [1]",
-            "(4) Cost: Unemployment rises to about 6.9% and the interest bill grows; watch that projected inflation does not fall far below target [4] / Unemployment rises [3] / Reserves run out [2] / No cost [1]"
-          ],
-          "correct": "(1) The cut and the interest differential (2) Rate to about 9% from Q1 with small FX sales (3) Interest-differential and demand channels (4) Higher unemployment and interest bill, watch for overshooting. Engine v0.2 for this case: rate 9% + FX 2 bn/q -> Q4 inflation 3.8%, projected 0.3%, cover 5.6 months, unemployment up to 6.9%; FX 4 bn/q only -> 4.6% / 3.8% but cover 3.7 months (breaks the reserve limit); rate 9% only -> Q4 6.3% (misses); rate 10% + FX 1 bn -> 4.1%, projected -1.4% (overtightening)."
+          "id": "Ch4-E6-S"
         }
       ]
     }
@@ -1305,20 +970,13 @@
       "id": "CH4-F3",
       "title": "Bank items that still use the 3-month reserve guardrail are flagged",
       "change": "Ch4-D4-F and Ch4-E6-F (and Ch4-A6-F for the 10% vs 15% fall) carry a clash_note; their text is kept exactly as in the bank.",
-      "reason": "The doc's mandate now uses 5 months of imports (22 Dec; was 4), with 3 months as the engine's hard floor.",
+      "reason": "The doc's mandate now uses 5 months of imports (fix K4), with 3 months as the engine's hard floor.",
       "source": "Content doc; item bank v1.1"
     },
     {
       "id": "CH4-F4",
-      "title": "Mandate follows the 22 Dec doc",
-      "change": "mandate.targets.reserves_min_months_of_imports = 5 (was 4). The new rule that the projected inflation path must not fall below 0% is in mandate.letter only; there is no target key for it, so the engine check has to read it from the letter or be added by the developer.",
-      "reason": "Content doc changes of 22 Dec.",
-      "source": "Content doc (22 Dec)"
-    },
-    {
-      "id": "CH4-F5",
       "title": "Everything after the quarter loop comes from the item bank",
-      "change": "council_hearing.items = Ch4-E6-F, then Ch4-B5-F, which is asked only if the player made the promise. Summative items from item bank v1.1. The doc's unscored recap questions and the review item it repeats are not in the JSON (same as before).",
+      "change": "council_hearing.items and chapter_review.summative_assessment.items hold only item bank v1.1 items (E6-F and the summative items).",
       "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank. The content doc's hearing and review questions are removed.",
       "source": "Team decision; item bank v1.1"
     }
@@ -1326,18 +984,18 @@
   "open_clashes": [
     {
       "id": "CH4-C1",
-      "issue": "The doc cites item bank v1.2. Ch4-B5-F (the promise item in the hearing) is not in v1.1, so its question, options and answer are null. Ask it only if the player made the promise; skip it while question is null.",
-      "decide": "Share item bank v1.2 so the text can be filled in."
+      "issue": "IDD 5.6 asks for 3-6 hearing questions, at least one about a promise; the item bank has only E6-F for this chapter, so the hearing has only E6-F.",
+      "decide": "Add hearing items (including a promise question) to the item bank, or change IDD 5.6."
     },
     {
       "id": "CH4-C2",
-      "issue": "IDD 9.3 still lists the Chapter 4 guardrail as reserves >= 3 months; the doc uses 5 months ({limit_bn}, live) with 3 months as the hard floor.",
+      "issue": "IDD 9.3 still lists the Chapter 4 guardrail as reserves >= 3 months; the doc uses 5 months (about 22 bn) with 3 months as the hard floor.",
       "decide": "Update IDD 9.3 and rerun the engine tests."
     },
     {
       "id": "CH4-C3",
-      "issue": "Item bank Ch4-D4-F says FX-only meets the Chapter 4 targets and gives the guardrail as 3 months (about 12 bn); with the 5-month limit FX-only (20.8 bn) fails. The bank also says 3 months is about 12 bn, while the doc now shows the floor live ({floor_bn}).",
-      "decide": "Check v1.2; use the live dashboard value in the item text."
+      "issue": "Item bank Ch4-D4-F says FX-only meets the Chapter 4 targets and gives the guardrail as 3 months (about 12 bn); with the 5-month limit FX-only (20.8 bn) fails. The bank also says 3 months is about 12 bn, while the doc says about 16.4 bn.",
+      "decide": "Update the D4 and E6 items; use the live dashboard value in their text."
     },
     {
       "id": "CH4-C4",
@@ -1351,9 +1009,9 @@
     }
   ],
   "sources": {
-    "content": "Game Chapter Content (Google Doc, read 22 Dec 2026)",
+    "content": "Game Chapter Content (Google Doc, read 14 Dec 2026)",
     "design": "Macrodemy Integrated Design Document (read 14 Dec 2026)",
-    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV); the doc cites v1.2, which was not available",
+    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV)",
     "schema": "v2_chapter1_ceit435.json"
   }
 }

@@ -1,6 +1,21 @@
 // firebaseConfig is supplied by the separate, generated firebase-config.js file.
 let cloudClient;
 
+function upgradeProfile(profile){
+ const r=profile?.run;
+ if(r?.chapter===3 && r.e && r.history?.length===0){
+   r.e.def=4.6;
+   if(r.start)r.start.def=4.6;
+   if(r.before)r.before.def=4.6;
+ }
+ if(['0.2-web.2','0.2-web.3'].includes(r?.version)&&r.draft&&r.e&&Array.isArray(r.history)){
+   r.version=ENGINE_VERSION;r.parameters=parameters;
+   r.draft.omo=0;r.draft.rr=5;
+   Object.assign(r.e,{rr:5,omo:0,other:parameters.other[r.chapter],reer3:r.history.at(-2)?.before?.reer??100,coordinated:r.history[1]?.event===2});
+   if(r.chapter===1&&r.q===2&&r.event!=null)r.reply=[2,0,1][r.event];
+ }
+ return profile;
+}
 function validProfile(value){
  if(value?.schema!==2||!Array.isArray(value.history))return false;
  if(!value.history.every(h=>h&&[1,3,4].includes(h.chapter)&&Number.isFinite(h.score)&&Number.isFinite(h.assessment)))return false;
@@ -30,11 +45,9 @@ async function getCloud(){
  return cloudClient;
 }
 function cloudDialog(){
- $('dialog-title').textContent='Cloud saves';
- $('dialog-body').innerHTML=firebaseConfig?
+ panels.display('cloud','Cloud saves',firebaseConfig?
   '<p>Your progress saves on this browser. Sign in with Google to copy a save to your account or restore it from another device.</p><p id="cloud-status" role="status">Ready.</p><div class="actions"><button data-cloud="login">Sign in</button><button data-cloud="upload">Upload local save</button><button data-cloud="restore">Restore cloud save</button><button data-cloud="logout">Sign out</button></div>':
-  '<p>This build saves progress on this browser. Cloud saves become available when the project owner supplies a Firebase Web App configuration.</p>';
- $('reference').showModal();
+  '<p>This build saves progress on this browser. Cloud saves become available when the project owner supplies a Firebase Web App configuration.</p>');
 }
 async function cloudAction(action){
  const status=$('cloud-status');
@@ -59,10 +72,10 @@ async function cloudAction(action){
    if(action==='restore'){
      const snapshot=await db.getDocFromServer(ref);
      if(!snapshot.exists()){status.textContent='No cloud save is available.';return;}
-     const restored=JSON.parse(snapshot.data().payload);
+     const restored=upgradeProfile(JSON.parse(snapshot.data().payload));
      if(!validProfile(restored))throw new Error('This cloud save uses an incompatible format.');
      if(!confirm('Replace progress on this browser with your cloud save?'))return;
-     profile=restored;save();go('home');
+     profile=restored;save();$('reference').close();go('home');
      status.textContent='Cloud save restored.';
    }
  }catch(error){status.textContent=error.message||'Cloud save unavailable.';}

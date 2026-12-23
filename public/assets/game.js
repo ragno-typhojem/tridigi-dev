@@ -6,12 +6,12 @@ const signed = n => (n > 0 ? '+' : '') + n.toFixed(1);
 const escapeHTML = str => String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const scenarios={
   1:{role:'Central Bank Governor',target:'Inflation below 7% in the Q8 projection',guard:'Unemployment at or below 7% through Q8'},
-  3:{role:'Finance Minister',target:'Q4 unemployment below 7%, inflation at or below 7% each quarter',guard:'Deficit at or below 6% of GDP every quarter'},
-  4:{role:'Governor and Finance Minister',target:'Inflation below 6% in Q4 and Q8',guard:'At least four months of import cover'}
+  3:{role:'Finance Minister',target:'Q4 unemployment at or below 6.7%',guard:'Every quarter: inflation ≤ 7% and deficit ≤ 6% of GDP'},
+  4:{role:'Governor and Finance Minister',target:'Inflation below 6% in Q4 and Q8',guard:'At least 5 months of import cover every quarter and Q8 inflation ≥ 0%'}
 };
 const events = {
- '1-0':['Fiscal advice',['Keep the spending plan','Advise a spending cut']],
- '1-2':['Energy support advice',['No support','Targeted household vouchers','Universal price cap']],
+ '1-1':['Fiscal advice',['Keep the spending plan','Advise a spending cut']],
+
  '3-2':["Next year’s budget",['Large · spending +2','Medium · spending +1, subsidy +1','Small · no change']],
  '3-1':['Kestrel Motors strike',['Stay out','Issue a public statement','Mediate a settlement']],
  '4-1':['Regional summit',['Go it alone','Issue a joint statement','Coordinate with Valdora']],
@@ -33,6 +33,8 @@ const terms = {
 };
 const fields=[
  ['rate','Policy rate','%','At most 2 percentage points per quarter.'],
+ ['omo','Open market operations','','−1 Inject   /   0 Neutral   /   +1 Withdraw. Resets each quarter.'],
+ ['rr','Reserve requirement','%','Higher requirements leave less money available for bank loans.'],
  ['fx','Net FX sales',' bn','A negative setting buys reserves. Sales are limited by import cover.'],
  ['spend','Spending adjustment',' pp of GDP','Relative to the baseline spending path.'],
  ['tax','Income tax adjustment',' pp of GDP','Positive values raise revenue and reduce disposable income.'],
@@ -42,7 +44,7 @@ const metric = [['inf','Inflation','%'],['jobs','Unemployment','%'],['gdp','GDP 
 const storageKey = 'macrodemy-v3';
 const fresh = () => ({schema:2,run:null,history:[]});
 let profile = fresh();
-try { const data = JSON.parse(localStorage.getItem(storageKey)); if (validProfile(data)) profile = data; } catch {}
+try { const data = upgradeProfile(JSON.parse(localStorage.getItem(storageKey))); if (validProfile(data)) profile = data; } catch {}
 photoMode=false;
 let mapPreview=false, briefLens='indicators';
 let page = 'home', chartKey = 'inf', nextFocus = false, storageOK = true;
@@ -57,7 +59,7 @@ function begin(chapter) {
   const blueprint=assessmentBlueprint[chapter];
   const offset=id%blueprint.length;
   const itemIds=[...blueprint.slice(offset),...blueprint.slice(0,offset)];
-  profile.run={id,version:ENGINE_VERSION,start:e,attempt:1,responses:{},reviewIndex:0,chapter,q:0,step:-2,e,draft:defaults(e),before:e,history:[],answer:null,pred:null,reason:null,reply:null,press:null,event:null,desk:'monetary',riskOK:false,assessment:[],itemIds,report:null};
+  profile.run={id,version:ENGINE_VERSION,parameters,start:e,attempt:1,responses:{},reviewIndex:0,chapter,q:0,step:-2,e,draft:defaults(e),before:e,history:[],answer:null,pred:null,reason:null,reply:null,press:null,event:null,desk:'monetary',riskOK:false,assessment:[],itemIds,report:null};
   chartKey='inf';mapPreview=false;briefLens='indicators';save();go('game');
 }
 function guidance(r){return r.chapter===1||r.chapter===3&&r.q===0?'Guided':r.chapter===3?'Standard':'Expert';}
@@ -65,30 +67,32 @@ function comparator(c,reference){
  let e=initial(c);
  for(let q=0;q<4;q++){
   const p=defaults(e);
-  if(reference&&c===1)p.rate=12;
-  if(reference&&c===3)p.sub=1;
+  if(reference&&c===1)p.rate=11;
+  if(reference&&c===3){p.spend=1.5;p.sub=1;}
   if(reference&&c===4){p.rate=8;p.fx=Math.min(2,bounds(c,e,'fx')[1]);}
-  e=simulate(c,q,e,p,{press:reference?0:1,event:reference&&c===1&&q===2?1:0,forecast:true}).e;
+  e=simulate(c,q,e,p,{press:reference&&c===1?0:1,message:reference&&c===1?{stance:"hawkish",guidance:"tight"}:undefined,event:c===1&&q===2?1:0,forecast:true}).e;
  }
  return {e,projection:extend(c,e).at(-1)};
 }
 function annual(r){
  const c=r.chapter,base=comparator(c,false),ref=comparator(c,true);
  const forward=extend(c,r.e), projection=forward.at(-1);
- const passedMandate=target(c,r.e,projection)&&(c!==3||r.history.every(h=>h.e.inf<=7));
- const guarded=r.history.every(h=>guard(c,h.e))&&(c!==1||forward.every(e=>guard(c,e)));
- const measure=(e,q8)=>c===1?q8.inf:c===3?e.jobs+Math.max(0,e.inf-8)+Math.max(0,e.def-6):Math.max(e.inf,q8.inf);
- const baseline=measure(base.e,base.projection), benchmark=measure(ref.e,ref.projection);
- const progress=clamp((baseline-measure(r.e,projection))/Math.max(.5,baseline-benchmark),0,1);
+ const passedMandate=target(c,r.e,projection);
+ const guarded=guardrailsHeld(c,r.history,forward);
+ const key=c===3?'jobs':'inf';
+ const progressAt=(actual,hold,reference)=>Math.abs(hold[key]-reference[key])<1e-8?0:clamp((hold[key]-actual[key])/(hold[key]-reference[key]),0,1);
+ const progress=(35*progressAt(r.e,base.e,ref.e)+25*progressAt(projection,base.projection,ref.projection))/60;
  const main=c===1?35:30,statements=c===1?25:30;
  const breakdown=[
- ['Main target',passedMandate?main:Math.round((main-1)*progress),main],
+ ['Main target',Math.round(main*progress),main],
  ['Guardrails',guarded?15:0,15],
- ['Quarter challenges',Math.round(15*r.history.filter(h=>h.correct).length/4),15],
- ['Statements & commitments',Math.round(statements*r.history.reduce((n,h)=>n+h.e.communication,0)/4),statements],
+ ['Quarter challenges',Math.round(15*r.history.filter((h,i)=>h.correct&&(c!==4||i!==2)).length/(c===4?3:4)),15],
+ ['Council hearing',Math.round(statements*(r.hearingScore??0)),statements],
  ['Credibility',Math.round(r.e.cred/10),10]
  ];
- if(r.advisorUsed)breakdown.push(['Advisor access',-10,0]);
+ 
+ const subtotal=breakdown.reduce((n,row)=>n+row[1],0);
+ if((!passedMandate||!guarded)&&subtotal>59)breakdown.push(['Mission limit',59-subtotal,0]);
  const msi=Math.round(r.history.reduce((n,h,i)=>n+stability(h.e,c)*[.2,.2,.25,.35][i],0));
  const learning=Math.round(100*r.history.reduce((n,h)=>n+Number(h.correct)+predictions.filter(([k,,key])=>h[k]===direction(h.e[key]-h.before[key])).length,0)/16);
  return {breakdown,msi,learning,score:Math.max(0,breakdown.reduce((a,row)=>a+row[1],0)),base:base.e,ref:ref.e,projection,passedMandate,guarded};
@@ -103,24 +107,21 @@ function go(view) {
  const cue=view==='home'?'back':view!=='game'?'next':r.step===6&&!r.revealed?'reels':r.step===0&&!r.mailRead?'paper':r.step===10?'press':r.step===9&&!r.reportRead&&r.report?.passed?'award':'next';
  sound(cue);page=view;nextFocus=true;render();}
 function render() {
-  if(document.body)document.body.dataset.view=page;
+  fitFrame();
+  if(document.body){
+   document.body.dataset.view=page;
+   document.body.dataset.chapter=page==='game'?String(run().chapter):'';
+  }
   $('app').innerHTML=page==='home'?startScreen():page==='cabinet'?cabinet():page==='orientation'?orientation():page==='chapters'?chapterSelect():game();
   document.body?.classList.toggle('in-office',page==='game');
   $('save-status').textContent=!storageOK?'Saving unavailable':run()?'Local save active':'Offline simulation';
-  if(nextFocus) {$('screen-title')?.focus({preventScroll:true});window.scrollTo(0,0);nextFocus=false;}
-  if(page==='game' && !mapPreview && run().step===2&&run().sealed) updatePreview();
+  if(page==='game'&&run().step===6&&!mapPreview)animateFigures();
+  if(nextFocus) {($('screen-title')||document.querySelector('.office-stage .primary'))?.focus({preventScroll:true});window.scrollTo(0,0);nextFocus=false;}
+  if(page==='game' && !mapPreview && run().step===2) updatePreview();
   if(page==='game'&&!mapPreview&&[2,4].includes(run().step))paintLevers(run());
   if(page==='game' && !mapPreview && run().step===4) updateRisk();
 }
-function chapterSelect() {
-  const themes=['Monetary policy','Monetary policy','Fiscal policy','Integrated policy','Integrated policy','Integrated policy'];
-  const summaries=['Cool a credit boom before an energy shock tests the bank.','Restore growth after a downturn and a bank run.','Adjust spending, income tax and subsidies while the central bank sets rates independently.','Manage capital flight, imported inflation and a limited reserve buffer.','Stabilize debt as a rating downgrade pushes yields higher.','Manage inflation, jobs and debt under election pressure.'];
-  return `<section class="wide">${title('SCENARIOS','Choose where to serve','Four quarters per chapter. Each scenario starts with its own economy.')}
-   <div class="chapter-grid">${Object.values(content).map((c,i)=>{
-    const n=i+1,active=Boolean(scenarios[n]),last=profile.history.filter(h=>h.chapter===n).at(-1);
-    return `<article class="panel chapter chapter-${n} ${active?'':'locked'}"><div class="chapter-body"><div class="chapter-top"><span class="eyebrow">CHAPTER ${n}</span><span class="tag">${last?.passed?'Passed':active?'Playable':'Locked'}</span></div><h2>${c.title}</h2><div class="theme">${themes[i]}</div><p>${summaries[i]}</p>${active?button(run()?.chapter===n?'Resume chapter':'Open scenario','select',n,'chapter-button'):'<span class="muted">Planned scenario</span>'}</div></article>`;
-   }).join('')}</div></section>`;
-}
+function chapterSelect(){return startScreen()}
 function choices(options,name,value=null) {
   return options.map((o,i)=>`<label class="option ${name==='challenge'&&guidance(run())==='Guided'&&i===entry().quiz[2]?'recommended':''}"><input name="${name}" type="radio" value="${i}" ${value===i?'checked':''}><span>${escapeHTML(o)}</span></label>`).join('');
 }
@@ -134,7 +135,7 @@ function error(message) {sound('error');$('error').textContent=message;}
 function chart(history,key,forecast,showLimits=true,baseline=[]) {
   const r=run(), m=metric.find(row=>row[0]===key), unit=m[2]||'';
   const values=history.map(e=>e[key]), future=forecast??[];
-  const threshold=showLimits?({1:{inf:7,jobs:7},3:{inf:7,jobs:7,def:6},4:{inf:6,cover:4}}[r.chapter][key]):undefined;
+  const threshold=showLimits?({1:{inf:7,jobs:7},3:{inf:7,jobs:6.7,def:6},4:{inf:6,cover:5}}[r.chapter][key]):undefined;
   const sample=[...values,...future,...baseline,...(threshold===undefined?[]:[threshold])];
   const lo=Math.floor(Math.min(...sample)-.3),hi=Math.ceil(Math.max(...sample)+.3);
   const x=i=>48+i*368/Math.max(4,values.length+future.length-1);
@@ -162,17 +163,17 @@ function game() {
  const interlude=mapPreview?'':presentation(r);
  const onMap=mapPreview||step===-2||step===11;
  const stop=stations.find(x=>x[2]===step)||(step===6?stations[5]:null);
- const headings={[-1]:'The Mandate',0:entry().title,1:'Economic Briefing',2:'Research & Forecast',3:r.chapter===3?'The Fiscal Briefing':'The Monetary Committee',4:r.chapter===1?'Set Monetary Policy':r.chapter===3?'Set Fiscal Policy':'Set Economic Policy',6:'Press Coverage',8:'Chapter Review',9:'Chapter Review',10:'The Printing Press'};
+ const headings={[-1]:r.introRead?'The Mandate':'Prologue',0:entry().title,1:'The economy at a glance',2:'Try the levers, then make your predictions',3:r.chapter===3?'The Fiscal Briefing':'The Monetary Committee',4:r.chapter===1?'The Monetary Desk':r.chapter===3?'The Fiscal Desk':'Set Economic Policy',6:'Press Coverage',8:'Chapter Review',9:'Chapter Review',10:'The cameras are waiting'};
  const bodies={[-1]:mandate,0:opening,1:briefScreen,2:forecastRoom,3:committee,4:decision,6:outcome,8:assessment,9:report,10:pressScreen};
- return `<div class="office ${onMap?'map-office':''}">${onMap?(mapPreview?`<div class="map-preview">${atlas()}</div>`:atlas()):journeyRail(r)+`<section class="office-stage" aria-labelledby="screen-title">
- ${interlude||`${title(stop?`Quarter ${r.q+1} · Stop ${stations.indexOf(stop)+1} of 6 · ${stop[1]}`:'Chapter '+roman[r.chapter]+' · '+content[r.chapter].title,headings[step])}
- ${coach(r)}${bodies[step]()}`}
- </section>`}${ledgerPanel()}</div>`;
+ const tips=interlude||onMap?'':coach(r);
+ const main=onMap?atlas():rail(r)+room(r,interlude||`${title(stop?`Quarter ${r.q+1} · ${stop[1]}`:'Chapter '+roman[r.chapter],headings[step])}${bodies[step]()}${tips?`<details class="notes"><summary>Dr. Smith · Notes</summary>${tips}</details>`:''}${practice(r)}`);
+ return `<div class="office ${onMap?'map-office':''}">${main}${ledgerPanel()}</div>`;
 }
 function mandate() {
  const r=run();
  const body=`Your mandate: ${scenario().target}. Guardrail: ${scenario().guard}.`;
- return `<section class="prologue">${content[r.chapter].stories.filter(t=>!t.startsWith('Variant')).map((t,i)=>`<article class="coach"><b>0${i+1}</b> · ${escapeHTML(t)}</article>`).join('')}</section><article class="mandate-letter"><div class="letterhead"><span class="seal" aria-hidden="true">M</span><div><strong>Economic Development Council</strong><small>Republic of Metunia · Year One</small></div></div><p><strong>Dear ${r.chapter===1?'Governor':'Minister'},</strong></p><p>${escapeHTML(body)}</p>
+ if(!r.introRead)return `<section class="prologue">${content[r.chapter].stories.filter(t=>!t.startsWith('Variant')).map((t,i)=>`<article class="coach"><b>0${i+1}</b> · ${escapeHTML(t)}</article>`).join('')}</section>${actions(button('Year map','mandate-map'),primary('Open the mandate letter','show-letter'))}`;
+ return `<article class="mandate-letter"><div class="letterhead"><span class="seal" aria-hidden="true">M</span><div><strong>Economic Development Council</strong><small>Republic of Metunia · Year One</small></div></div><p><strong>Dear ${r.chapter===1?'Governor':'Minister'},</strong></p><p>${escapeHTML(body)}</p>
  <dl><div><dt>Year-end target</dt><dd>${scenario().target}</dd></div><div><dt>Guardrail</dt><dd>${scenario().guard}</dd></div></dl><p>The Chapter Review will compare your decisions, forecasts and results.</p><p class="signature">With confidence,<br>Chair Varga</p></article>
  ${actions(button('Back to map','mandate-map'),primary('I accept the mandate','advance'))}`;
 }
@@ -183,10 +184,10 @@ function quarterBrief(r) {
 }
 function opening() {
   const r=run(), arriving=r.e.pipeline.filter(e=>e.due===r.q);
-  return `<article class="dispatch"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">MORNING EDITION <span>QUARTER ${r.q+1}</span></div><p>${escapeHTML(quarterBrief(r))}</p>${sceneArt({1:'market',3:'factory',4:'port'}[r.chapter],'dispatch-scene')}</article>${r.q>0?`<p class="follow-up">Last quarter in the Ledger <strong>${escapeHTML(r.history.at(-1).headline||'The quarter closed')}</strong></p>`:''}
+  return `<article class="dispatch"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">MORNING EDITION <span>QUARTER ${r.q+1}</span></div><p>${escapeHTML(quarterBrief(r))}</p><img class="city" src="assets/art/part${r.e.y<0?'Sluggish':r.e.approval<40?'Unrest':'Thriving'}.png" alt=""></article>${r.q>0?`<p class="follow-up">Last quarter in the Ledger <strong>${escapeHTML(r.history.at(-1).headline||'The quarter closed')}</strong></p>`:''}
    ${events[`${r.chapter}-${r.q}`] && r.q>0?callout('Special briefing',`The briefing includes <strong>${events[`${r.chapter}-${r.q}`][0].toLowerCase()}</strong> to the decision agenda.`,'warn'):''}
    ${callout('Policy pipeline',arriving.length?`${arriving.length} earlier policy impulse${arriving.length===1?' reaches':'s reach'} the economy this quarter. See the estimated combined impact in Forecast.`:'No earlier policy adjustments are scheduled to arrive this quarter.')}
-   ${actions(r.chapter===1&&r.q===2?button('Read the extra edition','crisis'):'',primary('Enter the Library','advance'))}`;
+   ${actions([1,4].includes(r.chapter)&&r.q===2?button('Read the extra edition','crisis'):'',primary('Go to briefing','advance'))}`;
 }
 
 function sliders(list){
@@ -198,7 +199,7 @@ function sliders(list){
 }
 const available=()=>fields.filter(([k])=>chapterTools[run().chapter].includes(k));
 const fiscalFields=()=>available().filter(([k])=>['spend','tax','sub'].includes(k));
-const monetaryFields=()=>available().filter(([k])=>['rate','fx'].includes(k));
+const monetaryFields=()=>available().filter(([k])=>['rate','omo','rr'].includes(k));
 function updatePreview() {
   const r=run();
   const {path,e:year,extended}=projectYear(r);
@@ -210,8 +211,8 @@ function updatePreview() {
   $('range-description').textContent=`Q4: trial ${year[chartKey].toFixed(1)}${unit}, hold ${hold.e[chartKey].toFixed(1)}${unit}. Burgundy = trial; gray = hold. Q5–Q8 assume scheduled shocks end.`;
 }
 function voice(who,s) {
-  const role=who==='Dr. Smith'?'Economic advisor':who==='David'?'Price stability':who==='Lauren'?'Jobs and growth':who==='Jean'||who==='Minister Jean'?'Finance Ministry':'Committee guest';
-  return `<article class="voice"><div class="avatar" aria-hidden="true">${['David','Lauren','Dr. Smith'].includes(who)?`<img alt="" src="assets/art/${who==='Dr. Smith'?'smith':who.toLowerCase()}.png">`:escapeHTML(who[0])}</div><div><strong>${escapeHTML(who)}</strong> <small>${role}</small><p>“${escapeHTML(s)}”</p></div></article>`;
+  const role=who==='Dr. Smith'?'Chief Economist':who==='David'?'Price stability':who==='Lauren'?'Jobs and growth':who==='Jean'||who==='Minister Jean'?'Finance Ministry':'Committee guest';
+  return `<article class="voice"><div class="avatar" aria-hidden="true">${['David','Lauren','Dr. Smith','Jean'].includes(who)?`<img alt="" src="assets/art/${'part'+(who==='Dr. Smith'?'DrSmith':who)}.png">`:escapeHTML(who[0])}</div><div><strong>${escapeHTML(who)}</strong> <small>${role}</small><p>“${escapeHTML(s)}”</p></div></article>`;
 }
 function explainAnswer(r){
  const [,opts,key,why]=entry().quiz;
@@ -223,11 +224,11 @@ function committee() {
   if(!voices.some(([who])=>who==='David')) voices.push(['David','Keep inflation expectations anchored. Watch how today’s decision affects the next quarter.']);
   if(!voices.some(([who])=>who==='Lauren')) voices.push(['Lauren','Keep the cost to jobs and output in view while you decide.']);
   const advice=item.dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Use the forecast to compare your policy with the opening conditions.';
-  return `<img class="meeting" src="assets/art/committee.png" alt=""><div class="voices">${voices.map(([who,s])=>voice(who,s)).join('')}</div>
+  return `<img class="meeting" src="assets/art/partCommittee.png" alt=""><div class="voices">${voices.map(([who,s])=>voice(who,s)).join('')}</div>
    ${advisor(r,advice)}
    ${item.minister?`<fieldset><legend>Minister Jean · ${escapeHTML(item.minister[0])}</legend>${choices(item.minister[1],'reply',r.reply)}</fieldset>`:''}
    ${hints(r)}<fieldset><legend>${escapeHTML(prompt)}</legend>${choices(opts,'challenge',r.answer)}</fieldset><div id="why" aria-live="polite">${r.answer!=null?explainAnswer(r):''}</div><p class="error" id="error" role="alert"></p>
-   ${actions(button('Back to forecast','back-forecast'),primary('Open the Vault','committee'))}`;
+   ${actions(button('Back to forecast','back-forecast'),primary('Go to the decision','committee'))}`;
 }
 function decision() {
   const r=run(), final=r.chapter!==4||r.desk==='fiscal', event=events[`${r.chapter}-${r.q}`];
@@ -235,15 +236,16 @@ function decision() {
   const levers=r.chapter===4?(final?fiscalFields():monetaryFields()):available();
   return `<p class="lede">${r.chapter===4?(final?'Finance Minister · Fiscal Desk':'Governor · Monetary Desk'):'Confirm the settings you want to put into effect this quarter.'}</p>
    ${r.chapter===3?callout('Independent central bank',`Policy rate is read-only. Taylor rule: 3 + expected inflation + 0.5 × (inflation − 3) + 0.5 × output gap, rounded to 0.25, with a maximum move of 1 point per quarter. Current rate: ${pct(r.e.rate)}.`):''}
-   ${r.chapter===4&&final?`<p class="muted">Monetary settings confirmed · Rate ${pct(r.draft.rate)}, FX sales ${r.draft.fx} bn.</p>`:''}
-   ${sliders(levers)}${levers.some(row=>row[0]==='rate')?'<div id=stance></div>':''}
-   ${event&&final?`<fieldset><legend>${event[0]}</legend>${choices(event[1],'event',r.event)}</fieldset>`:''}
+   ${r.chapter===4&&final?`<p class="muted">Monetary settings confirmed · Rate ${pct(r.draft.rate)}, OMO ${r.draft.omo} bn, required reserves ${r.draft.rr}%, FX sales ${r.draft.fx} bn.</p>`:''}
+   ${r.chapter===1?jeanPanel(r):''}
+   ${sliders(levers)}${r.chapter===4&&!final?exchangeBlock(r):''}${levers.some(row=>row[0]==='rate')?'<div id=stance></div>':''}
+   ${event&&final?`<fieldset><legend>${event[0]}</legend>${choices(r.chapter===4&&r.q===2&&!r.e.coordinated?event[1].slice(0,1):event[1],'event',r.event)}${r.chapter===4&&r.q===2&&!r.e.coordinated?'<p>A swap line requires coordination at the Q2 summit.</p>':''}</fieldset>`:''}
    ${final?`<fieldset><legend>What is your main policy objective?</legend>${choices(['Contain price pressure','Protect output and employment','Limit financial or fiscal risk'],'reason',r.reason)}</fieldset>`:''}
-   <div id="risk"></div><p class="error" id="error" role="alert"></p>${actions(button('Back to committee','back-committee'),primary(final?'Turn the key':'Confirm monetary policy','decision'))}`;
+   <div id="risk"></div><p class="error" id="error" role="alert"></p>${actions(r.chapter===4&&final?button('Back to monetary desk','back-monetary'):button('Back to committee','back-committee'),primary(final?'Turn the key':'Confirm monetary policy','decision'))}`;
 }
 function pressScreen() {
-  return `<div class="cameras"><img src="assets/art/press.png" alt="Press conference"></div><p>Choose what you will tell the public. Markets remember commitments.</p><fieldset><legend>Public statement</legend>${entry().press.map(([line,headline],i)=>`<label class="option statement"><input type="radio" name="press" value="${i}" ${run().press===i?'checked':''}><span>${escapeHTML(line)}${chapters[run().chapter].quarters[run().q].press_conference[i].promise_remembered?'<b> · Promise</b>':''}</span><aside>The Metunia Ledger<br><strong>${escapeHTML(headline)}</strong></aside></label>`).join('')}</fieldset>
-   <p class="error" id="error" role="alert"></p>${actions(button('Back to the Vault','back-decision'),primary('Publish statement and close quarter','publish'))}`;
+  return `<div class="cameras"><img src="assets/art/partPress.png" alt="Press conference"></div><p>Choose what you will tell the public. Markets remember commitments.</p><fieldset><legend>Public statement</legend>${entry().press.map(([line,headline],i)=>`<label class="option statement"><input type="radio" name="press" value="${i}" ${run().press===i?'checked':''}><span>${escapeHTML(line)}${chapters[run().chapter].quarters[run().q].press_conference[i].promise_remembered?'<b> · Promise</b>':''}</span><aside>The Metunia Ledger<br><strong>${escapeHTML(headline)}</strong></aside></label>`).join('')}</fieldset>
+   <p class="error" id="error" role="alert"></p>${actions(button('Back to decision','back-decision'),primary('Publish statement and close quarter','publish'))}`;
 }
 function commit() {
   const r=run();
@@ -251,8 +253,8 @@ function commit() {
   try {result=simulate(r.chapter,r.q,r.e,r.draft,{press:r.press,event:r.event??0,reply:r.reply??1});}
   catch(err){error(err.message);return;}
   r.before=r.e;r.e=result.e;
-  r.ended=(r.chapter!==3&&r.e.cred<=25)||(r.chapter!==1&&r.e.approval<=25)||r.e.debt>=150;
-  r.history.push({headline:ledger(r),street:streetVoice(r),pressHeadline:entry().press[r.press][1],gapPred:r.gapPred,jobsPred:r.jobsPred,before:r.before,e:r.e,policy:{...r.draft},press:r.press,event:r.event,reply:r.reply,causes:result.causes,correct:r.answer===entry().quiz[2],pred:r.pred,reason:r.reason});
+  r.endReason=dismissal(r.chapter,r.e);r.ended=Boolean(r.endReason);
+  r.history.push({inputs:result.inputs,headline:ledger(r),street:streetVoice(r),pressHeadline:entry().press[r.press][1],gapPred:r.gapPred,jobsPred:r.jobsPred,before:r.before,e:r.e,policy:{...r.draft},press:r.press,event:r.event,reply:r.reply,causes:result.causes,correct:r.answer===entry().quiz[2],pred:r.pred,reason:r.reason});
   setStep(6);
 }
 function ledger(r) {
@@ -260,12 +262,12 @@ function ledger(r) {
   if(r.chapter===1) return selectedNews(r).headline;
   if(r.chapter===3) {
     if(q===1) return ['Strike drags on, output falls','Governor: wages must not chase prices','Governor brokers deal at Kestrel'][r.event];
-    if(q===3) return target(3,r.e)?'Metunia escapes stagflation':'Prices and jobs remain under pressure';
+    if(q===3) return !target(3,r.e)?'Unemployment still above 6.7%':guard(3,r.e)?'Metunia escapes stagflation':'Prices and budgets remain under pressure';
     return r.e.spend>0?'Policy Board backs spending to protect jobs':'Policy Board contains budget spending';
   }
   if(q===1) return ['Metunia goes its own way','Joint statement steadies the mark','Metunia and Valdora act together'][r.event];
-  if(q===2&&r.event===1) return 'Valdora lends a hand';
-  if(r.e.cover<4) return 'Reserves below the mandate target';
+  if(q===2&&r.event===1&&r.e.coordinated) return 'Valdora lends a hand';
+  if(r.e.cover<5) return 'Reserves below the mandate target';
   if(r.e.mark<r.before.mark) return 'The mark finds its feet';
   return r.draft.fx?'Bank sells reserves to support the mark':'Mark slides and import prices rise';
 }
@@ -285,9 +287,11 @@ function outcome() {
   const objective=[['Contain price pressure',r.e.inf<r.before.inf,'inflation fell'],['Protect output and employment',r.e.jobs<=r.before.jobs||r.e.gdp>=r.before.gdp,'growth rose or unemployment held steady or fell'],['Limit financial or fiscal risk',guard(r.chapter,r.e)&&r.e.def<=r.before.def+.5,'the guardrail held and the deficit increased by no more than half a point']][h.reason];
   const feedback=entry().quiz[3]||`Correct answer: ${entry().quiz[1][entry().quiz[2]]}.`;
   const pipeline=r.e.pipeline;
-  return `<article class="dispatch"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">EVENING EDITION <span>QUARTER ${r.q+1}</span></div><h2>${escapeHTML(headline)}</h2><p>${escapeHTML(entry().press[r.press][1])}</p></article><blockquote class="street"><p>“${escapeHTML(quote)}”</p><cite>${escapeHTML(speaker)}</cite></blockquote>
+  return `<article class="dispatch evening"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">EVENING EDITION <span>QUARTER ${r.q+1}</span></div><h2>${escapeHTML(headline)}</h2><p>${escapeHTML(entry().press[r.press][1])}</p></article><blockquote class="street"><p>“${escapeHTML(quote)}”</p><cite>${escapeHTML(speaker)}</cite></blockquote>
    <div class="pulse"><div><small>Public approval</small><strong>${Math.round(r.e.approval)}/100</strong><span>${signed(r.e.approval-r.before.approval)} this quarter</span></div><div><small>Bank credibility</small><strong>${Math.round(r.e.cred)}/100</strong><span>${signed(r.e.cred-r.before.cred)} this quarter</span></div></div>
    <div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>${m.map(([k,label,u])=>`<tr><th scope="row">${label}</th><td>${r.before[k].toFixed(1)}${u}</td><td>${r.e[k].toFixed(1)}${u}</td><td class="${Math.abs(r.e[k]-r.before[k])>=.5?'changed':''}">${signed(r.e[k]-r.before[k])}</td></tr>`).join('')}</tbody></table></div>
+   ${callout('Market wire',`Quarterly GDP growth ${pct(r.e.quarterGrowth??100*(r.e.output/r.before.output-1))} · Annualised growth ${pct(r.e.gdp)}. The policy rate closed at ${r.e.rate.toFixed(2)}%.`)}
+   ${r.chapter===4?callout('The Valdora Herald',`The mark ${r.e.dep>=0?'depreciated':'appreciated'} by ${pct(Math.abs(r.e.dep))}. Net FX sales were ${h.policy.fx} bn, leaving ${r.e.cover.toFixed(2)} months of imports.`):''}
    ${callout('Why did it change?',h.causes.map(escapeHTML).join(' '))}
    ${callout('Your policy objective',`${objective[0]}. In this quarter, ${objective[1]?'the indicators moved in line with this objective':'the indicators showed a trade-off'}. Check whether ${objective[2]}.`)}
    ${callout('Your prediction',`You expected inflation to ${['fall','stay roughly steady','rise'][h.pred]}. It ${['fell','stayed roughly steady','rose'][observed]} (${signed(d)} points).`)}
@@ -298,7 +302,7 @@ function outcome() {
    ${callout('Mandate',scenario().target)}
    ${callout(guard(r.chapter,r.e)?'Guardrail held':'Guardrail breached',scenario().guard,guard(r.chapter,r.e)?'':'warn')}
    ${callout('Policy pipeline',pipeline.map(pendingText).join(' · ')||'No rate effects are waiting.')}
-   ${r.ended?callout('Term ended early','An institutional limit was reached: credibility or approval at 25 or below, or debt at 150% of GDP or above.','warn')+actions(primary('Replay chapter','replay'),button('Chapter selection','chapters')):actions(primary('Return to the year map','next-quarter'))}`;
+   ${r.ended?callout('Term ended early',escapeHTML(r.endReason||'An institutional limit was reached.'),'warn')+actions(primary('Replay chapter','replay'),button('Chapter selection','chapters')):actions(primary('Return to the year map','next-quarter'))}`;
 }
 
 function report() {
@@ -307,7 +311,7 @@ function report() {
    <div class="scorecards"><div><span>Chapter score</span><strong>${s.score}/100</strong></div><div><span>Assessment</span><strong>${s.assessment}%</strong></div><div><span>Macro Stability Index</span><strong>${s.msi}/100</strong></div></div>
    <p aria-label="${s.stars} out of 3 stars" class="stars">${'★'.repeat(s.stars)+'☆'.repeat(3-s.stars)}</p>
    ${callout(s.passedMandate?'Mandate achieved':'Mandate missed',scenario().target+(s.passed?'. Both pass thresholds met.':'. Pass requires a Chapter Score of 60 and an Assessment Score of at least 70%.'))}
-   ${callout('Annual scorecard',`Q4 inflation ${pct(r.e.inf)} · ${Math.abs(r.e.inf-3)<=1.5?'inside':'outside'} the long-run 3 ± 1.5% band. Unemployment ${pct(r.e.jobs)} · ${r.e.jobs<=7?'within':'above'} 7%. Guardrails ${s.guarded?'held':'breached'}.`)}
+   ${callout('Annual scorecard',`${scenario().target} · ${s.passedMandate?'met':'missed'}. Q4 unemployment ${pct(r.e.jobs)}, Q4 inflation ${pct(r.e.inf)}, Q8 inflation ${pct(s.projection.inf)}. Guardrails ${s.guarded?'held':'breached'}. ${!s.guarded||!s.passedMandate?'Maximum score 59.':''}`)}
    ${callout('Learning progress · '+s.learning+'%',`Quarter predictions and challenges are tracked separately. Assessment ${s.assessment>=70?'passed':'needs review'}. Gameplay ${s.score>=60?'passed':'needs another run'}.`)}
    ${callout('Try next time',!s.guarded?scenario().guard+' — test a smaller move in the forecast first.':s.passedMandate?'Compare a later policy move with your first intervention.':r.chapter===3?'Compare a targeted subsidy with broad spending.':'Compare an earlier rate adjustment with waiting until Q3.')}
    ${chartPanel()}
@@ -316,26 +320,24 @@ function report() {
    <div class="table-wrap"><table><thead><tr><th>Year-end comparison</th><th>Inflation</th><th>Unemployment</th><th>FX reserves</th></tr></thead><tbody>${[['Your policy',r.e],['Do nothing',s.base],['Reference policy',s.ref]].map(([label,e])=>`<tr><th scope="row">${label}</th><td>${pct(e.inf)}</td><td>${pct(e.jobs)}</td><td>${e.fx.toFixed(1)} bn</td></tr>`).join('')}</tbody></table></div>
    ${callout('Q8 outlook',`Projected inflation ${pct(s.projection.inf)}. Projected unemployment ${pct(s.projection.jobs)}.`)}
    <details class="coach"><summary>Review learning objectives</summary>${formItems(r).map((item,i)=>`<p><b>${item.objectiveCode} · ${Math.round(100*r.assessment[i])}%</b> ${s.assessment>=70?escapeHTML(item.feedback.explanation):escapeHTML(datasets.items.objectives.find(o=>o.code===item.objectiveCode)?.text||item.stem)}</p>`).join('')}</details>
+   ${recap(r)}${alternativePlan(r)}
    ${actions(primary('Chapter selection','chapters'),button('Replay chapter','replay'),s.assessment<70?button('Retake assessment','retake'):'')}`;
 }
+function starsFor(score){return score>=90?3:score>=75?2:score>=60?1:0}
 function finish() {
   const r=run(), s=annual(r);
   s.assessment=Math.round(100*r.assessment.reduce((a,b)=>a+b,0)/r.assessment.length);
   s.passed=s.score>=60&&s.assessment>=70;
-  s.stars=s.score>=90?3:s.score>=75?2:s.score>=60?1:0;
+  s.stars=starsFor(s.score);
   r.reportRead=false;r.report=s;
   profile.history=profile.history.filter(h=>h.id!==r.id);
-  profile.history.push({version:ENGINE_VERSION,start:r.start,rounds:r.history,learning:s.learning,id:r.id,chapter:r.chapter,score:s.score,assessment:s.assessment,passed:s.passed});
+  profile.history.push({practice:r.practice,parameters,version:ENGINE_VERSION,start:r.start,rounds:r.history,learning:s.learning,id:r.id,chapter:r.chapter,score:s.score,assessment:s.assessment,passed:s.passed});
   setStep(9);
 }
 function setStep(step) {mapPreview=false;run().step=step;save();go('game');}
 function updateRisk() {
-  const r=run();
-  const reasons=[];
-  if((r.chapter!==3&&Math.abs(r.draft.rate-r.e.rate)>=1)||(r.draft.rate-r.e.rate)*r.e.lastMove<0) reasons.push('This rate move is large and could put pressure on jobs or prices.');
-  if(r.chapter===4&&r.e.fx-r.draft.fx<=.08*r.e.usd&&r.event!==1) reasons.push('This reserve sale could breach your reserve floor.');
-  if(r.chapter>=3&&r.draft.spend>=2&&r.draft.tax<=0) reasons.push('This spending and tax mix could widen the deficit sharply.');
-  if(r.chapter===1&&r.e.promise&&r.draft.rate<r.e.rate) reasons.push('A rate cut would contradict your no-cuts promise.');
+  const r=run();syncFX(r);
+  const reasons=policyWarnings(r.chapter,r.e,r.draft,r.event);
   if($('stance'))$('stance').innerHTML=stance(r);
   $('risk').innerHTML=reasons.length?callout('Policy risk',reasons.join(' '),'warn')+`<label class="option"><input type="checkbox" id="accept-risk" ${r.riskOK?'checked':''}>Proceed with these risks</label>`:'';
 }
@@ -366,6 +368,10 @@ document.addEventListener('change',ev=>{
   const key={pred:'pred',jobsPred:'jobsPred',gapPred:'gapPred',challenge:'answer',reply:'reply',event:'event',reason:'reason',press:'press'}[n.name];
   if(n.name==='reflection'){r.history.at(-1).reflection=Number(n.value);save();sound('pick');return}
   if(key) {sound('pick');r[key]=Number(n.value);if(key==='event'){r.riskOK=false;updateRisk();}}
+  if(n.name==='fx-choice'){
+   r.draft.fx=Number(n.value);r.riskOK=false;sound('lever');updateRisk();save();
+  }
+  if(key==='reply'&&r.chapter===1&&r.q===2){r.event=[1,2,0][r.reply];r.riskOK=false;updateRisk()}
   if(key==='answer')$('why').innerHTML=explainAnswer(r);
   if(key==='event'&&r.chapter===3&&r.q===2){
    for(const k of ['spend','sub','tax']){
@@ -383,6 +389,10 @@ document.addEventListener('click',ev=>{
   if(!control)return;
   const {action,value}=control.dataset, r=run();
   switch(action) {
+    case 'practice':gradePractice(r,value);break;
+    case 'compare-plan':comparePlan(r);break;
+    case 'show-letter':r.introRead=true;setStep(-1);break;
+    case 'new-run':if(!r||r.ended||r.step===9||confirm('Start over? This will replace the current year.'))begin(Number(value));break;
     case 'cabinet':go('cabinet');break;
     case 'read-post':r.mailRead=true;save();sound('seal');nextFocus=true;render();break;
     case 'explain-result':r.revealed=true;save();sound('paper');nextFocus=true;render();break;
@@ -392,19 +402,19 @@ document.addEventListener('click',ev=>{
     case 'orientation':introIndex=0;go('orientation');break;
     case 'intro-next':if(introIndex===3)go('chapters');else{introIndex++;go('orientation')}break;
     case 'intro-back':if(!introIndex)go('home');else{introIndex--;go('orientation')}break;
-    case 'advisor':if(!r.advisorUsed&&confirm('Unlock advice for this chapter? 10 points will be deducted once.')){r.advisorUsed=true;save();sound('pick');render()}break;
+    case 'advisor':if(!r.advisorUsed&&confirm('Unlock advice for this chapter?')){r.advisorUsed=true;save();sound('pick');render()}break;
     case 'history':showHistory();break;
     case 'open-mandate':if(mapPreview){mapPreview=false;go('game');}else setStep(-1);break;
     case 'mandate-map':setStep(-2);break;
     case 'show-map':mapPreview=true;go('game');break;
     case 'close-map':mapPreview=false;go('game');break;
-    case 'last-edition':showEdition(r.history.at(-1));break;
+    case 'last-edition':sound('paper');showEdition(r.history.at(-1));break;
     case 'lens':briefLens=value;render();document.querySelector(`[data-value="${value}"]`)?.focus();break;
-    case 'crisis':showCrisis();break;
+    case 'crisis':sound('paper');showCrisis();break;
     case 'report-to-press':setStep(10);break;
     case 'back-brief':setStep(1);break;
     case 'back-forecast':setStep(2);break;
-    case 'back-committee':setStep(3);break;
+    case 'back-committee':r.desk='monetary';setStep(3);break;
 
     case 'chapters':go('chapters');break;
     case 'resume':mapPreview=false;chartKey='inf';go('game');break;
@@ -419,27 +429,34 @@ document.addEventListener('click',ev=>{
       break;
     }
     case 'advance':setStep(r.step+1);break;
-    case 'seal':
-      if(predictions.some(([k])=>r[k]==null))error('Choose all three directions.');
-      else{r.sealed=true;setStep(2)}break;
-    case 'forecast':if(untried(r).length)error('Try the remaining instruments before continuing.');else setStep(3);break;
-    case 'committee':if(r.answer===null||entry().minister&&r.reply===null)error('Answer the challenge and any question from Minister Jean.');else setStep(4);break;
+    case 'forecast':if(predictions.some(([k])=>r[k]==null))error('Choose all three directions.');else if(untried(r).length)error('Try the remaining instruments before continuing.');else{r.sealed=true;setStep(3)}break;
+    case 'committee':if(r.answer===null)error('Answer the committee challenge.');else setStep(4);break;
     case 'decision':{
       const final=r.chapter!==4||r.desk==='fiscal';
-      if(final&&(r.reason===null||events[`${r.chapter}-${r.q}`]&&r.event===null)){error('Select your policy objective and any event response.');break;}
-      if($('accept-risk')&&!r.riskOK){error('Acknowledge the policy risks or adjust the settings.');break;}
+      if(entry().jean&&r.reply===null){error('Reply to Minister Jean.');break}
+      if(final&&(r.reason===null||events[`${r.chapter}-${r.q}`]&&r.event===null&&!(r.chapter===1&&r.q===1))){error('Select your policy objective and any event response.');break;}
+      if(policyWarnings(r.chapter,r.e,r.draft,r.event).length&&!r.riskOK){error('Acknowledge the policy risks or adjust the settings.');break;}
       if(!final){r.desk='fiscal';setStep(4);}else setStep(10);
       break;
     }
-    case 'back-decision':r.desk='monetary';setStep(4);break;
+    case 'back-monetary':r.desk='monetary';r.riskOK=false;setStep(4);break;
+    case 'back-decision':setStep(4);break;
     case 'publish':if(r.press===null)error('Select a public statement.');else commit();break;
-    case 'next-quarter':if(r.history.at(-1).reflection==null)error('Choose your reflection before moving on.');else if(!r.ended)setStep(11);break;
+    case 'next-quarter':if(!r.ended)setStep(11);break;
     case 'map-continue':
       if(mapPreview){mapPreview=false;go('game');break;}
       if(r.step===-2){setStep(-1);break;}
       if(r.step!==11){go('game');break;}
       if(r.q===3){setStep(8);break;}
       r.q++;briefLens='indicators';Object.assign(r,{draft:defaults(r.e),answer:null,pred:null,reason:null,reply:null,press:null,event:null,sealed:false,mailRead:false,revealed:false,jobsPred:null,gapPred:null,desk:'monetary',riskOK:false});setStep(0);break;
+    case 'hearing':{
+      const items=hearingItems(r),i=r.hearingIndex||0;
+      const score=gradeItem(items[i],'hearing'+i,r.responses);
+      if(score==null){error('Answer each part first.');break;}
+      if(i===0&&items.length===2){r.hearingMain=score;r.hearingIndex=1}
+      else r.hearingScore=i===0?score:(4*r.hearingMain+score)/5;
+      setStep(8);break;
+    }
     case 'prev-item':r.reviewIndex=Math.max(0,r.reviewIndex-1);setStep(8);break;
     case 'assessment':{
       const i=r.reviewIndex,grade=gradeItem(formItems(r)[i],i,r.responses);
@@ -450,7 +467,7 @@ document.addEventListener('click',ev=>{
       break;
     }
     case 'retake':
-      r.assessment=[];r.responses={};r.reviewIndex=0;r.attempt++;r.itemIds=rotate(r.itemIds,3);setStep(8);break;
+      r.assessment=[];r.responses=Object.fromEntries(Object.entries(r.responses).filter(([key])=>key.startsWith('practice')));r.reviewIndex=0;r.attempt++;r.itemIds=rotate(r.itemIds,3);setStep(8);break;
     case 'replay':begin(r.chapter);break;
     case 'reset':if(confirm('Delete all Macrodemy progress on this browser?')){profile=fresh();photoMode=false;save();go('home');}break;
   }

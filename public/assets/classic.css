@@ -1,0 +1,93 @@
+@font-face{font-family:Cinzel;src:url(art/cinzel.ttf)}
+@font-face{font-family:Lora;src:url(art/lora.ttf)}
+@font-face{font-family:Inter;src:url(art/inter.ttf)}
+:root{--serif:Lora,Georgia,serif;--navy:#19223f;--cream:#fcf7eb}
+body{background:#121931;font:15px/1.45 Inter,sans-serif}
+body:not([data-view=cabinet]) .top{display:none}
+body #app,body.in-office #app{width:1440px;max-width:none;padding:0;margin:0 auto}
+.frame,.route,.road,.desk{position:relative;height:960px;background-size:100% 100%}
+.cover{background-image:url(art/title.png)}
+#app .spot{position:absolute;margin:0;min-height:0;padding:0;background:transparent;border:0;border-radius:4px;color:var(--cream);font:600 16px Cinzel;box-shadow:none;transform:none}
+#app .spot:hover,#app .spot:focus-visible{outline:3px solid #d5ab50;outline-offset:2px;filter:brightness(1.05)}
+#app .hit{color:transparent;font-size:0}
+#app .start,#app .again,#app .paper,#app .office .primary{background:#f9edcf url(art/key1.png) center/100% 100% no-repeat!important;color:var(--navy)!important;font:700 16px Cinzel;border:0!important;box-shadow:none!important;border-radius:4px}
+#app .office .primary{min-height:46px;padding:12px 26px}
+#app .start{background-image:url(art/key0.png)!important;font-size:19px}
+#app .outline{border:1px solid #f9f2dc}
+#app .play{color:#812c35;display:flex;align-items:flex-end;padding:0 24px 17px;font:700 16px Inter}
+.hidden-copy,.play span{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+.caption{position:absolute;top:166px;left:584px;font:16px Lora}
+.help-note,.expert-note,.score-note,.expert-tag{position:absolute;background:var(--cream);color:var(--navy);font:15px/25px Inter}
+.help-note{left:318px;top:235px;width:804px;text-align:center;line-height:36px}
+.expert-note,.score-note{left:975px;top:488px;width:290px}
+.score-note{top:556px}
+.expert-tag{left:975px;top:646px;width:290px;line-height:44px;text-align:center;background:#eee3c7}
+#app .office{display:grid;grid-template-columns:248px 892px 300px;gap:0;min-height:960px;background:#1f2947}
+#app .map-office{grid-template-columns:1140px 300px}
+.road,.route{color:var(--navy)}
+.road>*{position:absolute;left:20px;width:207px}
+.player{top:58px;height:195px;background-size:100% 100%;color:#fcf6e5;padding:66px 14px 0;font:11px Inter}
+.player div{margin-top:0}
+.player meter{display:block;width:100%;height:13px}
+.player b{position:absolute;bottom:15px;font:700 14px Cinzel}
+.goal{top:260px;font:13px/16px Inter}
+.road img{top:344px}
+.road strong{top:437px;font:700 12px Cinzel}
+#app .road .paper{text-align:left;padding-left:14px;font:600 12px/16px Inter}
+.route{background-image:url(art/map.png)}
+.route h1{margin:24px 38px;font:700 32px Cinzel;color:var(--navy)}
+.route>b{position:absolute;transform:translate(-50%,-50%);padding:10px 20px;border:2px solid #b68b40;background:var(--cream);border-radius:24px}
+.route .here{background:var(--navy);color:white;box-shadow:0 0 0 5px #edc26280}
+.desk{background-image:url(art/room.png)}
+.desk>header{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 28px;background:#172038;color:#dfbb66;font:13px Cinzel}
+.desk>header b{margin-right:auto;letter-spacing:1px}
+.desk>header button{min-height:32px;padding:4px 14px;border:1px solid #cba855;background:var(--cream);color:var(--navy);font:700 12px Cinzel}
+#app .office-stage{height:904px;overflow:auto;background:transparent;padding:28px 40px;scrollbar-width:thin}
+#app :is(.stage0,.stage3) .office-stage{padding-top:20px}
+#app .stage10 .office-stage{padding-top:16px}
+#app .office-stage>h1{font:700 28px/1.2 Lora;margin:5px 0 16px}
+#app .office-stage>.eyebrow{font:700 12px Cinzel}
+#app :is(.coach,.voice,.chart-panel,fieldset,.minicharts article,.forecast-tools,.study){border:1px solid #cbb98e;border-radius:6px;background:var(--cream);color:var(--navy);box-shadow:none}
+#app .office .actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:20px 0}
+#app .office .actions button{width:auto}
+#app .office .actions button:not(.primary){margin-right:auto}
+#app .office .ledger-panel{height:960px;overflow:auto;display:flex;flex-flow:column nowrap;background:#1b2442;padding:20px;gap:12px;scrollbar-width:thin;font:14px/1.35 Inter}
+#app .ledger-panel>*{flex:none}
+#app .ledger-panel header{background:none;padding:0}
+#app .ledger-panel .ledger-indicators{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#app .ledger-panel .ledger-indicators div{display:grid;min-height:64px;align-content:center}
+#app .ledger-indicators strong{font:700 21px Lora}
+#app .ledger-indicators small{font:12px Inter}
+#app .ledger-panel .barometer{width:208px;max-height:116px}
+#app .ledger-panel .ledger-main p{font-size:13px;margin:4px}
+.emblems{height:161px;background:url(art/badges.png) center/100% 100%;padding:108px 0 0 12px}
+.emblems b{display:inline-block;width:71px;text-align:center;font:700 21px Lora;color:#ffde83}
+#app .ledger-note p{font-size:13px;margin:3px 0}
+#app .desk:has(.postcard){background-image:url(art/sky.png)}
+#app .postcard img{width:232px;margin:120px auto -6px;mask-image:none}
+#app .postcard article{max-width:510px}
+#app .city{width:100%;display:block}
+#app .meeting,#app .cameras img{width:100%;max-height:184px;object-fit:contain;margin:0 auto 10px}
+#app .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+#app .voice{padding:12px;font:15px/1.4 Lora}
+#app .forecast-grid{display:grid;grid-template-columns:280px 516px;gap:16px}
+#app .forecast-grid .minicharts{grid-template-columns:1fr}
+#app .forecast-grid svg{height:116px;width:100%}
+#app .forecast-grid .minicharts svg{height:86px}
+#app .bets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#app .bets fieldset{margin:0;padding:8px;min-width:0}
+#app .bets label{display:inline-flex;font-size:12px;padding:6px;gap:2px;min-height:36px}
+#app .bets legend{background:var(--cream);color:var(--navy);font:700 15px Lora;padding:2px 6px}
+.notes{margin:12px 0}
+.notes summary{color:#efd69a}
+#app .ceremony{background:url(art/hall.png) center/cover}
+#app .error:not(:empty){background:#fff1df;color:#8f2335;padding:10px}
+
+
+#app .office .postcard .primary{background:#95273b!important;color:white!important}
+#app .office .stage2 .forecast-tools small{font-size:12px}
+#app .stage2 #trial-note{margin:6px 10px;font:13px/1.35 Inter}
+#app .stage2 .lever{padding:8px}
+#app .desk.stage2 .office-stage{padding-bottom:20px}
+#app .office .ledger-main small{display:block}
+#app .stage2 .forecast-grid aside{min-width:0}

@@ -4,7 +4,7 @@
     "id": "macrodemy-prototype",
     "title": "Macrodemy Prototype Assessment Item Bank (Chapters 1, 3, 4)",
     "language": "en",
-    "contentVersion": "1.1",
+    "contentVersion": "1.1 + local December 22 changes",
     "engineVersion": "0.2",
     "sourceDocuments": [
       "Integrated Design Document (IDD)",
@@ -1136,6 +1136,27 @@
       "objectiveCodes": [
         "E4"
       ]
+    },
+    {
+      "id": "MC-promise-any-change",
+      "label": "any change",
+      "objectiveCodes": [
+        "B5"
+      ]
+    },
+    {
+      "id": "MC-promise-not-tight-enough",
+      "label": "not tight enough",
+      "objectiveCodes": [
+        "B5"
+      ]
+    },
+    {
+      "id": "MC-promise-wrong-indicator",
+      "label": "wrong indicator",
+      "objectiveCodes": [
+        "B5"
+      ]
     }
   ],
   "rubrics": [
@@ -2156,7 +2177,7 @@
         "quarter": 2
       },
       "objectiveCode": "A2",
-      "stem": "Briefing, Q2. Real GDP was 410.0 billion marks in Q1 and 413.3 billion marks in Q2. What is the quarterly growth rate of real GDP, in %? (one decimal)",
+      "stem": "Real GDP rose from 410.0 to 413.3 billion marks in one quarter. What is the annualised growth rate (%) to one decimal?",
       "parts": [
         {
           "id": "p1",
@@ -2164,10 +2185,10 @@
           "fields": [
             {
               "id": "growth",
-              "label": "Quarterly growth",
+              "label": "Annualised growth",
               "unit": "%",
               "decimals": 1,
-              "answer": 0.8,
+              "answer": 3.3,
               "tolerance": 0.1,
               "commonErrors": [
                 {
@@ -2196,7 +2217,7 @@
       },
       "feedback": {
         "timing": "immediate",
-        "explanation": "Growth = (413.3 - 410.0) / 410.0 x 100 = 0.80%. Always divide the change by the EARLIER value.",
+        "explanation": "Compound the quarterly change four times. ((413.3 / 410)⁴ − 1) × 100 ≈ 3.3%.",
         "instructorNote": "Distractors: Diagnostic wrong answers: 3.3 = absolute change, not a rate; 3.2 = annualised (x4) rate, the dashboard shows quarterly growth; 0.008 = forgot to convert to %."
       },
       "hints": [
@@ -6148,7 +6169,7 @@
         "quarter": 1
       },
       "objectiveCode": "A6",
-      "stem": "Briefing, Q1 (guided). Dashboard: inflation 8% (target 3%), unemployment 7% (natural rate 6%), output gap -2.5%, production costs rising, deficit 4.5% of GDP, debt 60% of GDP. What is the dominant problem?",
+      "stem": "Briefing, Q1 (guided). Dashboard: inflation 8% (target 3%), unemployment 7% (natural rate 6%), output gap -2.5%, production costs rising, deficit 4.6% of GDP, debt 60% of GDP. What is the dominant problem?",
       "parts": [
         {
           "id": "p1",
@@ -6348,7 +6369,7 @@
         "quarter": 1
       },
       "objectiveCode": "C2",
-      "stem": "Briefing, Q1 (guided). Metunia's budget at an annual rate: revenue 56.0 bn marks; non-interest spending 54.5 bn; interest payments 10.5 bn; GDP 200 bn. Calculate (a) the primary balance and (b) the overall balance, as % of GDP.",
+      "stem": "Briefing, Q1 (guided). Metunia's budget at an annual rate: revenue 56.0 bn marks; non-interest spending 54.7 bn; interest payments 10.5 bn; GDP 200 bn. Calculate (a) the primary balance and (b) the overall balance, as % of GDP.",
       "parts": [
         {
           "id": "p1",
@@ -6359,7 +6380,7 @@
               "label": "(a) primary balance",
               "unit": "% of GDP",
               "decimals": 1,
-              "answer": 0.75,
+              "answer": 0.65,
               "tolerance": 0.25,
               "commonErrors": [
                 {
@@ -6381,7 +6402,7 @@
               "label": "(b) overall balance",
               "unit": "% of GDP",
               "decimals": 1,
-              "answer": -4.5,
+              "answer": -4.6,
               "tolerance": 0.2
             }
           ],
@@ -6396,8 +6417,7 @@
       },
       "feedback": {
         "timing": "immediate",
-        "explanation": "Primary = revenue - non-interest spending = +1.5 bn = +0.75% of GDP: a primary SURPLUS. Overall = primary - interest = -9 bn = -4.5% of GDP, the deficit on your dashboard. The government covers its own spending; the deficit comes from interest on past debt.",
-        "instructorNote": "Distractors: Diagnostic wrong answers: (a) -4.5 = included interest in the primary balance; -0.8 = sign reversed; +1.5 = forgot to divide by GDP (bn instead of %). Notes: Matches engine v0.2 Ch3 Q1 (primary balance +0.77, interest 5.24, overall -4.46% of GDP) and the 4.5% deficit in Ch3-A6-F."
+        "explanation": "Revenue less non-interest spending gives 1.3 bn, or 0.65% of GDP. After 10.5 bn in interest the overall balance is −9.2 bn, or −4.6%."
       },
       "hints": [
         {
@@ -6959,7 +6979,7 @@
         "trigger": "live: option banks generated from the player's own annual report"
       },
       "objectiveCode": "E6",
-      "stem": "Council hearing. For each missed Chapter 3 target (unemployment below its 7.0% start by Q4; inflation not above its 8.0% start; deficit at most 6% of GDP in every quarter): (1) name the cause, (2) choose a different fiscal mix and when to start it, (3) name the mechanism, (4) name the cost you would accept and the limit you would watch.",
+      "stem": "Explain your results against Q4 unemployment ≤ 6.7%, quarterly inflation ≤ 7% and deficit ≤ 6% of GDP.",
       "parts": [
         {
           "id": "p1",
@@ -9285,7 +9305,7 @@
         "trigger": "after the committee debate (Q3 market panic)"
       },
       "objectiveCode": "D4",
-      "stem": "Decision, Q3 (market panic), after the committee debate. Reserves are 28 bn, about 6.8 months of imports (guardrail: 3 months, about 12 bn). FX intervention loses power as cover falls toward 3 months, and low cover raises the risk premium. The mark is falling fast. David wants a rate rise; Lauren wants FX sales. Choose the PRIMARY response, give one cost of EACH option, and justify your choice.",
+      "stem": "Decision, Q3 (market panic), after the committee debate. Reserves are 28 bn, about 6.8 months of imports (guardrail: 5 months, about 21 bn). FX intervention loses power as cover falls toward 3 months, and low cover raises the risk premium. The mark is falling fast. David wants a rate rise; Lauren wants FX sales. Choose the PRIMARY response, give one cost of EACH option, and justify your choice.",
       "parts": [
         {
           "id": "p1",
@@ -9298,7 +9318,8 @@
             {
               "id": "A",
               "text": "FX intervention",
-              "rubricLevel": 3
+              "rubricLevel": 1,
+              "correct": false
             },
             {
               "id": "B",
@@ -9391,7 +9412,8 @@
             {
               "id": "B",
               "text": "FX sales are enough for now because cover is still about 6.8 months, but each sale works less as cover falls",
-              "rubricLevel": 3
+              "rubricLevel": 1,
+              "correct": false
             },
             {
               "id": "C",
@@ -9430,7 +9452,7 @@
       },
       "feedback": {
         "timing": "immediate",
-        "explanation": "Engine v0.2, whole year: FX sales of 4 bn a quarter -> Q4 inflation 4.3%, reserves 20.8 bn (5.0 months), risk premium (CDS) 348 bp; rate 8% with FX sales of 2 bn a quarter -> 4.7%, 28.9 bn (7.1 months), 326 bp, unemployment up to 6.8%. Both meet the Chapter 4 targets; the difference is how much protection each leaves for the next shock and what it costs in jobs.",
+        "explanation": "A rate rise addresses outflows. FX sales can buy time but erode import cover. Watch the five-month limit.",
         "instructorNote": "Distractors: 'None' as a cost of either option is logged as missing trade-off awareness; 'Reserves fall below the guardrail at once' shows the floor rule is not understood (sales stop at 3 months of cover). Notes: Guardrail per IDD 9.3: reserves >= 3 months of imports (also shown in bn). Placement: the Decision step of Q3, triggered after the committee debate (one loopStep in the JSON)."
       },
       "hints": []
@@ -9729,7 +9751,7 @@
         "trigger": "live: option banks generated from the player's own annual report"
       },
       "objectiveCode": "E6",
-      "stem": "Council hearing. For each missed Chapter 4 target (inflation below 6% at Q4 and in the projection; reserves at least 3 months of imports in every quarter): (1) name the cause, (2) choose a different monetary-fiscal-FX mix and when to start it, (3) name the mechanism, (4) name the cost you would accept and the limit you would watch.",
+      "stem": "Explain Q4 and projected inflation below 6%, projected inflation at least zero, and reserves of at least five months in every quarter.",
       "parts": [
         {
           "id": "p1",
@@ -10841,6 +10863,126 @@
         "explanation": "The cut weakened the currency and added demand; FX sales could not offset it. A firmer rate does the main work and small FX sales keep cover above the limit. Projected inflation near 0% shows the plan is on the tight side, so the rate should be eased once the panic passes.",
         "instructorNote": "Distractors: 'Cut further + more FX' is conflicting-mix reasoning (link to E1); 'FX 4 bn only' meets the inflation target but breaks the reserve limit; 'Rate only' is too slow for the Q4 target. Notes: Unfamiliar case (README 10): different start values, shocks and limits from Chapter 4, run with engine v0.2 (audit of 13 Dec 2026). Replaces the earlier case that repeated Package B of Ch4-E2-F."
       }
+    },
+    {
+      "id": "Ch1-B5-F2",
+      "chapter": 1,
+      "use": "formative",
+      "objectiveCode": "B5",
+      "placement": {
+        "loopStep": "councilHearing"
+      },
+      "stem": "Which outcome would break your public commitment?",
+      "parts": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "options": [
+            {
+              "id": "0",
+              "text": "A rate cut later in the year",
+              "correct": true
+            },
+            {
+              "id": "1",
+              "text": "Holding the rate steady",
+              "correct": false
+            },
+            {
+              "id": "2",
+              "text": "Raising the rate by only a quarter point",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "method": "exact"
+      },
+      "feedback": {
+        "explanation": "A rate cut later in the year"
+      },
+      "source": "Local reconstruction, 22 December brief"
+    },
+    {
+      "id": "Ch3-B5-F",
+      "chapter": 3,
+      "use": "formative",
+      "objectiveCode": "B5",
+      "placement": {
+        "loopStep": "councilHearing"
+      },
+      "stem": "Which outcome would break your public commitment?",
+      "parts": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "options": [
+            {
+              "id": "0",
+              "text": "Q4 unemployment did not fall from Q3",
+              "correct": true
+            },
+            {
+              "id": "1",
+              "text": "The policy rate changed",
+              "correct": false
+            },
+            {
+              "id": "2",
+              "text": "Inflation fell",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "method": "exact"
+      },
+      "feedback": {
+        "explanation": "Q4 unemployment did not fall from Q3"
+      },
+      "source": "Local reconstruction, 22 December brief"
+    },
+    {
+      "id": "Ch4-B5-F",
+      "chapter": 4,
+      "use": "formative",
+      "objectiveCode": "B5",
+      "placement": {
+        "loopStep": "councilHearing"
+      },
+      "stem": "Which outcome would break your public commitment?",
+      "parts": [
+        {
+          "id": "p1",
+          "type": "choice",
+          "options": [
+            {
+              "id": "0",
+              "text": "The mark fell by over 5.25% and the bank neither raised rates nor sold FX",
+              "correct": true
+            },
+            {
+              "id": "1",
+              "text": "The mark moved at all",
+              "correct": false
+            },
+            {
+              "id": "2",
+              "text": "The bank raised rates but the currency still moved",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "method": "exact"
+      },
+      "feedback": {
+        "explanation": "The mark fell by over 5.25% and the bank neither raised rates nor sold FX"
+      },
+      "source": "Local reconstruction, 22 December brief"
     }
   ]
 }

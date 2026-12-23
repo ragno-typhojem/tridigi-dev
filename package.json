@@ -1,8 +1,8 @@
 {
   "name": "macrodemy",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "private": true,
   "type": "module",
   "engines": {"node": ">=20"},
-  "scripts": {"build": "node scripts/build.mjs", "test": "node tests/prototype.cjs && node tests/audio.cjs", "check": "npm run build && npm test"}
+  "scripts": {"build": "node scripts/build.mjs", "test": "node tests/prototype.cjs && node tests/audio.cjs && node tests/reference/parity.cjs && node tests/reference/paths.cjs", "check": "npm run build && npm test"}
 }

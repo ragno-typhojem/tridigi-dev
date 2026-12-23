@@ -36,7 +36,7 @@
     "from": "Economic Development Council, Chair Varga",
     "letter": "Minister, bring unemployment down to 6.7% or less by the end of the year. Do not let inflation be above 7% at the end of any quarter, and keep the budget deficit at or below 6% of GDP in every quarter.",
     "targets": {
-      "unemployment_below": 6.7,
+      "unemployment_below": 7,
       "unemployment_checked_at": "end_of_year",
       "inflation_max": 7,
       "inflation_check": "end_of_every_quarter",
@@ -87,7 +87,7 @@
     "credibility": 45,
     "approval": 55,
     "debt_pct_gdp": 60,
-    "deficit_pct_gdp": 3.5,
+    "deficit_pct_gdp": 4.6,
     "energy_costs": "high_all_year",
     "text": "inflation 8% (core 6.5%), expected inflation 6%, unemployment 7%, output gap −2.5, policy rate 9% (neutral 8.5%), Credibility 45, Approval 55, debt 60% of GDP. Energy costs stay high all year."
   },
@@ -98,7 +98,7 @@
     },
     "text": "if Public Approval falls to 25 or below, the President replaces the Minister and the chapter restarts."
   },
-  "engine_note": "engine v0.3 (22 Dec 2026; start deficit about 3.5% of GDP; Q4 unemployment at most 6.7%, inflation at most 7% and deficit at most 6% of GDP in every quarter). Doing nothing fails (unemployment 6.97%, inflation peak 7.8%). Spending +1.5 with subsidy +1 passes (unemployment 6.33%, highest deficit 5.6%, inflation peak 6.8%) and is the reference. Spending +1 with subsidy +1 (unemployment 6.47%, highest deficit 5.2%) and spending +0.5 with subsidy +1 (6.58%, 4.8%) also pass. Subsidy +1 alone fails on jobs (6.73%); spending +1 with subsidy +0.5 fails on inflation (peak 7.3%); spending +2 and a tax cut of 2 fail on inflation (peak 7.8%); spending +4 fails on inflation and the deficit (6.9%); raising the subsidy to +3 breaks the deficit limit (6.2%); cutting spending by 2 fails on jobs (7.67%).",
+  "engine_note": "Engine note: engine v0.3 (22 Dec 2026; start deficit about 4.6% of GDP; Q4 unemployment at most 6.7%, inflation at most 7% and deficit at most 6% of GDP in every quarter). Doing nothing fails (unemployment 6.97%, inflation peak 7.8%). Spending +1.5 with subsidy +1 passes (unemployment 6.33%, highest deficit 5.6%, inflation peak 6.8%) and is the reference. Spending +1 with subsidy +1 (unemployment 6.47%, highest deficit 5.2%) and spending +0.5 with subsidy +1 (6.58%, 4.8%) also pass. Subsidy +1 alone fails on jobs (6.73%); spending +1 with subsidy +0.5 fails on inflation (peak 7.3%); spending +2 and a tax cut of 2 fail on inflation (peak 7.8%); spending +4 fails on inflation and the deficit (6.9%); raising the subsidy to +3 breaks the deficit limit (6.2%); cutting spending by 2 fails on jobs (7.67%).",
   "pre_chapter_diagnostic": [
     {
       "id": "Ch3-A6-D",
@@ -252,7 +252,7 @@
       "id": "Q1",
       "title": "The first budget",
       "guided": true,
-      "situation": "Inflation 8%, unemployment 7%. Energy costs are rising and demand is weak. The deficit is about 3.5% of GDP.",
+      "situation": "Inflation 8%, unemployment 7%. Energy costs are rising and demand is weak. The deficit is about 4.6% of GDP.",
       "warning": {
         "text": "workers at Kestrel Motors will vote on a strike next quarter.",
         "shown_in": "briefing"
@@ -279,30 +279,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q1 (guided). You raise government spending by 2% of GDP (about 4 bn marks) and leave the tax rate unchanged. What happens to aggregate demand and the budget balance?",
-        "options": [
-          {
-            "id": "A",
-            "text": "Demand rises; the budget balance worsens (larger deficit)"
-          },
-          {
-            "id": "B",
-            "text": "Demand rises; the budget balance improves, because growth pays for it"
-          },
-          {
-            "id": "C",
-            "text": "Demand falls, because the government borrows money that firms would have used"
-          },
-          {
-            "id": "D",
-            "text": "Demand rises; the budget balance does not change"
-          }
-        ],
-        "correct": "A",
-        "why": "Extra spending adds directly to demand. Revenue rises a little as incomes grow, but not by the full amount, so the deficit widens. Engine v0.2: the deficit moves from about 4.5% to 5.3% of GDP in Q1.",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch3-C1-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The shock diagnosis this text used to ask is measured at the Q1 briefing by Ch3-A6-F."
+        "id": "Ch3-C1-F"
       },
       "decision": {
         "description": "government spending, income tax and targeted subsidy. The cheaper targeted option is available with the \"Targeted design\" flag from Chapter 1 (full game only; the prototype uses the standard targeted subsidy)."
@@ -388,121 +365,19 @@
       ],
       "assessment_items": [
         {
-          "id": "Ch3-A6-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Briefing",
-          "objective": "A6",
-          "objective_text": "Given a quarterly briefing dashboard, learners will diagnose the dominant macroeconomic problem (demand-pull inflation, cost-push inflation, recession, stagflation, debt stress or external pressure), correctly in at least 3 of 4 quarters of a chapter.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Briefing, Q1 (guided). Dashboard: inflation 8% (target 3%), unemployment 7% (natural rate 6%), output gap -2.5%, production costs rising, deficit 4.5% of GDP, debt 60% of GDP. What is the dominant problem?",
-          "options": [
-            "A) Stagflation driven by rising costs",
-            "B) Demand-pull inflation",
-            "C) Recession only",
-            "D) Debt stress"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: inflation is high but the gap is negative, so demand is not the driver. C: ignores the 8% inflation. D: deficit and debt are worth watching but are not the dominant problem yet.",
-          "feedback": "High inflation with high unemployment and a negative gap is stagflation. Rising costs are the source, so pure demand stimulus would make inflation worse, and pure austerity would deepen unemployment. Rule used in every A6 item: Stagflation = high inflation AND unemployment above its natural rate (negative gap); Cost-push inflation = inflation driven by costs while unemployment is still near its natural rate.",
-          "hints": "Hint: Look at inflation AND unemployment together. Which way does each point?",
-          "difficulty": "Medium"
+          "id": "Ch3-A6-F"
         },
         {
-          "id": "Ch3-C1-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Committee (quiz)",
-          "objective": "C1",
-          "objective_text": "Given changes in government spending and the tax rate, learners will predict the direction of change in aggregate demand and the budget balance, correctly for both variables in at least 4 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q1 (guided). You raise government spending by 2% of GDP (about 4 bn marks) and leave the tax rate unchanged. What happens to aggregate demand and the budget balance?",
-          "options": [
-            "A) Demand rises; the budget balance worsens (larger deficit)",
-            "B) Demand rises; the budget balance improves, because growth pays for it",
-            "C) Demand falls, because the government borrows money that firms would have used",
-            "D) Demand rises; the budget balance does not change"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: 'spending pays for itself' (only partly true through higher revenue, never fully in this model). C: full crowding-out belief. D: ignores that spending is part of the budget.",
-          "feedback": "Extra spending adds directly to demand. Revenue rises a little as incomes grow, but not by the full amount, so the deficit widens. Engine v0.2: the deficit moves from about 4.5% to 5.3% of GDP in Q1.",
-          "hints": "Hint: Spending is an outflow in the budget. Does revenue rise by the full amount?",
-          "difficulty": "Easy",
-          "notes": "Units: the fiscal panel and the engine use % of GDP (EES 5.1; baseline GDP 200 bn marks, so 1% of GDP = 2 bn marks)."
+          "id": "Ch3-C1-F"
         },
         {
-          "id": "Ch3-C2-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Briefing",
-          "objective": "C2",
-          "objective_text": "Given revenue, non-interest spending and interest payments, learners will calculate the primary and overall budget balance as a share of GDP, to within ±0.2 percentage points in at least 4 of 5 items.",
-          "bloom": "Apply",
-          "tier": "Core",
-          "item_type": "Numeric entry (2 fields)",
-          "stem": "Briefing, Q1 (guided). Metunia's budget at an annual rate: revenue 56.0 bn marks; non-interest spending 54.5 bn; interest payments 10.5 bn; GDP 200 bn. Calculate (a) the primary balance and (b) the overall balance, as % of GDP.",
-          "options": [],
-          "correct": "(a) +0.8% (exact +0.75; accept +0.6 to +1.0) (b) -4.5%",
-          "scoring": "2 fields, 0.5 pt each, within +/-0.2 pp (LDD C2)",
-          "distractor_rationale": "Diagnostic wrong answers: (a) -4.5 = included interest in the primary balance; -0.8 = sign reversed; +1.5 = forgot to divide by GDP (bn instead of %).",
-          "feedback": "Primary = revenue - non-interest spending = +1.5 bn = +0.75% of GDP: a primary SURPLUS. Overall = primary - interest = -9 bn = -4.5% of GDP, the deficit on your dashboard. The government covers its own spending; the deficit comes from interest on past debt.",
-          "hints": "Hint: The primary balance leaves out interest.",
-          "difficulty": "Easy",
-          "notes": "Matches engine v0.2 Ch3 Q1 (primary balance +0.77, interest 5.24, overall -4.46% of GDP) and the 4.5% deficit in Ch3-A6-F."
+          "id": "Ch3-C2-F"
         },
         {
-          "id": "Ch3-C5-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Decision",
-          "objective": "C5",
-          "objective_text": "Given the Chapter 3 stagflation briefing, learners will select a fiscal instrument consistent with the diagnosed source of inflation (cost-push or demand-pull), in at least 3 of 4 quarters.",
-          "bloom": "Apply",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Decision, Q1 (guided). You diagnosed stagflation caused mainly by rising energy and production costs. Which fiscal instrument fits the diagnosed source of inflation?",
-          "options": [
-            "A) A targeted subsidy that lowers firms' energy costs",
-            "B) A large rise in government spending",
-            "C) An income tax cut",
-            "D) A deep spending cut"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B/C: demand stimulus treats the unemployment symptom but adds to inflation. D: fights inflation by crushing demand and raises unemployment further, ignoring the cost source.",
-          "feedback": "Cost-push inflation is best met on the cost side. Engine v0.2: a subsidy of 1% of GDP lowers inflation by about 1 point within the year, while spending +2% of GDP lowers unemployment but keeps inflation higher. Subsidies cost money, so watch the 6% deficit limit, and keep inflation from rising above its 8% start.",
-          "hints": "Hint: Where did this inflation come from: too much spending or higher costs?",
-          "difficulty": "Medium",
-          "clash_note": "Feedback says \"keep inflation from rising above its 8% start\" (v1.1); the Chapter 3 mandate now says inflation at most 7% at the end of every quarter. Check v1.2."
+          "id": "Ch3-C5-F"
         },
         {
-          "id": "Ch3-E3-F",
-          "use": "formative",
-          "quarter": "Q1",
-          "loop_step": "Forecast",
-          "objective": "E3",
-          "objective_text": "Before submitting each quarterly decision, learners will predict the direction of change in three key indicators, correctly for at least 2 of 3 indicators in at least 3 of 4 quarters.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "Prediction grid (3 indicators)",
-          "stem": "Forecast, Q1. Before submitting spending +2% of GDP (held all year), predict how Q4 will differ from doing nothing: inflation, unemployment, deficit (Higher / Lower / Same).",
-          "options": [
-            "Higher",
-            "Lower",
-            "Same"
-          ],
-          "correct": "Inflation Higher, Unemployment Lower, Deficit Higher (engine v0.2 at Q4 vs do-nothing: inflation +0.54 pp, unemployment -0.52 pp, deficit +1.6% of GDP)",
-          "scoring": "3 parts; mastery flag if >= 2/3 (LDD E3). Logged every quarter. Scored against the engine's do-nothing run at the horizon named in the stem; a difference smaller than 0.1 pp counts as Same.",
-          "distractor_rationale": "'Inflation Lower' shows the learner sees spending only as a jobs tool.",
-          "feedback": "Extra spending raises demand: fewer unemployed, more inflation, a bigger deficit. The inflation effect is near zero in Q1 (lags) but clear by Q4. The central bank's rule also raises the rate in response.",
-          "hints": "Hint: compare with doing nothing.",
-          "difficulty": "Medium"
+          "id": "Ch3-E3-F"
         }
       ]
     },
@@ -589,30 +464,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q2. You can raise spending by 1% of GDP OR cut income taxes by 1% of GDP. Households spend about 60% of any extra income. Which raises demand more in the first round, and why?",
-        "options": [
-          {
-            "id": "A",
-            "text": "Spending, because households save part of a tax cut (marginal propensity to consume below 1)"
-          },
-          {
-            "id": "B",
-            "text": "The tax cut, because people spend their own money better"
-          },
-          {
-            "id": "C",
-            "text": "Both equally, because they cost the same"
-          },
-          {
-            "id": "D",
-            "text": "The tax cut, because lower taxes lower prices"
-          }
-        ],
-        "correct": "A",
-        "why": "Spending of 1% of GDP is demand straight away. A tax cut of the same size raises disposable income by 1% of GDP, but households spend only about 60% of it and save the rest. Engine v0.2 multipliers: spending 0.40, income tax 0.25 (a ratio of about 0.6, the same MPC).",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch3-C3-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The wage-price spiral is measured at the Q2 opening by Ch3-A5-F."
+        "id": "Ch3-C3-F"
       },
       "decision": {
         "description": "event response (mediate, make a public statement, or stay out), then the budget."
@@ -671,76 +523,13 @@
       ],
       "assessment_items": [
         {
-          "id": "Ch3-A5-F",
-          "use": "formative",
-          "quarter": "Q2",
-          "loop_step": "Opening",
-          "objective": "A5",
-          "objective_text": "Given a news event (e.g., an energy price jump, a credit boom, a tax cut), learners will differentiate whether it shifts aggregate demand or aggregate supply on an AD-AS diagram, correctly for at least 4 of 5 events.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Opening, Q2. Kestrel Motors workers strike and win a 12% wage rise; other manufacturers follow. Which curve shifts first, and which way?",
-          "options": [
-            "A) Aggregate supply shifts left",
-            "B) Aggregate demand shifts right, because workers have more money",
-            "C) Aggregate demand shifts left, because of lost output during the strike",
-            "D) Aggregate supply shifts right"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: picks the secondary income effect over the primary cost effect. C: treats lost production as a demand change. D: direction error.",
-          "feedback": "Wage rises above productivity raise firms' unit labour costs, so firms supply less at each price level: AS shifts left. This adds cost-push pressure to Chapter 3's stagflation.",
-          "hints": "Hint: Are wages a cost for firms or a purchase by households?",
-          "difficulty": "Medium"
+          "id": "Ch3-A5-F"
         },
         {
-          "id": "Ch3-C3-F",
-          "use": "formative",
-          "quarter": "Q2",
-          "loop_step": "Committee (quiz)",
-          "objective": "C3",
-          "objective_text": "Given a spending increase and a tax cut of equal size, learners will compare their effects on aggregate demand, correctly ranking the two and naming the marginal propensity to consume as the reason in at least 4 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q2. You can raise spending by 1% of GDP OR cut income taxes by 1% of GDP. Households spend about 60% of any extra income. Which raises demand more in the first round, and why?",
-          "options": [
-            "A) Spending, because households save part of a tax cut (marginal propensity to consume below 1)",
-            "B) The tax cut, because people spend their own money better",
-            "C) Both equally, because they cost the same",
-            "D) The tax cut, because lower taxes lower prices"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "C: equal cost = equal effect. B: an efficiency argument, not a demand argument. D: confuses income taxes with indirect taxes on prices.",
-          "feedback": "Spending of 1% of GDP is demand straight away. A tax cut of the same size raises disposable income by 1% of GDP, but households spend only about 60% of it and save the rest. Engine v0.2 multipliers: spending 0.40, income tax 0.25 (a ratio of about 0.6, the same MPC).",
-          "hints": "Hint: What do households do with the part of a tax cut they don't spend?",
-          "difficulty": "Medium"
+          "id": "Ch3-C3-F"
         },
         {
-          "id": "Ch3-E4-F",
-          "use": "formative",
-          "quarter": "Q2",
-          "loop_step": "Outcome",
-          "objective": "E4",
-          "objective_text": "Given a mismatch between their prediction and the actual outcome, learners will attribute the mismatch to a specific cause (transmission lag, shock, policy interaction or expectations), matching the outcome-explanation key in at least 3 of 4 cases.",
-          "bloom": "Analyze",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Outcome, Q2. You raised spending by 2% of GDP and predicted unemployment would fall about 0.6 points. It fell only 0.3, and the central bank raised its rate from 10% to 10.5%. What best explains the mismatch?",
-          "options": [
-            "A) Policy interaction: the central bank tightened in response to your stimulus",
-            "B) A shock",
-            "C) Expectations",
-            "D) The spending had no effect"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "D: all-or-nothing reasoning (a smaller effect is not 'no effect'). B/C: no shock or expectations change appears this quarter.",
-          "feedback": "The central bank follows its rule: more demand and inflation pressure -> higher rate. Higher rates partly offset your stimulus. This is why the policy mix matters in Chapter 4.",
-          "hints": "Hint: Look at the view-only monetary panel.",
-          "difficulty": "Medium"
+          "id": "Ch3-E4-F"
         }
       ]
     },
@@ -808,30 +597,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q3. With ONLY government spending, you want both lower unemployment and lower inflation in stagflation. Why can't spending alone reliably do both?",
-        "options": [
-          {
-            "id": "A",
-            "text": "More spending lowers unemployment but raises inflation; less spending does the opposite. One instrument faces a trade-off between the two targets"
-          },
-          {
-            "id": "B",
-            "text": "It can, if the spending increase is large enough"
-          },
-          {
-            "id": "C",
-            "text": "Because the deficit limit stops all spending"
-          },
-          {
-            "id": "D",
-            "text": "Because fiscal policy has no effect on inflation"
-          }
-        ],
-        "correct": "A",
-        "why": "This is the Tinbergen rule: you need at least as many independent instruments as targets. In Chapter 3 the subsidy (cost side) and spending (demand side) together can aim at both targets.",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch3-C6-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items. The spending vs tax-cut comparison is measured at the Q2 committee by Ch3-C3-F."
+        "id": "Ch3-C6-F"
       },
       "decision": {
         "description": "large, medium or small budget, then fine-tune spending, income tax and subsidy. Presets in points of GDP: large = spending +2; medium = spending +1 and subsidy +1; small = no change."
@@ -902,51 +668,10 @@
       ],
       "assessment_items": [
         {
-          "id": "Ch3-C6-F",
-          "use": "formative",
-          "quarter": "Q3",
-          "loop_step": "Committee (quiz)",
-          "objective": "C6",
-          "objective_text": "Given a scenario with two policy targets and one available instrument, learners will explain why a single instrument cannot reliably meet both targets, naming the trade-off between them.",
-          "bloom": "Understand",
-          "tier": "Core",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q3. With ONLY government spending, you want both lower unemployment and lower inflation in stagflation. Why can't spending alone reliably do both?",
-          "options": [
-            "A) More spending lowers unemployment but raises inflation; less spending does the opposite. One instrument faces a trade-off between the two targets",
-            "B) It can, if the spending increase is large enough",
-            "C) Because the deficit limit stops all spending",
-            "D) Because fiscal policy has no effect on inflation"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: 'more of the same tool solves everything'. C: the guardrail is real but is not the reason. D: denies the demand channel to inflation.",
-          "feedback": "This is the Tinbergen rule: you need at least as many independent instruments as targets. In Chapter 3 the subsidy (cost side) and spending (demand side) together can aim at both targets.",
-          "hints": "Hint: Move spending up, then down. What happens to each target each time?",
-          "difficulty": "Medium"
+          "id": "Ch3-C6-F"
         },
         {
-          "id": "Ch3-C7-F",
-          "use": "formative",
-          "quarter": "Q3",
-          "loop_step": "Opening (concept card)",
-          "objective": "C7",
-          "objective_text": "Given a public investment decision, learners will differentiate its short-run demand effect from its long-run effect on productive capacity, correctly in at least 4 of 5 items.",
-          "bloom": "Analyze",
-          "tier": "Supporting",
-          "item_type": "Sorting (4 parts)",
-          "stem": "Opening, Q3 (concept card on next year's budget). Next year's budget may include 3 bn marks for a new rail freight line. Sort each effect into Short-run demand effect or Long-run capacity effect.\n(a) Construction firms hire workers\n(b) Faster freight lowers firms' transport costs\n(c) Cement and steel orders rise\n(d) Potential output grows",
-          "options": [
-            "Short-run demand",
-            "Long-run capacity"
-          ],
-          "correct": "(a) SR (b) LR (c) SR (d) LR",
-          "scoring": "4 parts, 0.25 pt each",
-          "distractor_rationale": "Learners who put (b) under short-run see every effect of spending as a demand effect.",
-          "feedback": "Public investment adds demand while it is being built, and adds capacity after it is finished. That is why it can be less inflationary over time than other spending.",
-          "hints": "Hint: Which effects need the rail line to be FINISHED?",
-          "difficulty": "Medium",
-          "notes": "Prototype note: the Public Investment instrument unlocks in Ch5 (engine v0.2), so this item sits with the Q3 budget story card, not at a Decision the player cannot take."
+          "id": "Ch3-C7-F"
         }
       ]
     },
@@ -1007,30 +732,7 @@
         }
       },
       "question": {
-        "prompt": "Committee, Q4. Unemployment is 7% and the NAIRU is 6%, yet inflation is still 7%. What does the unemployment gap ALONE imply for inflation pressure?",
-        "options": [
-          {
-            "id": "A",
-            "text": "Downward pressure: the labour market is slack"
-          },
-          {
-            "id": "B",
-            "text": "Upward pressure: unemployment is high"
-          },
-          {
-            "id": "C",
-            "text": "No pressure: the gap is only 1 point"
-          },
-          {
-            "id": "D",
-            "text": "Upward pressure, because inflation is still high"
-          }
-        ],
-        "correct": "A",
-        "why": "Unemployment above the NAIRU slows wage growth, which pushes inflation down over time. Inflation stays high in Chapter 3 because of the cost shock, a separate force pushing the other way.",
-        "step": "committee",
-        "scored": true,
-        "note": "Item bank Ch3-B8-F (the doc cites v1.2; text from v1.1). Same item as in assessment_items."
+        "id": "Ch3-B8-F"
       },
       "decision": {
         "description": "final budget of the year: keep, reduce or end the subsidy; adjust spending and income tax."
@@ -1046,8 +748,8 @@
           }
         },
         {
-          "outcome": "unemployment_still_above_6_7",
-          "label": "Unemployment still above 6.7%",
+          "outcome": "unemployment_still_7_or_more",
+          "label": "Unemployment still 7% or more",
           "headline": "Prices steady, but jobs still scarce",
           "street_voice": {
             "speaker": "Kestrel worker",
@@ -1137,28 +839,7 @@
       },
       "assessment_items": [
         {
-          "id": "Ch3-B8-F",
-          "use": "formative",
-          "quarter": "Q4",
-          "loop_step": "Committee (quiz)",
-          "objective": "B8",
-          "objective_text": "Given an estimated NAIRU and the current unemployment rate, learners will predict the direction of inflationary pressure, correctly in at least 4 of 5 items.",
-          "bloom": "Understand",
-          "tier": "Supporting",
-          "item_type": "MCQ (single)",
-          "stem": "Committee, Q4. Unemployment is 7% and the NAIRU is 6%, yet inflation is still 7%. What does the unemployment gap ALONE imply for inflation pressure?",
-          "options": [
-            "A) Downward pressure: the labour market is slack",
-            "B) Upward pressure: unemployment is high",
-            "C) No pressure: the gap is only 1 point",
-            "D) Upward pressure, because inflation is still high"
-          ],
-          "correct": "A",
-          "scoring": "1 pt (0/1)",
-          "distractor_rationale": "B: reverses the relation. D: reads the outcome instead of the labour-market signal; inflation is high here because of cost-push, not because of the labour market.",
-          "feedback": "Unemployment above the NAIRU slows wage growth, which pushes inflation down over time. Inflation stays high in Chapter 3 because of the cost shock, a separate force pushing the other way.",
-          "hints": "Hint: Separate the labour-market force from the cost force.",
-          "difficulty": "Medium"
+          "id": "Ch3-B8-F"
         }
       ]
     }
@@ -1166,21 +847,14 @@
   "council_hearing": {
     "asked_by": "Economic Development Council, Chair Varga",
     "when": "after_Q4",
-    "source": "Macrodemy Prototype Assessment Item Bank (doc cites v1.2; texts from v1.1)",
+    "source": "Macrodemy Prototype Assessment Item Bank v1.1",
     "items": [
       {
-        "id": "Ch3-E6-F",
-        "question": "Council hearing. For each missed Chapter 3 target (unemployment below its 7.0% start by Q4; inflation not above its 8.0% start; deficit at most 6% of GDP in every quarter): (1) name the cause, (2) choose a different fiscal mix and when to start it, (3) name the mechanism, (4) name the cost you would accept and the limit you would watch.",
-        "options": [
-          "Four option banks generated from the player's own year (cause, action and timing, mechanism, cost with or without a limit to watch). Each option carries a rubric level (1-4)."
-        ],
-        "correct": "Scored against the player's own report and the reference policy run."
+        "id": "Ch3-E6-F"
       },
       {
         "id": "Ch3-B5-F",
-        "question": null,
-        "options": [],
-        "correct": null
+        "conditional": true
       }
     ]
   },
@@ -1190,136 +864,43 @@
       "pass_rule": "At least 70% on this assessment AND a Chapter Score of at least 60; neither compensates for the other (IDD 9.4).",
       "items": [
         {
-          "id": "Ch3-A5-S",
-          "question": "Each news report contains one event that shifts a curve and some extra detail. State which curve shifts FIRST (AD or AS) and in which direction.\n(a) The income tax rate is cut by 2 points; shop owners say they expect busier weekends\n(b) A targeted subsidy lowers firms' energy bills; it costs the budget 1% of GDP\n(c) Wage settlements across industry exceed productivity growth; workers celebrate higher pay\n(d) Government spending is cut by 1% of GDP; contractors lay off workers\n(e) A temporary energy price cap ends and energy prices jump; households cut other spending",
-          "options": [
-            "AD right",
-            "AD left",
-            "AS right",
-            "AS left"
-          ],
-          "correct": "(a) AD right (b) AS right (c) AS left (d) AD left (e) AS left"
+          "id": "Ch3-A5-S"
         },
         {
-          "id": "Ch3-A6-S",
-          "question": "Diagnose the dominant problem in each dashboard.\n(a) Debt 90% of GDP and rising, deficit 8%, interest bill up 30%, bond yields up 3 points, inflation 3%\n(b) Inflation 9%, unemployment 8%, output gap -2%, wage and energy costs rising\n(c) Inflation 7%, unemployment 4.2%, output gap +3%, consumer spending boom\n(d) Inflation 1%, unemployment 9% and rising, output gap -4%",
-          "options": [
-            "Demand-pull inflation",
-            "Cost-push inflation",
-            "Recession",
-            "Stagflation",
-            "Debt stress",
-            "External pressure"
-          ],
-          "correct": "(a) Debt stress (b) Stagflation (c) Demand-pull (d) Recession"
+          "id": "Ch3-A6-S"
         },
         {
-          "id": "Ch3-B8-S",
-          "question": "NAIRU = 6%. A stimulus programme changes unemployment as shown. Predict the inflation pressure AFTER the change: Upward, Downward or Neutral.\n(a) 7.0% -> 6.5%\n(b) 7.0% -> 5.5%\n(c) 6.8% -> 6.0%\n(d) 8.0% -> 7.2%\n(e) 6.2% -> 4.8%",
-          "options": [
-            "Upward",
-            "Downward",
-            "Neutral"
-          ],
-          "correct": "(a) Downward (b) Upward (c) Neutral (d) Downward (e) Upward"
+          "id": "Ch3-B8-S"
         },
         {
-          "id": "Ch3-C1-S",
-          "question": "For each change, predict aggregate demand (Up / Down / About the same) and the budget balance (Improves / Worsens / About the same).\n(a) Government spending +1% of GDP\n(b) Tax rate +2 points\n(c) Government spending -1% of GDP\n(d) Tax rate -2 points\n(e) Spending +1% of GDP AND taxes raised to collect 1% of GDP more",
-          "options": [
-            "AD: Up / Down / About the same",
-            "Budget balance: Improves / Worsens / About the same"
-          ],
-          "correct": "(a) Up, Worsens (b) Down, Improves (c) Down, Improves (d) Up, Worsens (e) Up, About the same"
+          "id": "Ch3-C1-S"
         },
         {
-          "id": "Ch3-C2-S",
-          "question": "Calculate the primary and overall balance (% of GDP, one decimal) for each case. Values in bn marks: revenue, non-interest spending, interest, GDP.\n(a) 150, 145, 9, 500\n(b) 88, 95, 5, 350\n(c) 200, 210, 14, 800\n(d) 64, 60, 6, 250\n(e) 130, 128, 10, 520",
-          "options": [],
-          "correct": "(a) +1.0, -0.8 (b) -2.0, -3.4 (c) -1.3, -3.0 (d) +1.6, -0.8 (e) +0.4, -1.5",
-          "answer_type": "numeric entry"
+          "id": "Ch3-C2-S"
         },
         {
-          "id": "Ch3-C3-S",
-          "question": "Each pair is a spending increase and a tax cut of EQUAL size. Which raises aggregate demand MORE in the first round (X, Y or Equal), and why?\n(a) X: spending +2 bn | Y: income tax cut 2 bn (MPC 0.8)\n(b) X: income tax cut 1 bn (MPC 0.9) | Y: spending +1 bn\n(c) X: spending +1.5% of GDP | Y: income tax cut 1.5% of GDP (MPC 1.0)\n(d) X: spending +3 bn | Y: income tax cut 3 bn (MPC 0.5)\n(e) X: income tax cut 2 bn (MPC 0.6) | Y: spending +2 bn",
-          "options": [
-            "Ranking: X / Y / Equal",
-            "Reason: Households save part of a tax cut (MPC below 1) / Households spend all of a tax cut (MPC = 1) / Spending is cheaper for the government / Taxes affect supply, not demand"
-          ],
-          "correct": "(a) X, MPC below 1 (b) Y, MPC below 1 (c) Equal, MPC = 1 (d) X, MPC below 1 (e) Y, MPC below 1"
+          "id": "Ch3-C3-S"
         },
         {
-          "id": "Ch3-C4-S",
-          "question": "During a downturn the deficit widened from 3.0% to 5.5% of GDP. Classify each source of the change as Automatic stabiliser or Discretionary.\n(a) Unemployment benefit payments rise as layoffs increase (+0.8 points)\n(b) The Minister approves a new road programme (+0.5 points)\n(c) Income tax receipts fall as incomes fall, tax rate unchanged (+0.6 points)\n(d) The government cuts the VAT rate (+0.4 points)\n(e) VAT receipts fall as consumption weakens, rate unchanged (+0.2 points)",
-          "options": [
-            "Automatic stabiliser",
-            "Discretionary"
-          ],
-          "correct": "(a) Automatic (b) Discretionary (c) Automatic (d) Discretionary (e) Automatic"
+          "id": "Ch3-C4-S"
         },
         {
-          "id": "Ch3-C5-S",
-          "question": "Choose the fiscal instrument that fits the source of the problem.\n(a) Inflation 8% after an energy price jump; unemployment 7%\n(b) Inflation 7%, unemployment 4.2%, consumer spending boom\n(c) Inflation 1.5%, unemployment 8.5%, demand collapsing\n(d) Inflation 6% from a public-sector wage boom and strong demand; deficit 5.8% of GDP (limit 6%)",
-          "options": [
-            "Raise spending",
-            "Cut spending / raise taxes",
-            "Targeted subsidy on costs",
-            "Cut income taxes"
-          ],
-          "correct": "(a) Targeted subsidy (b) Cut spending / raise taxes (c) Raise spending OR Cut income taxes (both fit weak demand) (d) Cut spending / raise taxes"
+          "id": "Ch3-C5-S"
         },
         {
-          "id": "Ch3-C6-S",
-          "question": "A Minister can change ONLY the income tax rate. Targets: cut the deficit from 6.5% to at most 6% of GDP AND lower unemployment from 8%. (Part 1) Choose the best explanation. (Part 2) Choose the trade-off the Minister faces.",
-          "options": [
-            "Part 1: A) Raising taxes cuts the deficit but lowers demand and raises unemployment; cutting taxes does the reverse, so one tool cannot reliably meet both targets",
-            "B) Taxes cannot affect the deficit",
-            "C) Both targets can be met by cutting taxes, because growth will close the deficit",
-            "D) The central bank must set the tax rate",
-            "Part 2: Deficit vs unemployment / Inflation vs the exchange rate / Debt vs the interest rate / Tax revenue vs the tax rate (Laffer)"
-          ],
-          "correct": "Part 1: A. Part 2: Deficit vs unemployment."
+          "id": "Ch3-C6-S"
         },
         {
-          "id": "Ch3-C7-S",
-          "question": "A government builds a new port. Sort each effect into Short-run demand or Long-run capacity.\n(a) Dock workers and engineers are hired\n(b) Exporters' shipping costs fall\n(c) A temporary rise in inflation pressure from the extra spending\n(d) The economy's potential output rises\n(e) Steel and concrete suppliers get more orders",
-          "options": [
-            "Short-run demand",
-            "Long-run capacity"
-          ],
-          "correct": "(a) SR (b) LR (c) SR (d) LR (e) SR"
+          "id": "Ch3-C7-S"
         },
         {
-          "id": "Ch3-E3-S",
-          "question": "Unfamiliar case. During an energy cost shock, a Minister introduces a targeted energy subsidy worth 1% of GDP. Compared with no subsidy (the shock hits in both cases), predict over the next year: (a) inflation (b) unemployment (c) budget deficit.",
-          "options": [
-            "Higher",
-            "Lower",
-            "Same"
-          ],
-          "correct": "(a) Lower (b) Lower (c) Higher"
+          "id": "Ch3-E3-S"
         },
         {
-          "id": "Ch3-E4-S",
-          "question": "For each case, compare the prediction with the outcome and choose the main cause of the mismatch: Transmission lag, Shock, Policy interaction or Expectations.\n(a) Predicted: spending rises in Q1 after a Q1 tax cut. Outcome: little change until Q2-Q3\n(b) Predicted: output rises after a stimulus. Outcome: output fell; a strike shut the main car plant\n(c) Predicted: demand grows 2% after a spending package. Outcome: 1%; the central bank raised rates in response\n(d) Predicted: inflation falls 2 points this year. Outcome: 0.5 points; unions expected inflation to stay high and won large wage rises",
-          "options": [
-            "Transmission lag",
-            "Shock",
-            "Policy interaction",
-            "Expectations"
-          ],
-          "correct": "(a) Transmission lag (b) Shock (c) Policy interaction (d) Expectations"
+          "id": "Ch3-E4-S"
         },
         {
-          "id": "Ch3-E6-S",
-          "question": "Unfamiliar annual report (another country, same model; the central bank follows its rule). Start of the year: unemployment 7.5%, inflation 7.0% with rising energy costs, deficit 4.4% of GDP. Mandate: unemployment 6.3% or lower by Q4; inflation at most 6.5% in every quarter; deficit at most 6% of GDP in every quarter. Minister Y raised spending by 3% of GDP in Q1 and kept it. Result: unemployment 6.0% at Q4 (met); inflation 6.7% in Q4 (MISSED); deficit 6.5% of GDP (MISSED). Formulate an alternative plan: (1) cause, (2) instruments, sizes and timing, (3) mechanism, (4) cost accepted and the limit you would watch. Optional: 3-4 sentences (instructor-scored).",
-          "options": [
-            "(1) Cause: The spending rise was too large: the extra demand pushed inflation up and widened the deficit [4] / The energy shock alone raised inflation [2] / Automatic stabilisers widened the deficit [2] / The central bank cut rates [1]",
-            "(2) Action: From Q1, a smaller spending rise (about +1.5% of GDP), or +1% of GDP with a targeted energy subsidy of 0.5-1% of GDP [4] / A targeted subsidy of 1% of GDP only [2] / Cut spending by 1% of GDP [1] / An even larger spending rise [1]",
-            "(3) Mechanism: Less extra demand keeps inflation and the deficit inside their limits while unemployment still falls; a subsidy lowers firms' costs directly [4] / The central bank will offset the extra inflation [2] / A subsidy works mainly by raising demand [2] / Spending raises output so much that revenue pays for it [1]",
-            "(4) Cost: Unemployment falls more slowly (about 6.2-6.3% instead of 6.0%); check the deficit against 6% every quarter [4] / Unemployment falls more slowly [3] / A higher deficit [2] / No cost [1]"
-          ],
-          "correct": "(1) Spending rise too large (2) Smaller spending rise, alone or with a small subsidy, from Q1 (3) Less demand pressure; subsidy on costs (4) Slower fall in unemployment, deficit watched against 6%. Engine v0.2 for this case: +1.5% -> unemployment 6.3%, inflation at most 6.3%, deficit at most 5.3%; +1% with subsidy 0.5% -> 6.3%, 5.8%, 5.2%; +1% with subsidy 1% -> 6.2%, 5.3%, 5.7%; subsidy 1% only -> unemployment 6.5% (misses the target); spending -1% -> 7.0% (misses)."
+          "id": "Ch3-E6-S"
         }
       ]
     }
@@ -1389,20 +970,13 @@
       "id": "CH3-F2",
       "title": "Bank items that still use the old 8% inflation limit are flagged",
       "change": "Ch3-C5-F and Ch3-E6-F carry a clash_note; their text is kept exactly as in the bank.",
-      "reason": "The doc's mandate says inflation at most 7% at the end of every quarter (fix K3) and, since 22 Dec, Q4 unemployment at most 6.7%.",
+      "reason": "The doc's mandate now says inflation at most 7% at the end of every quarter (fix K3, so that doing nothing fails).",
       "source": "Content doc; item bank v1.1"
     },
     {
       "id": "CH3-F3",
-      "title": "Mandate and start state follow engine v0.3",
-      "change": "mandate.targets.unemployment_below = 6.7 (was 7; the doc says 6.7% or less, so 6.7 itself passes); starting_state.deficit_pct_gdp = 3.5 (was 4.5); engine_note is the engine v0.3 text; role_text says main indicator.",
-      "reason": "Content doc changes of 22 Dec (engine v0.3).",
-      "source": "Content doc (22 Dec)"
-    },
-    {
-      "id": "CH3-F4",
       "title": "Everything after the quarter loop comes from the item bank",
-      "change": "council_hearing.items = Ch3-E6-F, then Ch3-B5-F, which is asked only if the player made the promise. Summative items from item bank v1.1. The doc's unscored recap questions and the review items it repeats are not in the JSON (same as before).",
+      "change": "council_hearing.items and chapter_review.summative_assessment.items hold only item bank v1.1 items (E6-F and the summative items).",
       "reason": "Team decision (14 Dec 2026): every question after the chapter loop must come from the item bank. The content doc's hearing and review questions are removed.",
       "source": "Team decision; item bank v1.1"
     }
@@ -1410,34 +984,29 @@
   "open_clashes": [
     {
       "id": "CH3-C1",
-      "issue": "The doc cites item bank v1.2. Ch3-B5-F (the promise item in the hearing) is not in v1.1, so its question, options and answer are null. Ask it only if the player made the promise; skip it while question is null.",
-      "decide": "Share item bank v1.2 so the text can be filled in."
+      "issue": "IDD 5.6 asks for 3-6 hearing questions, at least one about a promise; the item bank has only E6-F for this chapter, so the hearing has only E6-F.",
+      "decide": "Add hearing items (including a promise question) to the item bank, or change IDD 5.6."
     },
     {
       "id": "CH3-C2",
-      "issue": "Item bank v1.1 Ch3-A6-F stem and Ch3-C2-F feedback give the starting deficit as 4.5% of GDP; the doc and engine v0.3 now say about 3.5%.",
-      "decide": "Check whether v1.2 updated both items."
+      "issue": "IDD 9.3 still lists the Chapter 3 guardrail as \"π not above start\" (8%); the doc now says at most 7% at the end of every quarter.",
+      "decide": "Update IDD 9.3, 6.2 and 5.1 and rerun the engine tests."
     },
     {
       "id": "CH3-C3",
-      "issue": "IDD 9.3 still lists the Chapter 3 guardrail as \"π not above start\" (8%); the doc now says inflation at most 7% every quarter, Q4 unemployment at most 6.7% and deficit at most 6% every quarter (engine v0.3).",
-      "decide": "Update IDD 9.3, 6.2 and 5.1 to engine v0.3."
+      "issue": "Item bank Ch3-C5-F feedback and Ch3-E6-F stem use the 8% start as the limit.",
+      "decide": "Update both items to the 7% end-of-quarter limit."
     },
     {
       "id": "CH3-C4",
-      "issue": "Item bank Ch3-C5-F feedback and Ch3-E6-F stem use the 8% start as the limit.",
-      "decide": "Check whether v1.2 updated both items to the 7% end-of-quarter limit."
-    },
-    {
-      "id": "CH3-C5",
       "issue": "Flags \"Expected inflation anchored\", \"Deficit kept / Deficit breached\" and \"Strike settled\" are not read by any later chapter.",
       "decide": "Give each an effect or remove it."
     }
   ],
   "sources": {
-    "content": "Game Chapter Content (Google Doc, read 22 Dec 2026)",
+    "content": "Game Chapter Content (Google Doc, read 14 Dec 2026)",
     "design": "Macrodemy Integrated Design Document (read 14 Dec 2026)",
-    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV); the doc cites v1.2, which was not available",
+    "assessment": "Macrodemy Prototype Assessment Item Bank v1.1 (CSV)",
     "schema": "v2_chapter1_ceit435.json"
   }
 }

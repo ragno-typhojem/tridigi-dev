@@ -1,3 +1,5 @@
+> Archived 0.4.0 notes. See [current release](../README.md) for updated rules.
+
 # Screen review • December
 Reference file ilovepdf_merged(1).pdf contains 25 mockups and 25 title pages. This is a responsive implementation. The chapter JSON and team decisions take priority over example figures and sample choices.
 
@@ -6,7 +8,7 @@ Reference file ilovepdf_merged(1).pdf contains 25 mockups and 25 title pages. Th
 | 26 | Split main menu, resume and chapter grid. Six slots with I, III and IV available independently. |
 | 6, 4, 2, 28 | Four skippable orientation steps. Map and advisor portraits from the PDF. The quarter guide uses text steps. |
 | 29 | Diagnostic intentionally omitted per team decision. |
-| 31, 49 | Opening story cards share the mandate screen. |
+| 31, 49 | Opening story cards precede the mandate letter. |
 | 16 | Interactive year map and live ledger. |
 | 14, 47 | Owl post precedes each opening newspaper. |
 | 45 | Four indicator charts, history selector and model tabs. |
@@ -20,4 +22,4 @@ Reference file ilovepdf_merged(1).pdf contains 25 mockups and 25 title pages. Th
 | 10 | Twelve achievements calculated from completed runs. Three reused medal designs. |
 | 18 | Searchable concept library in a dialog. Cards are all available for study rather than gated. |
 
-Artwork in src/art was cropped from the team PDF pages 4, 12, 14, 26, 35 and 41. Audio is synthesized in the browser. Automated audio tests validate scheduling and mute behaviour only. Engine reference parity and the full external functional checklist remain unverified.
+Artwork in src/art was cropped from the team PDF pages 4, 12, 14, 26, 35 and 41. Audio is synthesized in the browser. Automated audio tests validate scheduling and mute behaviour only. See team-review.md for engine comparisons and outstanding checks.

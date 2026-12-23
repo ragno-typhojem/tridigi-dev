@@ -18,7 +18,7 @@ for(const name of ['chapter-three','chapter-four','cards','orientation','items']
 }
 await mkdir(output('assets/'),{recursive:true});
 await cp(source('art'),output('assets/art'),{recursive:true});
-const assets=['edition.css','edition.js','base.css','game.css','content.js','art.js','chapter.js','atlas.js','systems.js','assessment.js','storage.js','engine.js','feedback.js','learning.js','feedback.css','game.js'];
+const assets=['layout.js','classic.css','edition.css','edition.js','experience.js','practice.js','base.css','game.css','content.js','art.js','chapter.js','atlas.js','systems.js','assessment.js','storage.js','engine.js','feedback.js','learning.js','feedback.css','game.js'];
 await Promise.all([
   copyFile(new URL('index.html',root),output('index.html')),
   ...assets.map(name=>copyFile(source(name),output('assets/'+name))),

@@ -1,7 +1,7 @@
 function showHistory() {
  $('dialog-title').textContent='Progress & reports';
- $('dialog-body').innerHTML=`<ul>${profile.history.map(h=>`<li>${content[h.chapter].title} · ${h.score}/100 · assessment ${h.assessment}% · Learning ${h.learning??'—'}%
- ${h.rounds?`<details><summary>Review decisions · ${escapeHTML(h.version)}</summary>${h.rounds.map((x,i)=>`<p>Q${i+1} · ${escapeHTML(x.headline)}<br>${chapterTools[h.chapter].map(k=>fields.find(f=>f[0]===k)[1]+' '+Number(x.policy[k]).toFixed(2)).join(' · ')}<br>Inflation ${pct(x.e.inf)} · Jobs (unemployment) ${pct(x.e.jobs)}<br>${escapeHTML(x.causes.join(' '))}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>`;
+ $('dialog-body').innerHTML=`<ul>${profile.history.map(h=>`<li>${content[h.chapter].title} · ${h.score}/100 · assessment ${h.assessment}% · Learning ${h.learning??'—'}% · ${Object.keys(h.practice||{}).length} practice cases
+ ${h.rounds?`<details><summary>Review decisions · ${escapeHTML(h.version)}</summary>${h.rounds.map((x,i)=>`<p>Q${i+1} · ${escapeHTML(x.headline)}<br>${chapterTools[h.chapter].map(k=>fields.find(f=>f[0]===k)[1]+' '+Number(x.policy[k]??(k==='rr'?10:0)).toFixed(2)).join(' · ')}<br>Inflation ${pct(x.e.inf)} · Jobs (unemployment) ${pct(x.e.jobs)}<br>${escapeHTML(x.causes.join(' '))}</p>`).join('')}</details>`:''}</li>`).join('')}</ul>`;
  $('reference').showModal();
 }
 function showEdition(h) {
@@ -36,8 +36,8 @@ function briefScreen() {
  const advice=entry().dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Check the mandate against the latest indicators.';
  return `<p class="lede">Read the evidence before you decide.</p>${advisor(r,advice)}
  <div class="lens-tabs" role="group" aria-label="Briefing lenses">${[['indicators','Indicator graphs'],...Object.entries(lenses).map(([key,val])=>[key,val[0]])].map(([key,label])=>`<button type="button" data-action="lens" data-value="${key}" aria-pressed="${key===briefLens}">${label}</button>`).join('')}</div>
- <div class="lens-page">${briefLens==='indicators'?tinyCharts(r,['inf','jobs','gdp','y'])+chartPanel():curve(briefLens)}</div>
- ${actions(primary('On to the Observatory','advance'))}`;
+ <div class="lens-page">${briefLens==='indicators'?tinyCharts(r,['inf','jobs','gdp','y'])+'<details><summary>Indicator detail</summary>'+chartPanel()+'</details>':curve(briefLens)}</div>
+ ${actions(primary('Go to forecast','advance'))}`;
 }
 function projectYear(r,hold=false) {
  let e=r.e;
@@ -51,6 +51,6 @@ function projectYear(r,hold=false) {
 }
 function showCrisis() {
  $('dialog-title').textContent='Extra edition · The Metunia Ledger';
- $('dialog-body').innerHTML=`<div class="dispatch"><div class="paper-rule">EXTRA <span>QUARTER 3</span></div><h2>Energy prices soar</h2><p>World energy prices rose 40%. Finance Minister Jean is asking how Metunia should cushion the blow to households.</p>${sceneArt('market','dispatch-scene')}</div>`;
+ $('dialog-body').innerHTML=run().chapter===4?`<div class="dispatch"><div class="paper-rule">EXTRA · THE VALDORA HERALD</div><h2>Investors rush to sell the mark</h2><p>Importers face higher costs. Selling reserves can slow the fall, but reduces the buffer available for imports. ${run().e.coordinated?'Your summit agreement makes a swap line available.':'No swap line was agreed at the summit.'}</p>${sceneArt('port','dispatch-scene')}</div>`:`<div class="dispatch"><div class="paper-rule">EXTRA <span>QUARTER 3</span></div><h2>Energy prices soar</h2><p>World energy prices rose 40%. Finance Minister Jean is asking how Metunia should cushion the blow to households.</p>${sceneArt('market','dispatch-scene')}</div>`;
  $('reference').showModal();
 }

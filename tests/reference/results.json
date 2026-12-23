@@ -1,0 +1,1032 @@
+[
+ {
+  "id": "F01",
+  "cat": "Functional",
+  "obj": "-",
+  "purpose": "Steady state: no drift when nothing happens",
+  "input": "Baseline, neutral policy, no events, 40 quarters, Ch1/3/4 configs",
+  "expected": "All variables stay at baseline (|change| < 0.01); MSI 100",
+  "actual": "Ch1 max drift 0.0000 MSI 100.0; Ch3 max drift 0.0000 MSI 100.0; Ch4 max drift 0.0000 MSI 100.0",
+  "status": "PASS"
+ },
+ {
+  "id": "F02",
+  "cat": "Functional",
+  "obj": "-",
+  "purpose": "Lag queue weights each sum to 1 (spec T5)",
+  "input": "All queues in W",
+  "expected": "Every queue sums to 1.000",
+  "actual": "fc 1.00, G 1.00, Inc 1.00, Tr 1.00, Corp 1.00, Sub 1.00, PI 1.00, PIcap 1.00",
+  "status": "PASS"
+ },
+ {
+  "id": "F03",
+  "cat": "Functional",
+  "obj": "E4",
+  "purpose": "Determinism: same inputs give the same outputs (needed for replay and counterfactuals)",
+  "input": "Ch4 reference policy run twice",
+  "expected": "Identical states, bit for bit",
+  "actual": "identical",
+  "status": "PASS"
+ },
+ {
+  "id": "F04",
+  "cat": "Functional",
+  "obj": "-",
+  "purpose": "Purity: step() does not change the state passed in",
+  "input": "step(Ch1 start, i=12)",
+  "expected": "Input state unchanged",
+  "actual": "unchanged",
+  "status": "PASS"
+ },
+ {
+  "id": "F05",
+  "cat": "Functional",
+  "obj": "-",
+  "purpose": "Replay: a stored chapter record reproduces the chapter exactly (spec 8.4)",
+  "input": "Record decisions of Ch1 reference run, replay them from the start state",
+  "expected": "Same states to 1e-12",
+  "actual": "max diff 0.0e+00",
+  "status": "PASS"
+ },
+ {
+  "id": "D01",
+  "cat": "Directional",
+  "obj": "B1",
+  "purpose": "A rate hike lowers output and inflation and raises unemployment (spec T2)",
+  "input": "Baseline Ch1, i 6 -> 7 for 4 quarters then back to 6; compare with no change over 12 quarters",
+  "expected": "y min < 0; u max > 0; core inflation falls by Q8",
+  "actual": "y trough -0.86 (Q5); u peak +0.30 (Q6); core pi Q8 -0.54",
+  "status": "PASS"
+ },
+ {
+  "id": "D02",
+  "cat": "Directional",
+  "obj": "B2",
+  "purpose": "Lags: output reacts before inflation, so immediate and lagged effects can be told apart",
+  "input": "Same run as D01",
+  "expected": "Output trough comes at least 2 quarters before the core inflation trough",
+  "actual": "output trough Q5, core inflation trough Q8",
+  "status": "PASS"
+ },
+ {
+  "id": "D03",
+  "cat": "Directional",
+  "obj": "A7",
+  "purpose": "Okun's law: a falling output gap raises unemployment",
+  "input": "Same run as D01, quarters 2-8",
+  "expected": "Sign of du is opposite to the sign of y deviation in every quarter where |dy| > 0.05",
+  "actual": "11 of 11 quarters have opposite signs",
+  "status": "PASS"
+ },
+ {
+  "id": "D04",
+  "cat": "Directional",
+  "obj": "B7, B8",
+  "purpose": "Phillips curve: unemployment above u* lowers core inflation (movement along); higher expectations raise it at the same gap (shift)",
+  "input": "Baseline Ch1: (a) y = -2 for one quarter; (b) pie = 4 instead of 3, y = 0",
+  "expected": "(a) core pi falls; (b) core pi rises with no change in y",
+  "actual": "(a) core pi 2.40 (b) core pi 3.30",
+  "status": "PASS"
+ },
+ {
+  "id": "D05",
+  "cat": "Directional",
+  "obj": "B5",
+  "purpose": "A hawkish statement with kept tight guidance lowers expected inflation and raises Credibility, at the same rate path",
+  "input": "Ch1 start, i to 12 by +1/q; run A neutral, run B hawkish + tight guidance; 4 quarters",
+  "expected": "B has lower pie in every quarter and higher Cred at Q4",
+  "actual": "pie Q4 7.01 vs 8.02; Cred Q4 50.4 vs 45.3",
+  "status": "PASS"
+ },
+ {
+  "id": "D06",
+  "cat": "Directional",
+  "obj": "B5",
+  "purpose": "Breaking forward guidance costs Credibility",
+  "input": "Ch1 start: Q1 tight guidance at 11%; Q2 either hold 11 (kept) or cut to 10 (broken)",
+  "expected": "Cred after Q2 lower when the promise is broken",
+  "actual": "Cred kept 45.67, broken 41.46 (C = 1 vs -1)",
+  "status": "PASS"
+ },
+ {
+  "id": "D07",
+  "cat": "Directional",
+  "obj": "B6",
+  "purpose": "Higher Credibility makes disinflation cheaper in unemployment (spec D20)",
+  "input": "pi = pie = 9, i = 12, Credibility frozen at 80/60/40/20, Taylor-type rule, until pi <= 5",
+  "expected": "Cumulative unemployment above u* rises as Credibility falls",
+  "actual": "Cred 80: 4 q, u-cost 2.08; Cred 60: 5 q, u-cost 2.77; Cred 40: 6 q, u-cost 3.40; Cred 20: 9 q, u-cost 5.89",
+  "status": "PASS"
+ },
+ {
+  "id": "D08",
+  "cat": "Directional",
+  "obj": "B4, E3",
+  "purpose": "Stop-go policy is worse than steady policy (spec D23)",
+  "input": "Baseline Ch1, 16 quarters: i alternates 8/6 vs i held at 7",
+  "expected": "Stop-go has lower average MSI and lower final Credibility",
+  "actual": "MSI 81.5 vs 82.6; Cred 54.8 vs 57.9",
+  "status": "PASS"
+ },
+ {
+  "id": "D09",
+  "cat": "Directional",
+  "obj": "A5",
+  "purpose": "A supply shock raises inflation and lowers output (spec T6/D19)",
+  "input": "Baseline Ch1, s = 3 in Q1-Q2",
+  "expected": "pi up and y down in Q1 and Q2",
+  "actual": "pi +3.00 +3.77; y -0.45 -0.72",
+  "status": "PASS"
+ },
+ {
+  "id": "D10",
+  "cat": "Directional",
+  "obj": "A5",
+  "purpose": "A demand shock raises output and (later) inflation",
+  "input": "Baseline Ch1, ed = +1 in Q1-Q2",
+  "expected": "y up in Q1; core pi up by Q4",
+  "actual": "y Q1 +1.00; core pi Q4 +0.67",
+  "status": "PASS"
+ },
+ {
+  "id": "D11",
+  "cat": "Directional",
+  "obj": "C1",
+  "purpose": "Higher government spending raises output and worsens the budget balance and debt (spec T4)",
+  "input": "Baseline Ch3, G +1 permanent, 12 quarters",
+  "expected": "y up; overall balance down; debt up",
+  "actual": "y +1.10; balance -0.62; debt +0.64 (Q12)",
+  "status": "PASS"
+ },
+ {
+  "id": "D12",
+  "cat": "Directional",
+  "obj": "C3",
+  "purpose": "A spending rise moves demand more than a tax cut of equal size (MPC < 1)",
+  "input": "Baseline Ch3: G +1 vs income tax -1, 12 quarters",
+  "expected": "Output effect of G larger in every quarter",
+  "actual": "Q4 0.74 vs 0.43; Q12 1.10 vs 0.71",
+  "status": "PASS"
+ },
+ {
+  "id": "D13",
+  "cat": "Directional",
+  "obj": "C4",
+  "purpose": "Automatic stabilizers: a recession worsens the budget balance with no policy change",
+  "input": "Baseline Ch3, demand slump ed = -1 in Q1-Q2, no decisions",
+  "expected": "Primary balance falls while y < 0",
+  "actual": "y [-1.0, -1.6, -0.96, -0.59]; PB [-0.34, -0.56, -0.37, -0.24]",
+  "status": "PASS"
+ },
+ {
+  "id": "D14",
+  "cat": "Directional",
+  "obj": "C5",
+  "purpose": "An energy subsidy lowers measured inflation at once but costs the budget; removing it raises prices at once",
+  "input": "Baseline Ch3: subsidy +1 in Q1-Q4, 0 from Q5",
+  "expected": "pi falls in Q1; balance worse in Q1-Q4; pi jumps up in Q5",
+  "actual": "pi Q1 -1.00; balance Q4 -1.06; pi Q4 1.41 -> Q5 2.27",
+  "status": "PASS"
+ },
+ {
+  "id": "D15",
+  "cat": "Directional",
+  "obj": "C6",
+  "purpose": "One instrument, two targets: spending lowers unemployment but raises inflation and the deficit in Ch3",
+  "input": "Ch3 script: spending +2 vs no action",
+  "expected": "u lower AND (pi higher or deficit higher) at Q4",
+  "actual": "u 6.31 vs 6.83; pi 7.77 vs 7.22; deficit 6.22 vs 4.64",
+  "status": "PASS"
+ },
+ {
+  "id": "D16",
+  "cat": "Directional",
+  "obj": "C7",
+  "purpose": "Public investment: demand effect now, capacity effect later",
+  "input": "Baseline Ch3 with PI +1 forced, 12 quarters",
+  "expected": "y up in Q1; potential growth unchanged in Q1-Q3, higher from Q4",
+  "actual": "y Q1 +0.17; gpot Q1-3 [0.0, 0.0, 0.0], Q4 +0.008, Q12 +0.150",
+  "status": "PASS"
+ },
+ {
+  "id": "D17",
+  "cat": "Directional",
+  "obj": "D2",
+  "purpose": "A depreciation raises inflation now and net exports later",
+  "input": "Ch4 baseline: risk-off RA = 3 in Q1 vs none, 8 quarters",
+  "expected": "Depreciation in Q1; headline pi up in Q1; net exports up by Q4",
+  "actual": "depreciation Q1 +9.00; pi Q1 +3.24; NX Q2-Q4 [-0.14, 0.12, 0.47]",
+  "status": "PASS"
+ },
+ {
+  "id": "D18",
+  "cat": "Directional",
+  "obj": "D3",
+  "purpose": "A foreign rate rise causes capital outflow and depreciation",
+  "input": "Ch4 baseline: foreign rate 3.5 -> 5.0 from Q1",
+  "expected": "Capital flow K down; depreciation up in Q1",
+  "actual": "K -0.60; depreciation +1.80",
+  "status": "PASS"
+ },
+ {
+  "id": "D19",
+  "cat": "Directional",
+  "obj": "D3, D4",
+  "purpose": "A domestic rate hike attracts capital and appreciates the currency (spec T3)",
+  "input": "Ch4 baseline: i 6 -> 7 for 4 quarters",
+  "expected": "eh lower than baseline in Q1; headline pi lower in Q1",
+  "actual": "depreciation -1.20; pi -0.43",
+  "status": "PASS"
+ },
+ {
+  "id": "D20",
+  "cat": "Directional",
+  "obj": "D4",
+  "purpose": "FX intervention vs rate hike: each has a visible cost (reserves vs growth)",
+  "input": "Ch4 script: \"FX sales 4 bn/q\" vs \"hike to 8\"",
+  "expected": "FX run ends with lower reserves; hike run has lower Q4 output gap",
+  "actual": "reserves 20.8 vs 37.1 bn; y Q4 -1.70 vs -1.26",
+  "status": "PASS"
+ },
+ {
+  "id": "D21",
+  "cat": "Directional",
+  "obj": "D4",
+  "purpose": "A risk-off shock lowers output on impact (spec D25)",
+  "input": "Ch4 baseline, RA = 3 in Q1",
+  "expected": "y below baseline in Q1",
+  "actual": "y -1.27",
+  "status": "PASS"
+ },
+ {
+  "id": "D22",
+  "cat": "Directional",
+  "obj": "B2, E3",
+  "purpose": "A Q1 rate decision changes Q4 inflation inside Chapter 1 (spec D22)",
+  "input": "Ch1 script: \"hike to 12, hawkish\" vs \"cut to 8, dovish\"",
+  "expected": "Q4 inflation lower after the hike, by at least 1 point",
+  "actual": "Q4 pi 12.53 vs 14.00",
+  "status": "PASS"
+ },
+ {
+  "id": "D23",
+  "cat": "Directional",
+  "obj": "A6",
+  "purpose": "Recovery from a recession raises the output score (spec D21)",
+  "input": "Ch1 config: y = -3, u = 7.2, no decisions, 6 quarters",
+  "expected": "Output score rises every quarter while the gap closes",
+  "actual": "output score [50, 65, 73, 77, 79, 80]",
+  "status": "PASS"
+ },
+ {
+  "id": "D24",
+  "cat": "Directional",
+  "obj": "E1, E2",
+  "purpose": "Policy mix: a hike with a spending cut is complementary; a hike with a spending rise is conflicting",
+  "input": "Ch4 baseline: i 6 -> 8 with G -1 vs with G +1, 4 quarters",
+  "expected": "Output gap lower and inflation lower with the complementary mix",
+  "actual": "y -2.34 vs -0.81; pi 0.46 vs 1.15",
+  "status": "PASS"
+ },
+ {
+  "id": "D25",
+  "cat": "Directional",
+  "obj": "B4",
+  "purpose": "Cutting rates under political pressure while inflation is high costs Credibility (Pen rule)",
+  "input": "Ch1 start with Discontent 65; cut 10 -> 9 vs hold 10",
+  "expected": "Pen = 1 and Cred lower after the cut",
+  "actual": "Pen 1; Cred 44.50 vs 46.00",
+  "status": "PASS"
+ },
+ {
+  "id": "D26",
+  "cat": "Directional",
+  "obj": "-",
+  "purpose": "Discontent rises with unemployment and inflation; Approval follows Discontent",
+  "input": "Baseline Ch1: y = -3 for 8 quarters (via demand shock)",
+  "expected": "Disc up; Approval down by Q8",
+  "actual": "Disc +5.4; Approval -4.9",
+  "status": "PASS"
+ },
+ {
+  "id": "C11",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"hold 10\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (proj pi 8.4, max u 5.6)",
+  "status": "PASS"
+ },
+ {
+  "id": "C12",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"hike to 12, hawkish\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission pass (proj pi 5.2, max u 7.0)",
+  "status": "PASS"
+ },
+ {
+  "id": "C13",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"hike to 14\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission fail (proj pi 4.6, max u 7.7)",
+  "status": "FAIL"
+ },
+ {
+  "id": "C14",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"hike to 18 (overtightening)\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (proj pi 4.2, max u 8.0)",
+  "status": "PASS"
+ },
+ {
+  "id": "C15",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"cut to 8, dovish (mistake)\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (proj pi 10.3, max u 4.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C16",
+  "cat": "Chapter",
+  "obj": "B3, A6",
+  "purpose": "Ch1 strategy \"stop-go 12/10 (mistake)\" gets the verdict written in spec 9.4",
+  "input": "Ch1 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (proj pi 7.7, max u 5.9)",
+  "status": "PASS"
+ },
+ {
+  "id": "C31",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"no action\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission pass (u Q4 6.8, deficit Q4 4.6, max pi 7.8)",
+  "status": "FAIL"
+ },
+ {
+  "id": "C32",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"spending +2\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (u Q4 6.3, deficit Q4 6.2, max pi 7.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C33",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"income tax -2\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (u Q4 6.5, deficit Q4 6.4, max pi 7.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C34",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"subsidy +1\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission pass (u Q4 6.6, deficit Q4 5.3, max pi 6.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C35",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"spending +1 and subsidy +1\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission fail (u Q4 6.3, deficit Q4 6.1, max pi 6.8)",
+  "status": "FAIL"
+ },
+ {
+  "id": "C36",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"spending +4 (mistake)\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (u Q4 5.9, deficit Q4 7.9, max pi 8.2)",
+  "status": "PASS"
+ },
+ {
+  "id": "C37",
+  "cat": "Chapter",
+  "obj": "C5, C6",
+  "purpose": "Ch3 strategy \"austerity -2 (mistake)\" gets the verdict written in spec 9.4",
+  "input": "Ch3 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (u Q4 7.5, deficit Q4 3.4, max pi 7.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C41",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"no action\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (pi Q4 9.4, proj pi 5.2, min cover 9.0)",
+  "status": "PASS"
+ },
+ {
+  "id": "C42",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"hike to 8\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (pi Q4 7.2, proj pi 0.7, min cover 8.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "C43",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"hike to 10 (overtightening)\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission pass (pi Q4 5.4, proj pi -2.0, min cover 8.8)",
+  "status": "FAIL"
+ },
+ {
+  "id": "C44",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"FX sales 4 bn/q\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission pass (pi Q4 4.3, proj pi 4.2, min cover 5.0)",
+  "status": "PASS"
+ },
+ {
+  "id": "C45",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"hike to 8 + FX 2 bn/q\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission pass (pi Q4 4.7, proj pi 0.6, min cover 7.1)",
+  "status": "PASS"
+ },
+ {
+  "id": "C46",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"FX 3 bn/q + cut to 5 (mistake)\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission fail",
+  "actual": "mission fail (pi Q4 6.6, proj pi 6.2, min cover 6.5)",
+  "status": "PASS"
+ },
+ {
+  "id": "C47",
+  "cat": "Chapter",
+  "obj": "D4, E1",
+  "purpose": "Ch4 strategy \"hike to 8 + FX 2 + spending -1\" gets the verdict written in spec 9.4",
+  "input": "Ch4 script, 4 quarters + 4-quarter projection; mission rule of spec 7.3",
+  "expected": "mission pass",
+  "actual": "mission pass (pi Q4 4.3, proj pi -0.7, min cover 7.1)",
+  "status": "PASS"
+ },
+ {
+  "id": "S01",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Baseline MSI is 100 and annual weights sum to 1",
+  "input": "Baseline Ch1/3/4, 4 quarters",
+  "expected": "MSI 100; weights .20+.20+.25+.35 = 1",
+  "actual": "annual MSI 100 in all three; weights sum 1.00",
+  "status": "PASS"
+ },
+ {
+  "id": "S02",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Chapter score stays in 0-100 for every scripted strategy",
+  "input": "All strategies of Ch1/3/4",
+  "expected": "0 <= score <= 100",
+  "actual": "min 11.8, max 89.2",
+  "status": "PASS"
+ },
+ {
+  "id": "S03",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "The reference policy passes the score threshold in every chapter",
+  "input": "Reference strategy per chapter",
+  "expected": "score >= 60",
+  "actual": "Ch1 78.2, Ch3 89.2, Ch4 88.7",
+  "status": "PASS"
+ },
+ {
+  "id": "S04",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Doing nothing fails the score threshold in every chapter",
+  "input": "Do-nothing strategy per chapter",
+  "expected": "score < 60",
+  "actual": "Ch1 15.6, Ch3 23.4, Ch4 27.2",
+  "status": "PASS"
+ },
+ {
+  "id": "S05",
+  "cat": "Scoring",
+  "obj": "B3, C5, D4",
+  "purpose": "Every common mistake fails the score threshold",
+  "input": "Strategies marked (mistake) or (overtightening)",
+  "expected": "score < 60 for each",
+  "actual": "Ch1 hike to 18 60.1; Ch1 cut to 8, dovish 11.8; Ch1 stop-go 12/10 30.5; Ch3 spending +4 85.9; Ch3 austerity -2 19.2; Ch4 hike to 10 82.7; Ch4 FX 3 bn/q + cut to 5 49.0",
+  "status": "FAIL"
+ },
+ {
+  "id": "S06",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Score verdict agrees with mission verdict (score >= 60 exactly when the mission passes)",
+  "input": "All strategies of Ch1/3/4",
+  "expected": "No disagreements",
+  "actual": "10 disagreements: Ch1 hike to 14 (score 63.4, mission fail); Ch1 hike to 18 (score 60.1, mission fail); Ch3 no action (score 23.4, mission pass); Ch3 spending +2 (score 86.7, mission fail); Ch3 income tax -2 (score 65.3, mission fail); Ch3 subsidy +1 (score 55.5, mission pass); Ch3 spending +1 and subsidy +1 (score 89.2, mission fail); Ch3 spending +4 (score 85.9, mission fail); Ch3 subsidy to +3 (score 81.6, mission fail); Ch4 hike to 8 (score 67.4, mission fail)",
+  "status": "FAIL"
+ },
+ {
+  "id": "S07",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Within a chapter, every mission-passing strategy outscores every failing one",
+  "input": "All strategies of Ch1/3/4",
+  "expected": "min(score of passes) > max(score of fails) in each chapter",
+  "actual": "Ch1 min pass 78.2 / max fail 63.4; Ch3 min pass 23.4 / max fail 89.2; Ch4 min pass 69.8 / max fail 67.4",
+  "status": "FAIL"
+ },
+ {
+  "id": "S08",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Overtightening scores below the reference policy",
+  "input": "Ch1 \"hike to 18\", Ch4 \"hike to 10\"",
+  "expected": "score < reference score",
+  "actual": "Ch1 60.1 vs 78.2; Ch4 82.7 vs 88.7",
+  "status": "PASS"
+ },
+ {
+  "id": "S09",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Annual MSI does not rank a mistake above the reference policy",
+  "input": "Mistake strategies vs reference, annual MSI",
+  "expected": "MSI(mistake) < MSI(reference)",
+  "actual": "all mistakes below reference",
+  "status": "PASS"
+ },
+ {
+  "id": "S10",
+  "cat": "Scoring",
+  "obj": "C5",
+  "purpose": "No exploit: pushing the energy subsidy to its maximum is not the best Ch3 strategy",
+  "input": "Ch3 \"subsidy to +3\" vs reference",
+  "expected": "score below reference AND mission fails",
+  "actual": "score 81.6 vs ref 89.2; mission fail (u Q4 6.4, deficit Q4 7.1, max pi 6.8)",
+  "status": "PASS"
+ },
+ {
+  "id": "S11",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Trajectory score is well defined: do-nothing and reference differ by at least 0.5 on the main target",
+  "input": "x_none - x_ref at Q4 and projected Q8, each chapter",
+  "expected": "|difference| >= 0.5 (otherwise G is hypersensitive)",
+  "actual": "Ch1 Q4 1.11, proj 3.20; Ch3 Q4 0.49, proj 0.49; Ch4 Q4 4.71, proj 4.60",
+  "status": "FAIL"
+ },
+ {
+  "id": "S12",
+  "cat": "Scoring",
+  "obj": "-",
+  "purpose": "Score threshold is robust to the proposed weights (.40/.35/.25 moved by +-0.10)",
+  "input": "Reference and do-nothing, 6 alternative weight sets",
+  "expected": "Reference >= 60 and do-nothing < 60 under every weight set",
+  "actual": "0 flips",
+  "status": "PASS"
+ },
+ {
+  "id": "E01",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Rate request above the limit is held to +2 points per quarter and 50% max",
+  "input": "Ch1 start i = 10, request 60",
+  "expected": "i = 12 after one step; never above 50 over 24 quarters",
+  "actual": "Q1 12.00, max 50.00",
+  "status": "PASS"
+ },
+ {
+  "id": "E02",
+  "cat": "Edge",
+  "obj": "B10",
+  "purpose": "Negative rate request stops at 0%",
+  "input": "Ch1 start, request -5 for 8 quarters",
+  "expected": "i never below 0",
+  "actual": "min i 0.00",
+  "status": "PASS"
+ },
+ {
+  "id": "E03",
+  "cat": "Edge",
+  "obj": "B10",
+  "purpose": "Zero lower bound in a deep recession: no crash, all values in bounds",
+  "input": "Ch1 config y = -6, pi = 0.5, i = 1; rate 0 and demand slump ed = -1 for 24 quarters",
+  "expected": "All variables finite and inside spec 5.6 bounds",
+  "actual": "min y -3.11, min pi -1.09",
+  "status": "PASS"
+ },
+ {
+  "id": "E04",
+  "cat": "Edge",
+  "obj": "D4",
+  "purpose": "FX sale request above 4 bn is capped at 4 bn",
+  "input": "Ch4 start, request S = 10",
+  "expected": "Reserves fall by at most 4 bn plus growth drift",
+  "actual": "reserve loss 4.00 bn",
+  "status": "PASS"
+ },
+ {
+  "id": "E05",
+  "cat": "Edge",
+  "obj": "D4",
+  "purpose": "Maximum FX sales every quarter cannot take import cover below 3 months (spec D24)",
+  "input": "Ch4 start, S = 4 for 16 quarters",
+  "expected": "min cover >= 3.0",
+  "actual": "min cover 3.04, min reserves 13.9 bn",
+  "status": "PASS"
+ },
+ {
+  "id": "E06",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Output gap, inflation and debt hit their bounds without breaking (B1, B3 style runs)",
+  "input": "Ch4 config 24 q: (a) rate 50; (b) G +5, Inc -5 forced; (c) G -5, Inc +5 forced",
+  "expected": "All variables finite and inside bounds",
+  "actual": "rate 50: y [-8.0, 0.3], pi max 3.5, debt max 172.5; G+5 Inc-5: y [1.4, 6.5], pi max 22.2, debt max 74.6; G-5 Inc+5: y [-8.0, -1.1], pi max 4.4, debt max 55.0",
+  "status": "PASS"
+ },
+ {
+  "id": "E07",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Random play (fuzz): 600 seeded random decision sequences never produce NaN or out-of-bounds values",
+  "input": "Seed 435; Ch1/3/4; 12 quarters; random rate, fiscal, FX, stance, guidance within the spec ranges",
+  "expected": "0 violations",
+  "actual": "600 runs, 0 violations",
+  "status": "PASS"
+ },
+ {
+  "id": "E08",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Game over is reached only by sustained extreme play (spec 5.6, 9.3)",
+  "input": "Game-over rule (Cred <= 25, Approval <= 25, debt >= 150) on all scripted strategies and on 24-quarter extremes",
+  "expected": "No scripted strategy ends the game; at least one extreme run does",
+  "actual": "scripted game overs: 0; extremes: rate 0 in Ch1 survives, rate 50 in Ch4 Q24, G+5 Inc-5 in Ch3 survives",
+  "status": "PASS"
+ },
+ {
+  "id": "E09",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Reversing a hike cancels its pending effect",
+  "input": "Baseline Ch1: i 6 -> 8 in Q1, back to 6 in Q2, 10 quarters",
+  "expected": "Effective funding cost back to 6.00 by Q7",
+  "actual": "fcE path [6.2, 6.6, 6.6, 6.4, 6.2, 6.0, 6.0]",
+  "status": "PASS"
+ },
+ {
+  "id": "E10",
+  "cat": "Edge",
+  "obj": "-",
+  "purpose": "Inflation floor and debt floor hold under an extreme subsidy",
+  "input": "Baseline Ch3: subsidy +3 forced for 24 quarters",
+  "expected": "pi >= -2; debt >= 0",
+  "actual": "min pi -2.00; max debt 91.4",
+  "status": "PASS"
+ },
+ {
+  "id": "V01",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Rate not on the 25 bp grid is rejected (RATE_STEP)",
+  "input": "Ch1, request i = 10.1",
+  "expected": "error RATE_STEP, no state change",
+  "actual": "reference engine accepts 10.1 and steps",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V02",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Spending or income tax beyond +-5 points, or more than +-2 per turn, is rejected",
+  "input": "Ch3, request G = +10",
+  "expected": "error, no state change",
+  "actual": "reference engine accepts G = +10",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V03",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Subsidy outside 0 to +3, or more than +-1 per turn, is rejected",
+  "input": "Ch3, request Sub = -1 and Sub = +3 in one turn",
+  "expected": "error, no state change",
+  "actual": "reference engine accepts both",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V04",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Instrument not active in the chapter is rejected (INACTIVE_INSTRUMENT)",
+  "input": "Ch1, request G = +1",
+  "expected": "error INACTIVE_INSTRUMENT",
+  "actual": "reference engine ignores it silently (no effect, no error)",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V05",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "FX sale that would breach the floor returns FX_FLOOR",
+  "input": "Ch4 at cover 3.1, request S = 4",
+  "expected": "error or warning FX_FLOOR",
+  "actual": "reference engine trims the sale silently",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V06",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "A move of 100 bp or more, or a reversal, returns a warning",
+  "input": "Ch1, i 10 -> 12; then 12 -> 11",
+  "expected": "warning both times",
+  "actual": "no warnings in the reference engine",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V07",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Game over flag is returned by the engine",
+  "input": "any state with Cred <= 25",
+  "expected": "gameOver = true in the result",
+  "actual": "rule exists only in the test harness",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V08",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Explanation data X for pi and u (term contributions + hold counterfactual)",
+  "input": "any step",
+  "expected": "contributions for y, u and pi",
+  "actual": "engine returns contributions for y only",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "V09",
+  "cat": "Spec conformance",
+  "obj": "-",
+  "purpose": "Display identities E3 (growth from GDP) and E25 are in the engine",
+  "input": "any step",
+  "expected": "fields present",
+  "actual": "spec 9.6 lists them as not yet implemented",
+  "status": "NOT IMPL"
+ },
+ {
+  "id": "X01",
+  "cat": "Explanation",
+  "obj": "E4",
+  "purpose": "Output-gap contributions add up to the output gap (no hidden terms)",
+  "input": "All Ch1/3/4 scripted runs, every quarter",
+  "expected": "sum of contributions = y whenever y is not clipped",
+  "actual": "max error 0.0e+00",
+  "status": "PASS"
+ },
+ {
+  "id": "X02",
+  "cat": "Explanation",
+  "obj": "E4",
+  "purpose": "Worked attribution example of spec 8.3 reproduces",
+  "input": "Baseline, hike 6 -> 7 held, quarter 3 vs hold",
+  "expected": "dy = -0.468; persistence -0.132; real rate -0.336",
+  "actual": "dy -0.468; persistence -0.132; rate -0.336",
+  "status": "PASS"
+ },
+ {
+  "id": "R01",
+  "cat": "Regression",
+  "obj": "-",
+  "purpose": "Spec 9.1 numbers reproduce (T2 and T4)",
+  "input": "Same runs as D01 and D11/D12",
+  "expected": "T2: y trough -0.86 at Q5, u +0.30 at Q6, core pi -0.54 at Q8; T4: y +1.10 / +0.71 at Q12",
+  "actual": "T2 -0.86 Q5, 0.30 Q6, -0.54; T4 1.10 / 0.71",
+  "status": "PASS"
+ },
+ {
+  "id": "R02",
+  "cat": "Regression",
+  "obj": "B6",
+  "purpose": "Spec D20 numbers reproduce (output cost 0.3 / 4.7 / 17.9 at Cred 60 / 40 / 20)",
+  "input": "Runs of D07",
+  "expected": "Same numbers within 0.1",
+  "actual": "not reproducible from the stored scripts: the D20 method (rule, horizon, cost measure) is not written in the spec; D07 shows the same direction with its own method",
+  "status": "FAIL"
+ },
+ {
+  "id": "R03",
+  "cat": "Regression",
+  "obj": "-",
+  "purpose": "Parameter sensitivity: the 4 chapter mission orderings survive each of 21 parameters moved +-25% (42 runs)",
+  "input": "21 parameters x {0.75, 1.25}",
+  "expected": "At most 1 failing run (spec 9.5)",
+  "actual": "1 of 42 fail: ac1 x1.25",
+  "status": "PASS"
+ },
+ {
+  "id": "R04",
+  "cat": "Regression",
+  "obj": "-",
+  "purpose": "Golden values written for the TS engine",
+  "input": "All 21 scripted chapter runs + projections",
+  "expected": "golden_values.json with every state to 6 decimals",
+  "actual": "21 runs, 168 states",
+  "status": "PASS"
+ },
+ {
+  "id": "L01",
+  "cat": "Teachability",
+  "obj": "A2",
+  "purpose": "The growth figure the dashboard shows is the one objective A2 asks learners to compute",
+  "input": "Baseline Ch1, one quarter; A2 asks for the quarterly growth rate from two GDP values",
+  "expected": "Shown growth = quarterly change of GDP (%)",
+  "actual": "shown 4.00% (annualised) vs quarterly 0.99%",
+  "status": "FAIL"
+ },
+ {
+  "id": "L02",
+  "cat": "Teachability",
+  "obj": "A7, C5, C6",
+  "purpose": "Ch3 fiscal choices move unemployment enough to be seen within the chapter",
+  "input": "Ch3: best passing strategy vs no action, Q4 unemployment",
+  "expected": "Difference of at least 0.5 points (visible on a dashboard rounded to 0.1)",
+  "actual": "largest gain 0.49 points (no action 6.83; subsidy +1 6.60; spending +1 & subsidy +1 6.34)",
+  "status": "FAIL"
+ },
+ {
+  "id": "L03",
+  "cat": "Teachability",
+  "obj": "D3",
+  "purpose": "Capital outflow shows up in FX reserves (objective D3 names reserves)",
+  "input": "Ch4 baseline: foreign rate rise, no intervention",
+  "expected": "Reserves fall",
+  "actual": "reserves change 0.00 bn (they move only with FX sales; outflow shows in the exchange rate)",
+  "status": "FAIL"
+ },
+ {
+  "id": "L04",
+  "cat": "Teachability",
+  "obj": "C7",
+  "purpose": "Public investment can be used in a prototype chapter (C7 runs Ch3-5)",
+  "input": "Ch3 configuration",
+  "expected": "PI is an active instrument in Ch3",
+  "actual": "Ch3 instruments: ['G', 'Inc', 'Sub'] (spec 6.3 also lists transfers and borrowing mix)",
+  "status": "FAIL"
+ },
+ {
+  "id": "L05",
+  "cat": "Teachability",
+  "obj": "B6",
+  "purpose": "The engine can produce the high- vs low-Credibility comparison B6 asks learners to explain",
+  "input": "Ch1 start replayed with Credibility 80 instead of 50, same decisions",
+  "expected": "Lower unemployment cost per point of disinflation at Cred 80",
+  "actual": "u-cost per point: Cred 80 0.56 vs Cred 50 0.36",
+  "status": "FAIL"
+ },
+ {
+  "id": "TS01",
+  "cat": "TS engine",
+  "obj": "-",
+  "purpose": "TS engine reproduces the golden values",
+  "input": "golden_values.json, all 21 runs",
+  "expected": "Every value within 0.01",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "TS02",
+  "cat": "TS engine",
+  "obj": "-",
+  "purpose": "TS engine passes every PASS test of this suite",
+  "input": "Port of test_engine.py (Jest/Vitest)",
+  "expected": "Same PASS list",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "TS03",
+  "cat": "TS engine",
+  "obj": "-",
+  "purpose": "State survives save and reload (JSON round trip, lag queues included)",
+  "input": "Save after Q2, reload, play Q3-Q4",
+  "expected": "Same states as an uninterrupted run",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "TS04",
+  "cat": "TS engine",
+  "obj": "-",
+  "purpose": "One step is fast enough for the UI",
+  "input": "1,000 steps in the browser",
+  "expected": "Under 5 ms per step",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "TS05",
+  "cat": "TS engine",
+  "obj": "-",
+  "purpose": "Displayed numbers match engine numbers after rounding",
+  "input": "Dashboard vs state, every indicator of spec 2.1",
+  "expected": "Same value to the shown decimal; same units",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "M01",
+  "cat": "Manual playtest",
+  "obj": "A6, E3",
+  "purpose": "Players can tell what the dashboard says before deciding",
+  "input": "3+ students, think-aloud, Ch1 Q1-Q2",
+  "expected": "Each names the dominant problem in at least 3 of 4 quarters",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "M02",
+  "cat": "Manual playtest",
+  "obj": "E4",
+  "purpose": "The \"Why did this happen?\" screen explains surprises",
+  "input": "Same players, after each quarter",
+  "expected": "Each can name the cause of a mismatch (lag, shock, expectations, interaction)",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "M03",
+  "cat": "Manual playtest",
+  "obj": "B2",
+  "purpose": "Players notice lagged effects using the projection chart",
+  "input": "Ch1 Q4 debrief",
+  "expected": "Most players say why Q4 inflation is still high",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "M04",
+  "cat": "Manual playtest",
+  "obj": "-",
+  "purpose": "Perceived fairness of the score",
+  "input": "Short survey after each chapter",
+  "expected": "Most players agree the score matched how well they did",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ },
+ {
+  "id": "M05",
+  "cat": "Manual playtest",
+  "obj": "-",
+  "purpose": "Time and difficulty per chapter",
+  "input": "Log time per quarter; pass rate",
+  "expected": "15-25 min per chapter; first-try pass rate 40-70%",
+  "actual": "not run yet",
+  "status": "TO RUN"
+ }
+]
