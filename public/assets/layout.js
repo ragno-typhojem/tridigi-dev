@@ -1,22 +1,7 @@
-// The frame has its own containing block so browser zoom and fractional
-// device pixels never change the layout of the printed controls.
 function fitFrame(){
  const app=document.getElementById('app');
- if(!app)return;
- const host=app.parentElement;
- const w=document.documentElement.clientWidth,h=window.innerHeight;
- const small=Math.min(w/1440,h/960)<.67;
- const single=small&&app.querySelector('.desk'), map=small&&app.querySelector('.route');
- const width=single?892:map?1140:1440;
- const scale=single?Math.min(w/width,h/510):Math.min(w/width,h/960);
- const height=single?Math.floor(h/scale):960;
- app.classList.toggle('compact',!!(single||map));
- app.style.setProperty('--room-height',height+'px');
- if(host.id==='viewport'){
-   host.style.width=Math.floor(width*scale)+'px';
-   host.style.height=Math.floor(height*scale)+'px';
-   app.style.transform='scale('+scale+')';
- }else app.style.zoom=scale;
+ if(!document.body||!app)return;
+ app.classList.toggle('compact',document.documentElement.clientWidth<1050);
 }
 function switchPane(btn){
  const box=btn.closest('[data-panes]');
@@ -111,48 +96,28 @@ function panelView(name){
  popup.scrollTop=0;
 }
 window.addEventListener?.('resize',fitFrame);
-function spot(label,action,x,y,w,h,style='',value=''){
- return `<button type="button" class="spot ${style}" data-action="${action}" data-value="${value}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${label}</button>`;
+function portrait(name){
+ const key=({'Dr. Smith':'DrSmith',David:'David',Lauren:'Lauren',Jean:'Jean','Minister Jean':'Jean',Player:'Governoryou','Chair Varga':'ElenaVarga'})[name]||['ClaraLind','ElsaMarek','ElenaVarga'].find(x=>name.replaceAll(' ','').startsWith(x));
+ return key?`<span class="portrait" aria-hidden="true"><img src="assets/art/part${key}.png" alt=""></span>`:`<span class="portrait initial">${escapeHTML(name[0])}</span>`;
 }
 function startScreen(){
- const r=run();
- return `<section class="frame cover" aria-label="Macrodemy">
- ${spot('Start a new year','orientation',56,378,331,72,'start')}
- ${spot(r?'Continue · Chapter '+roman[r.chapter]+' · Q'+(r.q+1):'Trophy cabinet',r?'resume':'cabinet',56,462,408,42,'again')}
- ${spot('Glossary & Library','glossary',56,516,408,44,'outline')}
- ${spot(r?'Trophy cabinet':'Cloud saves',r?'cabinet':'cloud',56,572,408,44,'outline')}
- ${profile.history.length?spot('Progress & reports','history',56,628,408,44,'outline'):''}
- ${spot('Delete all data','reset',56,864,170,42,'hit')}
- <div class="caption">Each chapter begins a new year. Decisions carry over from one quarter to the next.</div>
- ${[[1,584,211,274],[3,1123,211,274],[4,584,501,236]].map(([c,x,y,h])=>spot('<span>'+content[c].title+'</span>'+(r?.chapter===c?'Continue':'Begin chapter')+'  →','select',x,y,254,h,'play',c)).join('')}
- <span class="hidden-copy">Planned scenario II · Planned scenario V · Planned scenario VI</span></section>`;
+ const r=run(),desc=['Inflation at 12%. Bring it below 7% without breaking jobs.','A new crisis awaits.','Prices up, jobs down. Balance the budget.','Capital flees. Defend the mark.','Sealed until Chapter IV.','The final year.'];
+ return `<section class="home-frame" aria-label="Macrodemy"><aside class="home-brand"><span class="brand-seal">M</span><small>An economic policy simulation</small><h1>Macrodemy</h1><p>Steer the Republic of Metunia through six crises — and learn why every number moves.</p><div class="home-buttons">${primary('Start a new year','orientation')}${r?button('Continue · Chapter '+roman[r.chapter]+' · Q'+(r.q+1),'resume'):''}${button('Glossary & Library','glossary')}${button('Trophy cabinet','cabinet')}${button('Cloud saves','cloud')}${profile.history.length?button('Progress & reports','history'):''}</div><img src="assets/art/skyline.png" alt="" class="home-skyline">${button('Delete all data','reset','','reset-button')}</aside><section class="home-chapters"><div class="eyebrow">The chapters</div><h2>Choose where to serve</h2><p>Each chapter starts a new year. Decisions carry over between quarters.</p><div class="chapter-cards">${[1,2,3,4,5,6].map(c=>{const playable=[1,3,4].includes(c);return `<article class="chapter-card ${playable?'':'unavailable'}"><small>Chapter ${roman[c]}</small><h3>${content[c].title}</h3><b>${({1:'Monetary Desk',3:'Fiscal Desk',4:'Both desks'})[c]||'Planned scenario'}</b><p>${desc[c-1]}</p>${playable?button(r?.chapter===c?'Continue →':'Begin chapter →','select',c,'chapter-open'):'<span class="locked-label">Locked</span>'}</article>`}).join('')}</div></section></section>`;
 }
 function orientation(){
- const last=introIndex===3;
- return `<section class="frame" aria-label="Orientation" style="background-image:url(assets/art/intro${[57,59,61,1][introIndex]}.png)">
- <span class="hidden-copy">${escapeHTML(datasets.orientation.orientation.screens[introIndex].title)}</span>
- ${spot('Menu','home',1320,8,90,48,'hit')}
- ${spot(introIndex?'Back':'Skip orientation',introIndex?'intro-back':'chapters',60,last?740:875,150,62,'hit')}
- ${last?`<div class="help-note">Guidance fades automatically as you progress through the chapters.</div><div class="expert-note">Advice available on request</div><div class="score-note">Full scoring applies</div><div class="expert-tag">Chapter IV</div>`:''}
- ${spot(last?'Choose chapter':'Next','intro-next',last?1026:1010,last?747:870,last?292:370,56,last?'paper':'hit')}</section>`;
+ const s=datasets.orientation.orientation.screens[introIndex],last=introIndex===3;
+ const card=(title,copy)=>`<article class="intro-card"><h3>${title}</h3><p>${copy}</p></article>`;
+ const body=introIndex===0?`<p class="intro-lead">${s.lead}</p><article class="intro-advisor">${portrait('Dr. Smith')}<div><b>Dr. Smith · Your advisor</b><p>${s.advisor.quote}</p></div></article><div class="intro-grid">${s.pillars.map(p=>card(p.title,p.text)).join('')}</div>`:introIndex===1?`<div class="country-layout"><img src="assets/art/country.png" alt="Map of Metunia"><section><p>${s.map.facts.join(' · ')}</p>${s.whoRunsWhat.items.map(p=>card(p.title,p.text.replace('at the hearing','in Chapter Review'))).join('')}</section></div>`:introIndex===2?`<div class="intro-grid steps-grid">${s.steps.map(p=>card(p.number+'. '+p.title,p.text)).join('')}</div><div class="intro-grid">${s.callouts.map(p=>card(p.title,p.text)).join('')}</div>`:`<p class="intro-lead">Guidance fades automatically as you progress through the chapters.</p><div class="intro-grid">${s.levels.map((l,i)=>`<article class="intro-card guidance"><small>${['Chapter I','Chapter III','Chapter IV'][i]}</small><h3>${l.title}</h3><p>${l.subtitle}</p><ul>${l.features.map(t=>'<li>'+t.replace(' — but costs points',' on request').replace('Highest score multiplier','Full scoring applies')+'</li>').join('')}</ul></article>`).join('')}</div>`;
+ return `<section class="intro-frame" aria-label="Orientation"><header class="intro-nav"><b>Macrodemy</b><span>Orientation · ${introIndex+1} of 4</span>${button('Menu','home')}</header><div class="intro-body"><div class="eyebrow">Orientation</div><h1>${s.title}</h1>${body}</div><footer class="intro-footer">${button(introIndex?'Back':'Skip orientation',introIndex?'intro-back':'chapters')}<span>${introIndex+1} / 4</span>${primary(last?'Choose chapter':'Next','intro-next')}</footer></section>`;
 }
 function rail(r){
- const step=({0:'Opening',1:'Briefing',2:'Forecast',3:'Committee',4:'Decision',10:'Press',6:'Debrief'})[r.step]||'Overview';
- const role=({1:'Governor',3:'FinanceMinister',4:'Bothdesks'})[r.chapter];
- const index=stability(r.e,r.chapter);
- return `<aside class="road" style="background-image:url(assets/art/rail${step}.png)">
- <div class="player" style="background-image:url(assets/art/part${role}.png)"><div>Macro Stability Index　${Math.round(index)}<meter min="0" max="100" value="${index}"></meter></div><b>${r.report?r.report.score+' / 100':'Q'+(r.q+1)+' · Year 1'}</b></div>
- <div class="goal">${scenario().target}. ${scenario().guard}.</div>
- <img src="assets/art/partQ${r.q+1}.png" alt="Quarter ${r.q+1}">
- <strong>Quarter ${r.q+1} · The loop</strong>${spot('The chapter road<br>Mandate · Q1 · Q2 · Q3 · Q4<br>Chapter Review →','show-map',20,874,207,72,'paper')}</aside>`;
+ const step=[0,1,2,3,4,10,6].indexOf(r.step),index=stability(r.e,r.chapter),role=({1:'The Governor',3:'The Finance Minister',4:'Governor & Minister'})[r.chapter];
+ return `<aside class="road"><div class="road-brand"><span class="brand-seal">M</span> Macrodemy</div><section class="player"><div class="player-head">${portrait('Player')}<div><small>Player · You</small><b>${role}</b></div></div><div class="msi"><small>Macro Stability Index <b>${Math.round(index)}</b></small><meter min="0" max="100" value="${index}"></meter></div><div class="chapter-tag">Ch ${roman[r.chapter]} · ${content[r.chapter].title}</div><small>${r.report?r.report.score+' / 100': 'Year I · Quarter '+(r.q+1)}</small></section><p class="goal">${scenario().target}. ${scenario().guard}.</p><div class="year-phases"><small>The year · Quarter ${r.q+1} of 4</small><div>${[0,1,2,3].map(i=>`<span class="${i===r.q?'current':i<r.q?'done':''}">Q${i+1}</span>`).join('')}</div></div><h3>Quarter ${r.q+1} · The loop</h3><ol class="loop">${['Opening',...stations.map(s=>s[0])].map((label,i)=>`<li class="${i===step?'current':i<step?'done':''}"><i>${i<step?'✓':i+1}</i><span>${label}<small>${['News arrives','Read the board','Predict','Hear advice','Set policy','Explain it','See why'][i]}</small></span></li>`).join('')}</ol>${button('The chapter road →','show-map','','road-button')}</aside>`;
 }
 function room(r,body){
- return `<section class="desk stage${r.step}"><header><b>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</b>${button('Road','panel','road','compact-only')+button('Ledger','panel','ledger-panel','compact-only')+button('Glossary','glossary') + button('Menu','home')}</header><section class="office-stage">${body}</section></section>`;
+ return `<section class="desk stage${r.step}"><header><b>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</b><nav>${button('Road','panel','road','compact-only')+button('Ledger','panel','ledger-panel','compact-only')+button('Glossary','glossary')+button('Menu','home')}</nav></header><section class="office-stage">${body}</section></section>`;
 }
 function atlas(){
- const r=run(),next=mapPreview?'close-map':r.step===-2?'open-mandate':'map-continue';
- const q=r.q+(r.step===11?1:0);
- return `<section class="route"><h1>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</h1>${spot('Ledger','panel',884,20,112,42,'paper compact-only')}${spot('Menu','home',1010,20,104,42,'paper')}
- ${[[190,250],[364,451],[507,342],[700,535],[524,694],[895,774]].map(([x,y],i)=>`<b style="left:${x}px;top:${y}px" class="${i===(r.step===-2?0:q+1)?'here':''}">${['Mandate','Q1','Q2','Q3','Q4','Chapter Review'][i]}</b>`).join('')}
- ${spot(mapPreview?'Return to current stop':r.step===-2?'Read the mandate':q===4?'Chapter Review':'Begin Quarter '+(q+1),next,785,868,312,60,'paper')}</section>`;
+ const r=run(),next=mapPreview?'close-map':r.step===-2?'open-mandate':'map-continue',q=r.q+(r.step===11?1:0);
+ return `<section class="route"><header><h1>Chapter ${roman[r.chapter]} · ${content[r.chapter].title}</h1><nav>${button('Ledger','panel','ledger-panel','compact-only')}${button('Menu','home')}</nav></header><div class="map-art"><img src="assets/art/map.png" alt="The year road">${[[190,250],[364,451],[507,342],[700,535],[524,694],[895,774]].map(([x,y],i)=>`<b style="left:${x/1140*100}%;top:${y/960*100}%" class="${i===(r.step===-2?0:q+1)?'here':''}">${['Mandate','Q1','Q2','Q3','Q4','Chapter Review'][i]}</b>`).join('')}</div><footer>${primary(mapPreview?'Return to current stop':r.step===-2?'Read the mandate':q===4?'Chapter Review':'Begin Quarter '+(q+1),next)}</footer></section>`;
 }

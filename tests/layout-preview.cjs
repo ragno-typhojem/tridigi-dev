@@ -8,7 +8,7 @@ const bad=node`);
 const frames=new Map();
 new Function('require','frames',code)(require,frames);
 let head=fs.readFileSync('public/index.html','utf8').split('</head>')[0];
-fs.writeFileSync('public/qa.html',head+`</head><body><pre style="position:fixed;white-space:pre-wrap" id="results">Running</pre><div id="viewport"><main id="app"></main></div><script src="assets/layout.js?v=043d"></script><script>
+fs.writeFileSync('public/qa.html',head+`</head><body><pre style="position:fixed;white-space:pre-wrap" id="results">Running</pre><div id="viewport"><main id="app"></main></div><script src="assets/layout.js?v=044"></script><script>
 const frames=${JSON.stringify([...frames])};
 async function audit(){
 const app=document.getElementById('app'),results=document.getElementById('results');

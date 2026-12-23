@@ -35,7 +35,7 @@ function ledgerPanel() {
  ${gauge(e)}<div class="ledger-main"><div><small>Inflation, annual</small><strong>${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
  <div class="ledger-indicators">${rows.slice(0,4).map(([k,v],i)=>`<div><small title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
  <details class="ledger-fiscal"><summary>More indicators & accounts${r.chapter===1?' · View only':''}</summary><dl>${[...rows.slice(4),...fiscal].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
- <div class="emblems"><b aria-label="Credibility">${Math.round(e.cred)}</b><b aria-label="Approval">${Math.round(e.approval)}</b></div>
+ <div class="emblems"><div><span class="trust-medal credibility">M</span><b>${Math.round(e.cred)}</b><small>Credibility</small></div><div><span class="trust-medal approval">✓</span><b>${Math.round(e.approval)}</b><small>Public approval</small></div></div>
  ${e.approval<40||e.cred<35||e.debt>135?callout('Threshold warning',e.approval<40?'Approval below 40. Political pressure is rising.':e.cred<35?'Credibility is close to 25.':'Debt is approaching 150%.','warn'):''}
  <div class="ledger-note"><strong>Promise on record</strong><p>${e.promise?escapeHTML(e.guidance||'Active commitment'):'No active public commitment'}</p></div>
  <div class="ledger-note"><strong>Policy pipeline</strong><p>${upcoming?`${upcoming} due next simulation`:'No delayed policy effects due at the next decision.'}</p></div>

@@ -1,4 +1,4 @@
-# Macrodemy Classic 0.4.3
+# Macrodemy Classic 0.4.4
 
 An introductory macroeconomics strategy game set in the Republic of Metunia. This CEIT 435 build contains three independent scenarios out of the six-chapter campaign.
 
@@ -18,7 +18,7 @@ Extract the full archive and open `public/index.html` to play offline. The root 
 
 ## Release notes
 
-Based on the 0.4.0 client. The design source is CEIT435 (Copy).fig. The 1440 × 960 canvas uses a 248 px chapter road, an 892 px room and a 300 px ledger. Static art and orientation frames are exported locally. The controls, figures, charts, dialogue and grading run in JavaScript. Longer cases scroll within the room. Chapters III and IV are available immediately. II, V and VI are planned. The orientation leads straight to chapter choice with automatic guidance.
+Based on the 0.4.0 client. The design source is CEIT435 (Copy).fig. The original 1440 × 960 design uses a chapter road, room and ledger. Version 0.4.4 replaces scaled design frames with responsive HTML grids, native buttons and labels, clipped character portraits, and scrollable content. Existing Figma artwork and palette remain; narrow screens use the Road and Ledger drawers and forecast tabs. No page-wide transform or rasterized interface text is used. The controls, figures, charts, dialogue and grading run in JavaScript. Longer cases scroll within the room. Chapters III and IV are available immediately. II, V and VI are planned. The orientation leads straight to chapter choice with automatic guidance.
 
 - [Chapter content](https://docs.google.com/document/d/1rrK9ncWeuMdq086KvNTpiDUdjL23ZxHvAiF_ORdLODg/edit)
 - [Engine](https://docs.google.com/document/d/1gyDrmIinNohD4tDav7FlLMMrq63JNIAVjMCsi4cSPAE/edit)

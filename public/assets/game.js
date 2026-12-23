@@ -218,7 +218,7 @@ function updatePreview() {
 }
 function voice(who,s) {
   const role=who==='Dr. Smith'?'Chief Economist':who==='David'?'Price stability':who==='Lauren'?'Jobs and growth':who==='Jean'||who==='Minister Jean'?'Finance Ministry':'Committee guest';
-  return `<article class="voice"><div class="avatar" aria-hidden="true">${['David','Lauren','Dr. Smith','Jean'].includes(who)?`<img alt="" src="assets/art/${'part'+(who==='Dr. Smith'?'DrSmith':who)}.png">`:escapeHTML(who[0])}</div><div><strong>${escapeHTML(who)}</strong> <small>${role}</small><p>“${escapeHTML(s)}”</p></div></article>`;
+  return `<article class="voice"><div class="avatar" aria-hidden="true">${portrait(who)}</div><div><strong>${escapeHTML(who)}</strong> <small>${role}</small><p>“${escapeHTML(s)}”</p></div></article>`;
 }
 function explainAnswer(r){
  const [,opts,key,why]=entry().quiz;
