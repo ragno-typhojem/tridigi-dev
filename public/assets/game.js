@@ -40,7 +40,7 @@ const fields=[
  ['tax','Income tax adjustment',' pp of GDP','Positive values raise revenue and reduce disposable income.'],
  ['sub','Targeted energy subsidy',' pp of GDP','Reduces energy-price pressure and adds a fiscal cost.']
 ];
-const metric = [['inf','Inflation','%'],['jobs','Unemployment','%'],['gdp','GDP growth','%'],['rate','Policy rate','%'],['def','Budget deficit','%'],['debt','Public debt','%'],['fx','FX reserves',' bn'],['mark','Exchange rate',''],['cover','Import cover',' months'],['y','Output gap','%']];
+const metric = [['inf','Inflation','%'],['jobs','Unemployment','%'],['gdp','GDP growth','%'],['rate','Policy rate','%'],['def','Budget deficit','%'],['debt','Public debt','%'],['fx','FX reserves',' bn'],['mark','Exchange rate',''],['cover','Import cover',' months'],['y','Output gap','%'],['expect','Expected inflation','%']];
 const storageKey = 'macrodemy-v3';
 const fresh = () => ({schema:2,run:null,history:[]});
 let profile = fresh();
@@ -87,7 +87,7 @@ function annual(r){
  ['Main target',Math.round(main*progress),main],
  ['Guardrails',guarded?15:0,15],
  ['Quarter challenges',Math.round(15*r.history.filter((h,i)=>h.correct&&(c!==4||i!==2)).length/(c===4?3:4)),15],
- ['Council hearing',Math.round(statements*(r.hearingScore??0)),statements],
+ ['Chapter Review & statements',Math.round(statements*(r.hearingScore??0)),statements],
  ['Credibility',Math.round(r.e.cred/10),10]
  ];
  
@@ -169,16 +169,22 @@ function game() {
  const interlude=mapPreview?'':presentation(r);
  const onMap=mapPreview||step===-2||step===11;
  const stop=stations.find(x=>x[2]===step)||(step===6?stations[5]:null);
- const headings={[-1]:r.introRead?'The Mandate':'Prologue',0:entry().title,1:'The economy at a glance',2:'Try the levers, then make your predictions',3:r.chapter===3?'The Fiscal Briefing':'The Monetary Committee',4:r.chapter===1?'The Monetary Desk':r.chapter===3?'The Fiscal Desk':'Set Economic Policy',6:'Press Coverage',8:'Chapter Review',9:'Chapter Review',10:'The cameras are waiting'};
+ const headings={[-1]:r.introRead?'The Mandate':'Prologue',0:entry().title,1:'The economy at a glance',2:'Try the levers, then make your prediction',3:r.chapter===3?'The Fiscal Briefing':'The Monetary Committee',4:r.chapter===1?'The Monetary Desk':r.chapter===3?'The Fiscal Desk':'Set Economic Policy',6:'What happened in Quarter '+(r.q+1),8:'Chapter Review',9:'Annual Report · Year One',10:'The cameras are waiting'};
  const bodies={[-1]:mandate,0:opening,1:briefScreen,2:forecastRoom,3:committee,4:decision,6:outcome,8:assessment,9:report,10:pressScreen};
  const tips=interlude||onMap?'':coach(r);
- const main=onMap?atlas():rail(r)+room(r,interlude||`${title(stop?`Quarter ${r.q+1} · ${stop[1]}`:'Chapter '+roman[r.chapter],headings[step])}${bodies[step]()}${tips?`<details class="notes"><summary>Dr. Smith · Notes</summary>${tips}</details>`:''}${practice(r)}`);
+ const main=onMap?atlas():rail(r)+room(r,interlude||`${title(stop?`Quarter ${r.q+1} · ${stop[1]}`:'Chapter '+roman[r.chapter],headings[step])}${bodies[step]()}${tips?`<details class="notes" ${guidance(r)==='Guided'&&r.step===0?'open':''}><summary>Dr. Smith · Notes</summary>${tips}</details>`:''}${practice(r)}`);
  return `<div class="office ${onMap?'map-office':''}">${main}${ledgerPanel()}</div>`;
 }
 function mandate() {
  const r=run();
  const body=`Your mandate: ${scenario().target}. Guardrail: ${scenario().guard}.`;
- if(!r.introRead)return `<section class="prologue">${content[r.chapter].stories.filter(t=>!t.startsWith('Variant')).map((t,i)=>`<article class="coach"><b>0${i+1}</b> · ${escapeHTML(t)}</article>`).join('')}</section>${actions(button('Year map','mandate-map'),primary('Open the mandate letter','show-letter'))}`;
+ if(!r.introRead){
+  const stories=content[r.chapter].stories.filter(t=>!t.startsWith('Variant'));
+  const index=Math.min(r.prologueIndex||0,stories.length-1);
+  const text=escapeHTML(stories[index]);
+  const titles=r.chapter===1?["The Governor resigns","Your appointment","The mandate"]:r.chapter===3?["The crisis","The challenge","Your appointment"]:["The shock","The challenge","Your appointment"];
+  return `<section class="prologue-story"><article class="prologue-paper"><small>VOL. I · NO. ${index+1} <span>ONE MARK</span></small><div class="paper-masthead">The Metunia<br>Ledger</div><hr><small>PROLOGUE · SPECIAL EDITION</small><h2>${escapeHTML(titles[index]||'The year ahead')}</h2><div class="paper-city"></div><p>${text}</p></article><article class="prologue-card"><small>PROLOGUE · ${index+1} / ${stories.length}</small><h2>${escapeHTML(titles[index]||'The year ahead')}</h2><p>${text}</p><div class="story-dots" aria-label="Story progress">${stories.map((_,i)=>`<span class="${i===index?'current':''}"></span>`).join('')}</div></article></section><div class="prologue-steps">${stories.map((_,i)=>`<div class="${i===index?'current':''}"><b>${i+1}</b><span>${escapeHTML(titles[i]||'The year ahead')}</span></div>`).join('')}</div>${actions(button('Skip prologue','show-letter'),index?button('Previous','story-back'):'',primary(index===stories.length-1?'Open the mandate letter':'Next',index===stories.length-1?'show-letter':'story-next'))}`;
+ }
  return `<article class="mandate-letter"><div class="letterhead"><span class="seal" aria-hidden="true">M</span><div><strong>Economic Development Council</strong><small>Republic of Metunia · Year One</small></div></div><p><strong>Dear ${r.chapter===1?'Governor':'Minister'},</strong></p><p>${escapeHTML(body)}</p>
  <dl><div><dt>Year-end target</dt><dd>${scenario().target}</dd></div><div><dt>Guardrail</dt><dd>${scenario().guard}</dd></div></dl><p>The Chapter Review will compare your decisions, forecasts and results.</p><p class="signature">With confidence,<br>Chair Varga</p></article>
  ${actions(button('Back to map','mandate-map'),primary('I accept the mandate','advance'))}`;
@@ -190,9 +196,12 @@ function quarterBrief(r) {
 }
 function opening() {
   const r=run(), arriving=r.e.pipeline.filter(e=>e.due===r.q);
-  return `<article class="dispatch"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">MORNING EDITION <span>QUARTER ${r.q+1}</span></div><p>${escapeHTML(quarterBrief(r))}</p><img class="city" src="assets/art/part${r.e.y<0?'Sluggish':r.e.approval<40?'Unrest':'Thriving'}.png" alt=""></article>${r.q>0?`<p class="follow-up">Last quarter in the Ledger <strong>${escapeHTML(r.history.at(-1).headline||'The quarter closed')}</strong></p>`:''}
-   ${events[`${r.chapter}-${r.q}`] && r.q>0?callout('Special briefing',`The briefing includes <strong>${events[`${r.chapter}-${r.q}`][0].toLowerCase()}</strong> to the decision agenda.`,'warn'):''}
-   ${callout('Policy pipeline',arriving.length?`${arriving.length} earlier policy impulse${arriving.length===1?' reaches':'s reach'} the economy this quarter. See the estimated combined impact in Forecast.`:'No earlier policy adjustments are scheduled to arrive this quarter.')}
+  const mood=r.e.approval<40?'Unrest':r.e.y<-.5?'Sluggish':r.e.inf>9?'Clouds':'Calm';
+  return `<section class="opening-weather"><img src="assets/art/part${mood}.png" alt=""><div><strong>${({Unrest:'Public unrest',Sluggish:'Sluggish economy',Clouds:'Clouds gathering',Calm:'Calm conditions'})[mood]}</strong><small>Quarter ${r.q+1} · Economic climate</small></div></section>
+   <article class="dispatch"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">QUARTER ${r.q+1} · YEAR ONE · NEWS FLASH <span>ONE MARK</span></div><p>${escapeHTML(entry().title)}</p></article><div class="opening-city" aria-hidden="true"></div>
+   <div class="opening-context">${callout('Where we stand',escapeHTML(quarterBrief(r)))}${callout('Arriving this quarter',arriving.length?arriving.map(pendingText).join('<br>'):'No earlier policy adjustments are scheduled to arrive this quarter.')}</div>
+   ${r.q>0?`<p class="follow-up">Last quarter in the Ledger <strong>${escapeHTML(r.history.at(-1).headline||'The quarter closed')}</strong></p>`:''}
+   ${events[`${r.chapter}-${r.q}`] && r.q>0?callout('Special briefing',`The briefing includes <strong>${events[`${r.chapter}-${r.q}`][0].toLowerCase()}</strong> on the decision agenda.`,'warn'):''}
    ${actions([1,4].includes(r.chapter)&&r.q===2?button('Read the extra edition','crisis'):'',primary('Go to briefing','advance'))}`;
 }
 
@@ -227,11 +236,10 @@ function explainAnswer(r){
 function committee() {
   const r=run(), item=entry(), [prompt,opts]=item.quiz;
   const voices=item.dialogue.filter(([who])=>who!=='Dr. Smith');
-  if(!voices.some(([who])=>who==='David')) voices.push(['David','Keep inflation expectations anchored. Watch how today’s decision affects the next quarter.']);
-  if(!voices.some(([who])=>who==='Lauren')) voices.push(['Lauren','Keep the cost to jobs and output in view while you decide.']);
+  if(r.chapter!==3&&!voices.some(([who])=>who==='David')) voices.push(['David','Keep inflation expectations anchored. Watch how today’s decision affects the next quarter.']);
+  if(r.chapter!==3&&!voices.some(([who])=>who==='Lauren')) voices.push(['Lauren','Keep the cost to jobs and output in view while you decide.']);
   const advice=item.dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Use the forecast to compare your policy with the opening conditions.';
-  return `<img class="meeting" src="assets/art/partCommittee.png" alt=""><div class="voices">${voices.map(([who,s])=>voice(who,s)).join('')}</div>
-   ${advisor(r,advice)}
+  return `<section class="committee-board"><div class="meeting-art" role="img" aria-label="The committee meeting"></div><div class="voices">${voices.map(([who,s])=>voice(who,s)).join('')}${advisor(r,advice)}</div></section>
    ${item.minister?`<fieldset><legend>Minister Jean · ${escapeHTML(item.minister[0])}</legend>${choices(item.minister[1],'reply',r.reply)}</fieldset>`:''}
    ${hints(r)}<fieldset><legend>${escapeHTML(prompt)}</legend>${choices(opts,'challenge',r.answer)}</fieldset><div id="why" aria-live="polite">${r.answer!=null?explainAnswer(r):''}</div><p class="error" id="error" role="alert"></p>
    ${actions(button('Back to forecast','back-forecast'),primary('Go to the decision','committee'))}`;
@@ -240,17 +248,21 @@ function decision() {
   const r=run(), final=r.chapter!==4||r.desk==='fiscal', event=events[`${r.chapter}-${r.q}`];
 
   const levers=r.chapter===4?(final?fiscalFields():monetaryFields()):available();
-  return `<p class="lede">${r.chapter===4?(final?'Finance Minister · Fiscal Desk':'Governor · Monetary Desk'):'Confirm the settings you want to put into effect this quarter.'}</p>
-   ${r.chapter===3?callout('Independent central bank',`Policy rate is read-only. Taylor rule: 3 + expected inflation + 0.5 × (inflation − 3) + 0.5 × output gap, rounded to 0.25, with a maximum move of 1 point per quarter. Current rate: ${pct(r.e.rate)}.`):''}
-   ${r.chapter===4&&final?`<p class="muted">Monetary settings confirmed · Rate ${pct(r.draft.rate)}, OMO ${r.draft.omo} bn, required reserves ${r.draft.rr}%, FX sales ${r.draft.fx} bn.</p>`:''}
-   ${r.chapter===1?jeanPanel(r):''}
-   ${sliders(levers)}${r.chapter===4&&!final?exchangeBlock(r):''}${levers.some(row=>row[0]==='rate')?'<div id=stance></div>':''}
-   ${event&&final?`<fieldset><legend>${event[0]}</legend>${choices(r.chapter===4&&r.q===2&&!r.e.coordinated?event[1].slice(0,1):event[1],'event',r.event)}${r.chapter===4&&r.q===2&&!r.e.coordinated?'<p>A swap line requires coordination at the Q2 summit.</p>':''}</fieldset>`:''}
+  return `<div class="decision-grid"><section class="decision-control">
+   <div class="decision-heading">${r.chapter===4?(final?'Fiscal Desk · Finance Minister':'Monetary Desk · Governor'):r.chapter===3?'Fiscal Desk · Finance Minister':'Monetary Desk · Governor'}</div>
+   ${sliders(levers)}${r.chapter===4&&!final?exchangeBlock(r):''}${levers.some(row=>row[0]==='rate')?'<div id="stance"></div>':''}
    ${final?`<fieldset><legend>What is your main policy objective?</legend>${choices(['Contain price pressure','Protect output and employment','Limit financial or fiscal risk'],'reason',r.reason)}</fieldset>`:''}
-   <div id="risk"></div><p class="error" id="error" role="alert"></p>${actions(r.chapter===4&&final?button('Back to monetary desk','back-monetary'):button('Back to committee','back-committee'),primary(final?'Turn the key':'Confirm monetary policy','decision'))}`;
+   </section><aside class="decision-context">
+   ${event&&final?`<fieldset><legend>${event[0]}</legend>${choices(r.chapter===4&&r.q===2&&!r.e.coordinated?event[1].slice(0,1):event[1],'event',r.event)}${r.chapter===4&&r.q===2&&!r.e.coordinated?'<p>A swap line requires coordination at the Q2 summit.</p>':''}</fieldset>`:''}
+   ${r.chapter===3?callout('Central Bank · Read only',`Current policy rate: ${pct(r.e.rate)}. The independent central bank follows its policy rule.`):''}
+   ${r.chapter===4&&final?callout('Monetary settings confirmed',`Rate ${pct(r.draft.rate)} · OMO ${r.draft.omo} · Required reserves ${r.draft.rr}% · FX sales ${r.draft.fx} bn`):''}
+   ${r.chapter===1?jeanPanel(r):''}
+   <section class="tool-list"><h3>Your tools</h3>${fields.map(([k,label])=>`<div><span class="${chapterTools[r.chapter].includes(k)?'available':'locked'}"></span><span>${label}<small>${chapterTools[r.chapter].includes(k)?'Available':'Not available in this chapter'}</small></span></div>`).join('')}</section>
+   </aside></div>
+   <div id="risk"></div><p class="error" id="error" role="alert"></p>${actions(r.chapter===4&&final?button('Back to monetary desk','back-monetary'):button('Back to committee','back-committee'),primary(final?'Seal the decision':'Confirm monetary policy','decision'))}`;
 }
 function pressScreen() {
-  return `<div class="cameras"><img src="assets/art/partPress.png" alt="Press conference"></div><p>Choose what you will tell the public. Markets remember commitments.</p><fieldset><legend>Public statement</legend>${entry().press.map(([line,headline],i)=>`<label class="option statement"><input type="radio" name="press" value="${i}" ${run().press===i?'checked':''}><span>${escapeHTML(line)}${chapters[run().chapter].quarters[run().q].press_conference[i].promise_remembered?'<b> · Promise</b>':''}</span><aside>The Metunia Ledger<br><strong>${escapeHTML(headline)}</strong></aside></label>`).join('')}</fieldset>
+  return `<div class="cameras" role="img" aria-label="Press conference"></div><p>Choose what you will tell the public. Markets remember commitments.</p><fieldset><legend>Public statement</legend>${entry().press.map(([line,headline],i)=>`<label class="option statement"><input type="radio" name="press" value="${i}" ${run().press===i?'checked':''}><span>${escapeHTML(line)}${chapters[run().chapter].quarters[run().q].press_conference[i].promise_remembered?'<b> · Promise</b>':''}</span><aside>The Metunia Ledger<br><strong>${escapeHTML(headline)}</strong></aside></label>`).join('')}</fieldset>
    <p class="error" id="error" role="alert"></p>${actions(button('Back to decision','back-decision'),primary('Publish statement and close quarter','publish'))}`;
 }
 function commit() {
@@ -293,41 +305,43 @@ function outcome() {
   const objective=[['Contain price pressure',r.e.inf<r.before.inf,'inflation fell'],['Protect output and employment',r.e.jobs<=r.before.jobs||r.e.gdp>=r.before.gdp,'growth rose or unemployment held steady or fell'],['Limit financial or fiscal risk',guard(r.chapter,r.e)&&r.e.def<=r.before.def+.5,'the guardrail held and the deficit increased by no more than half a point']][h.reason];
   const feedback=entry().quiz[3]||`Correct answer: ${entry().quiz[1][entry().quiz[2]]}.`;
   const pipeline=r.e.pipeline;
-  return `<article class="dispatch evening"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">EVENING EDITION <span>QUARTER ${r.q+1}</span></div><h2>${escapeHTML(headline)}</h2><p>${escapeHTML(entry().press[r.press][1])}</p></article><blockquote class="street"><p>“${escapeHTML(quote)}”</p><cite>${escapeHTML(speaker)}</cite></blockquote>
+  return `<div class="debrief-columns"><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>${m.filter(([k])=>['inf','jobs','y','rate',...(r.chapter===3?['def']:r.chapter===4?['cover']:[])].includes(k)).map(([k,label,u])=>`<tr><th scope="row">${label}</th><td>${r.before[k].toFixed(1)}${u}</td><td>${r.e[k].toFixed(1)}${u}</td><td class="${Math.abs(r.e[k]-r.before[k])>=.5?'changed':''}">${signed(r.e[k]-r.before[k])}</td></tr>`).join('')}</tbody></table></div><div>${callout('Why did it change?',h.causes.slice(-3).map(escapeHTML).join('<br>'))}${callout('Your prediction',`You expected inflation to ${['fall','stay roughly steady','rise'][h.pred]}. It ${['fell','stayed roughly steady','rose'][observed]} (${signed(d)} points).`)}</div></div>
+   ${callout('Policy pipeline',pipeline.map(pendingText).join(' · ')||'No rate effects are waiting.')}
+   <div class="debrief-news"><article class="dispatch evening"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">EVENING EDITION <span>QUARTER ${r.q+1}</span></div><h2>${escapeHTML(headline)}</h2><p>${escapeHTML(entry().press[r.press][1])}</p></article><blockquote class="street"><p>“${escapeHTML(quote)}”</p><cite>${escapeHTML(speaker)}</cite></blockquote></div>
+   <details class="coach result-detail"><summary>Full indicator changes, policy analysis &amp; learning</summary>
+   <div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>${m.map(([k,label,u])=>`<tr><th>${label}</th><td>${r.before[k].toFixed(1)}${u}</td><td>${r.e[k].toFixed(1)}${u}</td><td>${signed(r.e[k]-r.before[k])}</td></tr>`).join('')}</tbody></table></div>
    <div class="pulse"><div><small>Public approval</small><strong>${Math.round(r.e.approval)}/100</strong><span>${signed(r.e.approval-r.before.approval)} this quarter</span></div><div><small>Bank credibility</small><strong>${Math.round(r.e.cred)}/100</strong><span>${signed(r.e.cred-r.before.cred)} this quarter</span></div></div>
-   <div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>${m.map(([k,label,u])=>`<tr><th scope="row">${label}</th><td>${r.before[k].toFixed(1)}${u}</td><td>${r.e[k].toFixed(1)}${u}</td><td class="${Math.abs(r.e[k]-r.before[k])>=.5?'changed':''}">${signed(r.e[k]-r.before[k])}</td></tr>`).join('')}</tbody></table></div>
+   
    ${callout('Market wire',`Quarterly GDP growth ${pct(r.e.quarterGrowth??100*(r.e.output/r.before.output-1))} · Annualised growth ${pct(r.e.gdp)}. The policy rate closed at ${r.e.rate.toFixed(2)}%.`)}
    ${r.chapter===4?callout('The Valdora Herald',`The mark ${r.e.dep>=0?'depreciated':'appreciated'} by ${pct(Math.abs(r.e.dep))}. Net FX sales were ${h.policy.fx} bn, leaving ${r.e.cover.toFixed(2)} months of imports.`):''}
-   ${callout('Why did it change?',h.causes.map(escapeHTML).join(' '))}
+   
    ${callout('Your policy objective',`${objective[0]}. In this quarter, ${objective[1]?'the indicators moved in line with this objective':'the indicators showed a trade-off'}. Check whether ${objective[2]}.`)}
-   ${callout('Your prediction',`You expected inflation to ${['fall','stay roughly steady','rise'][h.pred]}. It ${['fell','stayed roughly steady','rose'][observed]} (${signed(d)} points).`)}
+   
    ${callout(h.correct?'Committee answer · Correct':'Committee answer · Review',escapeHTML(feedback))}
-   ${cardHTML(topic(r))}
-   <fieldset><legend>What best explains the difference between your forecast and the result?</legend>${choices(['Delayed policy effects','A supply or market shock','Interaction between policies','Changing expectations','The results matched my predictions'],'reflection',h.reflection)}</fieldset>
+   ${cardHTML(topic(r))}${callout('Detailed causes',h.causes.map(escapeHTML).join('<br>'))}
+   </details><fieldset><legend>What best explains the difference between your forecast and the result?</legend>${choices(['Delayed policy effects','A supply or market shock','Interaction between policies','Changing expectations','The results matched my predictions'],'reflection',h.reflection)}</fieldset>
    <p class="error" role="alert" id="error"></p>
    ${callout('Mandate',scenario().target)}
    ${callout(guard(r.chapter,r.e)?'Guardrail held':'Guardrail breached',scenario().guard,guard(r.chapter,r.e)?'':'warn')}
-   ${callout('Policy pipeline',pipeline.map(pendingText).join(' · ')||'No rate effects are waiting.')}
+   
    ${r.ended?callout('Term ended early',escapeHTML(r.endReason||'An institutional limit was reached.'),'warn')+actions(primary('Replay chapter','replay'),button('Chapter selection','chapters')):actions(primary('Return to the year map','next-quarter'))}`;
 }
 
 function report() {
   const r=run(),s=r.report;
-  return `<article class="dispatch council-edition"><div class="paper-name">The Metunia Ledger</div><div class="paper-rule">CHAPTER REVIEW <span>YEAR ONE</span></div><h2>${s.passed?'Chapter complete':'Review your term'}</h2></article>
-   <div class="scorecards"><div><span>Chapter score</span><strong>${s.score}/100</strong></div><div><span>Assessment</span><strong>${s.assessment}%</strong></div><div><span>Macro Stability Index</span><strong>${s.msi}/100</strong></div></div>
-   <p aria-label="${s.stars} out of 3 stars" class="stars">${'★'.repeat(s.stars)+'☆'.repeat(3-s.stars)}</p>
-   ${callout(s.passedMandate?'Mandate achieved':'Mandate missed',scenario().target+(s.passed?'. Both pass thresholds met.':'. Pass requires a Chapter Score of 60 and an Assessment Score of at least 70%.'))}
+  return `<div class="report-top"><section class="report-score"><small>CHAPTER SCORE</small><strong>${s.score}<small> / 100</small></strong><div class="stars" aria-label="${s.stars} out of 3 stars">${'★'.repeat(s.stars)+'☆'.repeat(3-s.stars)}</div>${s.breakdown.map(([label,score,max])=>`<p>${label} · ${score} / ${max}${max>0?`<meter min="0" max="${max}" value="${score}"></meter>`:''}</p>`).join('')}<p>Assessment ${s.assessment}% · MSI ${s.msi}/100</p></section>${chartPanel()}</div>
+   <div class="report-bottom"><section class="table-wrap"><table><thead><tr><th>Indicator</th><th>Start</th><th>End</th></tr></thead><tbody>${metric.filter(([key])=>r.chapter===4||!['fx','cover','mark'].includes(key)).map(([key,label,unit])=>`<tr><th>${label}</th><td>${r.start[key].toFixed(1)}${unit}</td><td>${r.e[key].toFixed(1)}${unit}</td></tr>`).join('')}</tbody></table></section><div>   ${callout(s.passedMandate?'Mandate achieved':'Mandate missed',scenario().target+(s.passed?'. Both pass thresholds met.':'. Pass requires a Chapter Score of 60 and an Assessment Score of at least 70%.'))}
    ${callout('Annual scorecard',`${scenario().target} · ${s.passedMandate?'met':'missed'}. Q4 unemployment ${pct(r.e.jobs)}, Q4 inflation ${pct(r.e.inf)}, Q8 inflation ${pct(s.projection.inf)}. Guardrails ${s.guarded?'held':'breached'}. ${!s.guarded||!s.passedMandate?'Maximum score 59.':''}`)}
    ${callout('Learning progress · '+s.learning+'%',`Quarter predictions and challenges are tracked separately. Assessment ${s.assessment>=70?'passed':'needs review'}. Gameplay ${s.score>=60?'passed':'needs another run'}.`)}
    ${callout('Try next time',!s.guarded?scenario().guard+' — test a smaller move in the forecast first.':s.passedMandate?'Compare a later policy move with your first intervention.':r.chapter===3?'Compare a targeted subsidy with broad spending.':'Compare an earlier rate adjustment with waiting until Q3.')}
-   ${chartPanel()}
-   <section class="yearbook"><h2>Your year in headlines</h2><ol>${r.history.map((h,i)=>`<li><span>Q${i+1}</span><strong>${escapeHTML(h.headline||'Quarter closed')}</strong><small>Rate ${pct(h.e.rate)} · Inflation ${pct(h.e.inf)} · Approval ${Math.round(h.e.approval)}/100</small><p>${escapeHTML(h.causes.at(-1))}</p></li>`).join('')}</ol></section>
+   </div></div>
+<details class="coach annual-details"><summary>Year in headlines, comparison and learning review</summary>   <section class="yearbook"><h2>Your year in headlines</h2><ol>${r.history.map((h,i)=>`<li><span>Q${i+1}</span><strong>${escapeHTML(h.headline||'Quarter closed')}</strong><small>Rate ${pct(h.e.rate)} · Inflation ${pct(h.e.inf)} · Approval ${Math.round(h.e.approval)}/100</small><p>${escapeHTML(h.causes.at(-1))}</p></li>`).join('')}</ol></section>
    <div class="table-wrap"><table><thead><tr><th>Score component</th><th>Points</th></tr></thead><tbody>${s.breakdown.map(([label,score,max])=>`<tr><th scope="row">${label}</th><td>${score} / ${max}</td></tr>`).join('')}</tbody></table></div>
    <div class="table-wrap"><table><thead><tr><th>Year-end comparison</th><th>Inflation</th><th>Unemployment</th><th>FX reserves</th></tr></thead><tbody>${[['Your policy',r.e],['Do nothing',s.base],['Reference policy',s.ref]].map(([label,e])=>`<tr><th scope="row">${label}</th><td>${pct(e.inf)}</td><td>${pct(e.jobs)}</td><td>${e.fx.toFixed(1)} bn</td></tr>`).join('')}</tbody></table></div>
    ${callout('Q8 outlook',`Projected inflation ${pct(s.projection.inf)}. Projected unemployment ${pct(s.projection.jobs)}.`)}
    <details class="coach"><summary>Review learning objectives</summary>${formItems(r).map((item,i)=>`<p><b>${item.objectiveCode} · ${Math.round(100*r.assessment[i])}%</b> ${s.assessment>=70?escapeHTML(item.feedback.explanation):escapeHTML(datasets.items.objectives.find(o=>o.code===item.objectiveCode)?.text||item.stem)}</p>`).join('')}</details>
    ${recap(r)}${alternativePlan(r)}
-   ${actions(primary('Chapter selection','chapters'),button('Replay chapter','replay'),s.assessment<70?button('Retake assessment','retake'):'')}`;
+</details>   ${actions(primary('Chapter selection','chapters'),button('Replay chapter','replay'),s.assessment<70?button('Retake assessment','retake'):'')}`;
 }
 function starsFor(score){return score>=90?3:score>=75?2:score>=60?1:0}
 function finish() {
@@ -399,6 +413,8 @@ document.addEventListener('click',ev=>{
     case 'panel':panelView(value);break;
     case 'practice':gradePractice(r,value);break;
     case 'compare-plan':comparePlan(r);break;
+    case 'story-next':r.prologueIndex=(r.prologueIndex||0)+1;save();render();break;
+    case 'story-back':r.prologueIndex=Math.max(0,(r.prologueIndex||0)-1);save();render();break;
     case 'show-letter':r.introRead=true;setStep(-1);break;
     case 'new-run':if(!r||r.ended||r.step===9||confirm('Start over? This will replace the current year.'))begin(Number(value));break;
     case 'cabinet':go('cabinet');break;
@@ -420,6 +436,7 @@ document.addEventListener('click',ev=>{
     case 'lens':briefLens=value;render();document.querySelector(`[data-value="${value}"]`)?.focus();break;
     case 'crisis':sound('paper');showCrisis();break;
     case 'report-to-press':setStep(10);break;
+    case 'reset-trial':if(r.step===2){r.draft=defaults(r.e);save();render()}break;
     case 'back-brief':setStep(1);break;
     case 'back-forecast':setStep(2);break;
     case 'back-committee':r.desk='monetary';setStep(3);break;

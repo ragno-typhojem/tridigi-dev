@@ -34,9 +34,10 @@ function curve(lens) {
 function briefScreen() {
  const r=run();
  const advice=entry().dialogue.find(([who])=>who==='Dr. Smith')?.[1]||'Check the mandate against the latest indicators.';
- return `<p class="lede">Read the evidence before you decide.</p>${advisor(r,advice)}
+ return `
  <div class="lens-tabs" role="group" aria-label="Briefing lenses">${[['indicators','Indicator graphs'],...Object.entries(lenses).map(([key,val])=>[key,val[0]])].map(([key,label])=>`<button type="button" data-action="lens" data-value="${key}" aria-pressed="${key===briefLens}">${label}</button>`).join('')}</div>
- <div class="lens-page">${briefLens==='indicators'?tinyCharts(r,['inf','jobs','gdp','y'])+'<details><summary>Indicator detail</summary>'+chartPanel()+'</details>':curve(briefLens)}</div>
+ <div class="lens-page">${briefLens==='indicators'?tinyCharts(r,['inf','jobs','gdp','expect'])+'<details><summary>Indicator detail</summary>'+chartPanel()+'</details>':curve(briefLens)}</div>
+ <div class="brief-context">${advisor(r,advice)}<section class="read-only"><h3>${r.chapter===3?'Monetary desk · Read only':'Fiscal desk · '+(r.chapter===4?'Current settings':'Read only')}</h3>${r.chapter===3?`<p>Policy rate <strong>${pct(r.e.rate)}</strong></p><p>Expected inflation <strong>${pct(r.e.expect)}</strong></p>`:`<p>Government spending <strong>${signed(r.e.spend)} pp</strong></p><p>Income tax adjustment <strong>${signed(r.e.tax)} pp</strong></p><p>Energy subsidy <strong>${signed(r.e.sub)} pp</strong></p>`}</section></div>
  ${actions(primary('Go to forecast','advance'))}`;
 }
 function projectYear(r,hold=false) {

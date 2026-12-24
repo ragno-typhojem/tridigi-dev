@@ -1,0 +1,7 @@
+# 0.4.7 visual and implementation review
+
+Reference: the team's supplied CEIT435 Figma export (Core Screens 01–26), the current Drive IDD, Engine and Chapter Content documents, and the team's clarified prototype scope. This version retains the independent I/III/IV chapters and native economic state. It uses reference artwork for the map, portraits, quarter route, trust symbols, meeting and press scenes. Layout uses native controls and CSS grids rather than scaled screen images. Narrow windows open the Road and Ledger drawers. Detailed analyses and optional exercises may scroll or expand; the action footer remains separate.
+
+The design uses live indicator values rather than the sample values in Figma. The diagnostic is excluded. The scored review questions are presented as Chapter Review without a separate Council Hearing screen, retaining the IDD 9.3 weights. Guidance is automatic. The original four orientation steps explain the six-chapter plan.
+
+Browser review: 239 rendered test states at 1440×960, 1200×800, 1280×720, 844×390, 390×844 and 360×640; no horizontal overflow or audited frame-bound violations after the portrait fix. Long content is deliberately scrollable. Live browser onboarding and Chapter I briefing/forecast were also checked. The reference images are design examples; the implementation is not a pixel-diff-certified export. See README for engine fixture differences and assessment-bank limitations.

@@ -6,7 +6,7 @@ function cardHTML(c,open=false){
 }
 function library(){
  $('dialog-title').textContent='Glossary & concept library';
- $('dialog-body').innerHTML=`<label class="searchbox">Find a concept <input id="search-cards" type="search" placeholder="Try inflation or subsidy"><span id="matches" role="status">${datasets.cards.length} cards</span></label><div class="coach"><strong>Model card</strong><p>Metunia uses a simplified quarterly model. The natural unemployment rate is 6%. Households adjust expectations gradually. The forecast holds policy settings constant after your trial and assumes no new shocks after Q4. The shaded area compares two scenarios, without assigning probabilities.</p></div>`+datasets.cards.map(c=>cardHTML(c)).join('');
+ $('dialog-body').innerHTML=`<label class="searchbox">Find a concept <input id="search-cards" type="search" placeholder="Try inflation or subsidy"><span id="matches" role="status">${datasets.cards.length} cards</span></label><div class="coach"><strong>Model card</strong><p>Metunia uses a simplified quarterly model. The natural unemployment rate is 6%. Households adjust expectations gradually. The forecast holds policy settings constant after your trial and assumes no new shocks after Q4. The shaded area compares two scenarios, without assigning probabilities.</p></div>`+'<div class="concept-grid">'+datasets.cards.map(c=>cardHTML(c)).join('')+'</div>';
  $('reference').showModal();
 }
 function advisor(r,advice){
@@ -29,7 +29,7 @@ const predictions=[['pred','Inflation','inf'],['jobsPred','Unemployment','jobs']
 const direction=d=>d<-.25?0:d>.25?2:1;
 function forecastRoom(){
  const r=run();
- return `<div class="forecast-grid"><aside class="forecast-tools">${sliders(available())}<p id="trial-note"></p></aside><div>${chartPanel(true)}<div id="trials"></div></div></div>
+ return `<div class="forecast-grid"><aside class="forecast-tools"><h3>Trial settings</h3>${sliders(available())}<p id="trial-note"></p><div class="trial-hint">${r.chapter===1?'Rates act with a lag. The model estimates the impact on prices over later quarters.':'Compare the trade-off against leaving instruments unchanged.'}</div>${button('Reset to current','reset-trial','','reset-trial')}</aside><div>${chartPanel(true)}<div id="trials"></div></div></div>
  <div class="forecast-brief" id="forecast-brief" aria-live="polite"></div>
  <div class="bets">${predictions.map(([k,label])=>`<fieldset><legend>${label}</legend>${choices(['Fall','Steady','Rise'],k,r[k])}</fieldset>`).join('')}</div>
  <p class="error" id="error" role="alert"></p>
@@ -140,7 +140,7 @@ function hearingItems(r){
 }
 function hearing(r){
  const i=r.hearingIndex||0,items=hearingItems(r);
- return reviewQuestion(r,items[i],'hearing'+i,'Council hearing · '+(i+1)+' / '+items.length)+
+ return reviewQuestion(r,items[i],'hearing'+i,'Chapter Review · '+(i+1)+' / '+items.length)+
  `<p id="error" role="alert"></p>`+actions(primary(i+1===items.length?'Begin assessment':'Review your promise','hearing'));
 }
 function recap(r){

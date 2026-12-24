@@ -32,10 +32,10 @@ function ledgerPanel() {
  const upcoming=pending.map(pendingText).join(' · ');
  const latest=r.history.at(-1);
  return `<aside class="ledger-panel" aria-label="Economic ledger"><header><strong>The Ledger</strong><span>Year 1 · Quarter ${r.q+1}</span></header>
- ${gauge(e)}<div class="ledger-main"><div><small>Inflation, annual</small><strong>${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
- <div class="ledger-indicators">${rows.slice(0,4).map(([k,v],i)=>`<div><small title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
+ ${gauge(e)}<div class="ledger-main"><div><small>Inflation · ${e.inf>=10?"Fever zone":e.inf<0?"Deflation":e.inf>=7?"Elevated":"Stable zone"}</small><strong class="inflation-value">${pct(e.inf)}</strong>${prev?`<span class="change-chip">${signed(e.inf-prev.inf)} pts</span>`:''}</div><p>${scenario().target}</p></div>
+ <div class="ledger-label">KEY INDICATORS</div><div class="ledger-indicators">${rows.slice(0,4).map(([k,v],i)=>`<div><small title="${definitions[i]}">${k}</small><strong>${v}</strong></div>`).join('')}</div>
  <details class="ledger-fiscal"><summary>More indicators & accounts${r.chapter===1?' · View only':''}</summary><dl>${[...rows.slice(4),...fiscal].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></details>
- <div class="emblems"><div><span class="trust-medal credibility">M</span><b>${Math.round(e.cred)}</b><small>Credibility</small></div><div><span class="trust-medal approval">✓</span><b>${Math.round(e.approval)}</b><small>Public approval</small></div></div>
+ <div class="emblems"><div><img class="trust-art" src="assets/art/trust-shield.png" alt=""><b>${Math.round(e.cred)}</b><small>Credibility</small></div><div><img class="trust-art" src="assets/art/trust-stamp.png" alt=""><b>${Math.round(e.approval)}</b><small>Public approval</small></div><aside><b>Trust &amp; support</b><small>Confidence threshold: 25</small></aside></div>
  ${e.approval<40||e.cred<35||e.debt>135?callout('Threshold warning',e.approval<40?'Approval below 40. Political pressure is rising.':e.cred<35?'Credibility is close to 25.':'Debt is approaching 150%.','warn'):''}
  <div class="ledger-note"><strong>Promise on record</strong><p>${e.promise?escapeHTML(e.guidance||'Active commitment'):'No active public commitment'}</p></div>
  <div class="ledger-note"><strong>Policy pipeline</strong><p>${upcoming?`${upcoming} due next simulation`:'No delayed policy effects due at the next decision.'}</p></div>

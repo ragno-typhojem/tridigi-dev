@@ -1,4 +1,4 @@
-# Macrodemy Classic 0.4.4
+# Macrodemy Classic 0.4.7
 
 An introductory macroeconomics strategy game set in the Republic of Metunia. This CEIT 435 build contains three independent scenarios out of the six-chapter campaign.
 
@@ -31,7 +31,7 @@ The December 23 clarification overrides the older III opening deficit. It starts
 | Main target, Q4 and Q8 progress weighted 35 to 25 | 35 | 30 |
 | All guardrails | 15 | 15 |
 | Quarterly questions | 15 | 15 |
-| Hearing | 25 | 30 |
+| Chapter Review & statements | 25 | 30 |
 | Q4 credibility divided by ten | 10 | 10 |
 
 Missing a main target or breaching a guardrail caps the score at 59. Passing requires 60 points and 70% on the separate assessment. MSI is reported separately. The available v1.1 bank includes locally reconstructed questions. Check against the final v1.2 bank before formal assessment.
@@ -40,12 +40,8 @@ Missing a main target or breaching a guardrail caps the score at 59. Passing req
 
 Run `npm run check`. The prototype suite covers twelve quarters, chapter review and boundary tests. The live paths suite uses current parameters. The archived Python comparison has an isolated adapter for legacy spending and lag assumptions. It matches 1,691 lab values and 3,092 of 3,192 strategy values. The remaining strategy asks for a +4 spending move outside the +2 limit. Historical notes under docs are retained for context and predate this release.
 
-## Layout checks in 0.4.3
+## Layout verification
 
-The printed chapter artwork uses the original 1440 × 960 coordinates. Short or narrow game windows show the desk at full available width, with Road and Ledger opening from the header. The footer stays outside the scrolling questions and reports.
+See [release review](docs/release-0.4.7.md). Run `npm run check` followed by `node tests/layout-preview.cjs` to generate a temporary `public/qa.html`. Open it in a browser at the desired viewport and reload after resizing. The output lists horizontal overflow candidates and intentionally scrollable regions separately. Exclude qa.html from deployment.
 
-Run `npm run check` followed by `node tests/layout-preview.cjs` to generate a temporary public/qa.html. Open it in a browser at each target size and reload after resizing. The output lists horizontal overflow candidates and intentionally scrollable regions separately. It measures rendered test states, not artwork inside static images. Exclude qa.html from deployment.
-
-### 0.4.3
-
-Both index.html in the extracted project and public/index.html load the compiled assets. Keep the public directory intact. The browser scales the complete frame as a single layer. The forecast separates monetary and fiscal instruments in IV. Small windows also separate levers, charts and predictions. Use the tabs in Press Coverage and Chapter Review for the full breakdown. Long assessment questions and some decisions still scroll inside the central pane.
+The 0.4.7 update restores original artwork and the Figma screen compositions, with native DOM controls, responsive panels, a persistent action footer, compact status ledger, and updated chapter review. Previous version notes under docs are historical.

@@ -22,7 +22,7 @@ function cabinet(){
  <div class="shelves">${items.map((m,i)=>`<article class="${m.won?'won':''}"><i style="background-position:${[0,50,100][i%3]}% center"></i><strong>${m.name}</strong><small>${m.won?'Earned · ':''}${m.goal}</small></article>`).join('')}</div>${actions(button('Menu','home'),button('Open library','glossary'),button('Cloud saves','cloud'))}</section>`;
 }
 function presentation(r){
- if(r.step===0&&!r.mailRead)return `<section class="postcard"><img src="assets/art/owl.png" alt="An owl delivers a sealed letter"><article><div class="eyebrow">Economic Development Council</div><h2 id="screen-title" tabindex="-1">Quarter ${r.q+1} · ${entry().title}</h2><p>${entry().warning||'The latest figures are ready for your review.'}</p>${primary('Break the seal','read-post')}</article></section>`;
+ if(r.step===0&&!r.mailRead)return `<section class="postcard"><div class="mail-label">✉ New post arrived</div><img src="assets/art/owl.png" alt="An owl delivers a sealed letter"><article><div class="eyebrow">A letter from the Council</div><h2 id="screen-title" tabindex="-1">Quarter ${r.q+1} · ${entry().title}</h2><p>${entry().warning||'The latest figures are ready for your review.'}</p>${primary('Break the seal','read-post')}</article></section>`;
  if(r.step===6&&!r.revealed)return reveal(r,r.history.at(-1))+actions(primary('See why','explain-result'));
  if(r.step===9&&!r.reportRead){
   const s=r.report;
